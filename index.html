@@ -1,0 +1,2718 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Road Trip Gresik" />
+  <meta name="theme-color" content="#5E836B" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235E836B'/%3E%3Cpath d='M16 38l4-12c1-3 3-4 6-4h12c3 0 5 1 6 4l4 12v8a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-2H23v2a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-8z' fill='%23FAF6F0'/%3E%3Ccircle cx='23' cy='38' r='2.5' fill='%235E836B'/%3E%3Ccircle cx='41' cy='38' r='2.5' fill='%235E836B'/%3E%3Cpath d='M23 29h18l-2-5H25l-2 5z' fill='%235E836B'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235E836B'/%3E%3Cpath d='M16 38l4-12c1-3 3-4 6-4h12c3 0 5 1 6 4l4 12v8a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-2H23v2a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-8z' fill='%23FAF6F0'/%3E%3Ccircle cx='23' cy='38' r='2.5' fill='%235E836B'/%3E%3Ccircle cx='41' cy='38' r='2.5' fill='%235E836B'/%3E%3Cpath d='M23 29h18l-2-5H25l-2 5z' fill='%235E836B'/%3E%3C/svg%3E" />
+  <title>Dashboard Simulator Road Trip Jakarta – Gresik (2H1M)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FAF6F0;
+      color: #2D3436;
+      overflow-x: hidden;
+    }
+    input[type="range"] {
+      accent-color: #5E836B;
+    }
+    .panel {
+      background: #FFFFFF;
+      border: 1px solid rgba(94, 131, 107, 0.16);
+      box-shadow: 0 4px 18px rgba(45, 52, 54, 0.04);
+    }
+    .city-active {
+      border-color: #5E836B !important;
+      background-color: #F2F7F4 !important;
+      box-shadow: 0 4px 14px rgba(94, 131, 107, 0.16);
+    }
+    /* Dark Mode Malam (anti silau saat nyetir malam) */
+    body.dark-mode {
+      background-color: #111614;
+      color: #EAEFE9;
+    }
+    body.dark-mode header {
+      background-color: rgba(17, 22, 20, 0.92) !important;
+      border-color: rgba(148, 174, 158, 0.18) !important;
+    }
+    body.dark-mode .panel {
+      background: #1A211E !important;
+      background-image: none !important;
+      border-color: rgba(148, 174, 158, 0.2) !important;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+    }
+    body.dark-mode .text-\[\#2D3436\] { color: #EEF2ED !important; }
+    body.dark-mode .text-\[\#5F6B6E\] { color: #A2B0A7 !important; }
+    body.dark-mode .text-\[\#43644F\] { color: #8BC49E !important; }
+    body.dark-mode .bg-white,
+    body.dark-mode .bg-white\/90,
+    body.dark-mode .bg-\[\#FAF6F0\],
+    body.dark-mode .bg-stone-100 {
+      background-color: #232C28 !important;
+    }
+    body.dark-mode .bg-\[\#EBF2ED\],
+    body.dark-mode .bg-\[\#EBF2ED\]\/60,
+    body.dark-mode .bg-\[\#F2F7F4\] {
+      background-color: rgba(94, 131, 107, 0.22) !important;
+    }
+    body.dark-mode .border-stone-200,
+    body.dark-mode .border-stone-200\/80,
+    body.dark-mode .border-stone-200\/70,
+    body.dark-mode .border-stone-100 {
+      border-color: rgba(148, 174, 158, 0.18) !important;
+    }
+    body.dark-mode .city-active {
+      background-color: rgba(94, 131, 107, 0.28) !important;
+      border-color: #7BB18E !important;
+    }
+    body.dark-mode .ring-white {
+      --tw-ring-color: #1A211E !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-10">
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-30 bg-[#FAF6F0]/90 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3 flex-wrap">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-[#5E836B] text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-extrabold text-[#2D3436] truncate">Dashboard Road Trip Jakarta → Gresik</h1>
+          <p class="text-xs text-[#5F6B6E] truncate">Woodland Park Residence · 24–25 Des 2026 · Bumil 6 Bln &amp; Balita 3,5 Th</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap shrink-0">
+        <button id="btnCopilotMode" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-[#C97B63] text-white hover:bg-[#B26750] transition cursor-pointer shadow-sm">
+          <i data-lucide="car" class="w-3.5 h-3.5"></i>
+          <span id="copilotBtnLabel">Mode Co-Pilot</span>
+        </button>
+        <button id="btnDarkMode" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-white border border-stone-200 text-[#2D3436] hover:bg-stone-100 transition cursor-pointer" title="Mode Malam Anti Silau">
+          <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+          <span id="darkBtnLabel" class="hidden sm:inline">Mode Malam</span>
+        </button>
+        <button id="btnAutoCity" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#5E836B] text-white hover:bg-[#43644F] transition cursor-pointer shadow-sm">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Auto-Pilih Kota Malam</span>
+        </button>
+        <button id="btnReset" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-white border border-stone-200 text-[#2D3436] hover:bg-stone-100 transition cursor-pointer">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Reset</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
+
+    <!-- MODE CO-PILOT VIEW (Tampilan Besar di HP untuk di Mobil) -->
+    <section id="copilotView" class="hidden max-w-2xl mx-auto space-y-4">
+      <div id="copilotAlertBanner" class="hidden rounded-3xl p-4 bg-amber-500 text-white shadow-lg flex items-center justify-between gap-3 flex-wrap">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center shrink-0">
+            <i data-lucide="bell-ring" class="w-5 h-5"></i>
+          </span>
+          <div>
+            <p class="text-sm sm:text-base font-extrabold">Waktunya Pit-Stop Peregangan &amp; Toilet Bunda!</p>
+            <p class="text-xs text-amber-50">Cari rest area terdekat, jalan ringan 5–10 menit, lalu reset timer saat lanjut jalan.</p>
+          </div>
+        </div>
+        <button type="button" data-timer-action="reset" class="px-4 py-2 rounded-xl bg-white text-amber-800 text-xs font-extrabold cursor-pointer">Sudah Istirahat · Reset</button>
+      </div>
+
+      <!-- Giant Countdown Timer Card -->
+      <div class="panel rounded-3xl p-6 text-center space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#5F6B6E]">Timer Pit-Stop Bumil</span>
+          <button type="button" data-timer-action="mute" class="timer-mute-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FAF6F0] border border-stone-200 text-xs font-bold text-[#2D3436] cursor-pointer">
+            🔔 Lonceng Aktif
+          </button>
+        </div>
+        <p id="copilotTimerDisplay" class="text-6xl sm:text-7xl font-extrabold tracking-tight text-[#43644F] tabular-nums">30:00</p>
+        <p id="copilotTimerSub" class="text-xs text-[#5F6B6E]">Target jeda maksimal 30 menit menyetir · Tekan Mulai Jalan saat masuk tol</p>
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <button type="button" data-timer-action="toggle" class="timer-toggle-btn py-3.5 px-4 rounded-2xl bg-[#5E836B] hover:bg-[#43644F] text-white text-sm sm:text-base font-extrabold transition cursor-pointer shadow-sm">
+            ▶ Mulai Jalan
+          </button>
+          <button type="button" data-timer-action="reset" class="py-3.5 px-4 rounded-2xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-[#2D3436] text-sm sm:text-base font-extrabold transition cursor-pointer">
+            ↺ Reset Timer
+          </button>
+        </div>
+      </div>
+
+      <!-- Live GPS & Phone Clock Status Strip in Co-Pilot -->
+      <div class="panel rounded-3xl p-4 space-y-2.5 border border-[#5E836B]/30">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="copilotGpsDot" class="w-2.5 h-2.5 rounded-full bg-stone-400 shrink-0"></span>
+            <p id="copilotGpsStatusText" class="text-xs font-extrabold text-[#2D3436] truncate">GPS Nonaktif · Jam HP 13:00 WIB</p>
+          </div>
+          <button type="button" data-gps-action="toggle" class="gps-toggle-btn px-3 py-1.5 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-[11px] font-bold transition cursor-pointer shrink-0">
+            📍 Aktifkan GPS HP
+          </button>
+        </div>
+        <p id="copilotGpsHint" class="hidden text-[11px] text-[#5F6B6E] leading-snug"></p>
+      </div>
+
+      <!-- Next Rest Area, Radar Anti-Kebablasan, Clear ETA & Quick KM Stepper -->
+      <div class="panel rounded-3xl p-5 space-y-3">
+        <div id="copilotRaRadarBanner" class="hidden rounded-2xl px-3.5 py-2.5 bg-amber-500 text-white text-xs font-extrabold flex items-center justify-between gap-2 shadow-sm">
+          <span id="copilotRaRadarText">🔔 Siap masuk Rest Area!</span>
+        </div>
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-[#5F6B6E]">Radar Rest Area Berikutnya (Jalur A)</p>
+            <p id="copilotNextRaName" class="text-lg sm:text-xl font-extrabold text-[#2D3436] mt-0.5">Rest Area KM 166A · Majalengka</p>
+          </div>
+          <a id="copilotNextRaMaps" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-[#5E836B] text-white text-xs font-extrabold hover:bg-[#43644F] transition">
+            Navigasi ↗
+          </a>
+        </div>
+        <p id="copilotNextRaNote" class="text-xs text-[#5F6B6E]"></p>
+        <p id="copilotNextSpbuNote" class="text-[11px] font-semibold text-[#43644F]"></p>
+        <div id="copilotEtaStrip" class="grid grid-cols-2 gap-2 pt-1">
+          <div class="rounded-2xl bg-[#EBF2ED] p-3">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#5F6B6E]">ETA Rest Area Berikutnya</p>
+            <p id="copilotEtaNextRa" class="text-base sm:text-lg font-extrabold text-[#43644F] mt-0.5">--:-- WIB</p>
+            <p id="copilotEtaNextRaSub" class="text-[10px] text-[#5F6B6E]">-- km</p>
+          </div>
+          <div class="rounded-2xl bg-[#FAF6F0] border border-stone-200/80 p-3">
+            <p id="copilotEtaCityLabel" class="text-[10px] font-bold uppercase tracking-wider text-[#5F6B6E]">ETA Hotel Malam 1</p>
+            <p id="copilotEtaCityVal" class="text-base sm:text-lg font-extrabold text-[#C97B63] mt-0.5">--:-- WIB</p>
+            <p id="copilotEtaCitySub" class="text-[10px] text-[#5F6B6E]">-- km</p>
+          </div>
+        </div>
+        <div class="pt-2 border-t border-stone-100 flex items-center justify-between gap-2 flex-wrap">
+          <span id="copilotKmLabel" class="text-xs font-bold text-[#43644F]">Posisi acuan: KM 166A</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-km-step="-20" class="px-2.5 py-1 rounded-lg bg-[#FAF6F0] border border-stone-200 text-xs font-bold text-[#2D3436] cursor-pointer">-20 KM</button>
+            <button type="button" data-km-step="20" class="px-2.5 py-1 rounded-lg bg-[#FAF6F0] border border-stone-200 text-xs font-bold text-[#2D3436] cursor-pointer">+20 KM</button>
+            <button type="button" data-km-step="50" class="px-2.5 py-1 rounded-lg bg-[#FAF6F0] border border-stone-200 text-xs font-bold text-[#2D3436] cursor-pointer">+50 KM</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1-Tap Share Position & ETA to Family WhatsApp -->
+      <a id="copilotShareWaBtn" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm transition">
+        <span>💬 Kirim Posisi & ETA ke WA Keluarga</span>
+      </a>
+
+      <!-- Quick Maps + Emergency 1-Tap in Co-Pilot -->
+      <div class="grid grid-cols-2 gap-3">
+        <a id="copilotMapsDay1" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="panel rounded-2xl p-4 text-center hover:border-[#5E836B] transition">
+          <p class="text-xs font-extrabold text-[#43644F]">Rute Hari 1 ↗</p>
+          <p id="copilotCitySub" class="text-[11px] text-[#5F6B6E] mt-0.5">Menuju Salatiga</p>
+        </a>
+        <a id="copilotMapsDay2" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="panel rounded-2xl p-4 text-center hover:border-[#C97B63] transition">
+          <p class="text-xs font-extrabold text-[#C97B63]">Rute Hari 2 ↗</p>
+          <p class="text-[11px] text-[#5F6B6E] mt-0.5">Menuju Gresik</p>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2">
+        <a href="tel:14080" class="panel rounded-2xl py-3 px-2 text-center border-rose-200/70">
+          <p class="text-sm font-extrabold text-rose-700">14080</p>
+          <p class="text-[10px] font-semibold text-[#5F6B6E]">Jasa Marga</p>
+        </a>
+        <a href="tel:112" class="panel rounded-2xl py-3 px-2 text-center border-rose-200/70">
+          <p class="text-sm font-extrabold text-rose-700">112</p>
+          <p class="text-[10px] font-semibold text-[#5F6B6E]">Darurat</p>
+        </a>
+        <a id="copilotHospitalLink" href="https://www.google.com/maps/search/?api=1&query=Rumah+Sakit+IGD+terdekat" target="_blank" rel="noopener noreferrer" class="rounded-2xl py-3 px-2 text-center bg-rose-600 hover:bg-rose-700 text-white shadow-sm">
+          <p class="text-sm font-extrabold">RS / IGD ↗</p>
+          <p class="text-[10px] font-semibold text-rose-100">Terdekat</p>
+        </a>
+      </div>
+
+      <button id="btnExitCopilot" type="button" class="w-full py-3 rounded-2xl bg-[#FAF6F0] border border-stone-200 text-xs font-extrabold text-[#2D3436] hover:bg-stone-200/70 transition cursor-pointer">
+        ← Kembali ke Mode Perencanaan Lengkap
+      </button>
+    </section>
+
+    <!-- MODE PERENCANAAN LENGKAP -->
+    <div id="planningView" class="space-y-5">
+
+    <!-- KPI Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="panel rounded-2xl p-4">
+        <div class="flex items-center justify-between text-xs text-[#5F6B6E] font-medium">
+          <span id="kpiBatangLabel">Tiba Batang (KM 379A)</span>
+          <i data-lucide="bed-double" class="w-4 h-4 text-[#5E836B]"></i>
+        </div>
+        <p id="kpiBatang" class="text-2xl sm:text-3xl font-extrabold text-[#2D3436] mt-1">14:30</p>
+        <p id="kpiBatangSub" class="text-[11px] text-[#5F6B6E] mt-0.5">Tidur siang s.d. 18:00 WIB</p>
+      </div>
+
+      <div class="panel rounded-2xl p-4">
+        <div class="flex items-center justify-between text-xs text-[#5F6B6E] font-medium">
+          <span>Tiba Hotel Malam 1</span>
+          <i data-lucide="moon" class="w-4 h-4 text-[#C97B63]"></i>
+        </div>
+        <div class="flex items-baseline gap-2 mt-1 flex-wrap">
+          <p id="kpiNight" class="text-2xl sm:text-3xl font-extrabold text-[#2D3436]">19:55</p>
+          <span id="kpiNightBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Nyaman</span>
+        </div>
+        <p id="kpiNightSub" class="text-[11px] text-[#5F6B6E] mt-0.5">di Salatiga (93,1 km)</p>
+      </div>
+
+      <div class="panel rounded-2xl p-4">
+        <div class="flex items-center justify-between text-xs text-[#5F6B6E] font-medium">
+          <span>Tiba Gresik (25 Des)</span>
+          <i data-lucide="flag" class="w-4 h-4 text-[#5E836B]"></i>
+        </div>
+        <p id="kpiGresik" class="text-2xl sm:text-3xl font-extrabold text-[#2D3436] mt-1">14:15</p>
+        <p id="kpiGresikSub" class="text-[11px] text-[#5F6B6E] mt-0.5">Sisa 304 km dari Salatiga</p>
+      </div>
+
+      <div class="panel rounded-2xl p-4">
+        <div class="flex items-center justify-between text-xs text-[#5F6B6E] font-medium">
+          <span>Status Contraflow Japek</span>
+          <i data-lucide="traffic-cone" class="w-4 h-4 text-amber-600"></i>
+        </div>
+        <p id="kpiContraflow" class="text-base sm:text-lg font-extrabold text-amber-700 mt-1.5">Aktif (KM 47–70)</p>
+        <p id="kpiContraflowSub" class="text-[11px] text-[#5F6B6E] mt-0.5">Berlaku 06:00–16:00 WIB</p>
+      </div>
+    </section>
+
+    <!-- Quick Scenarios & 1-Tap Emergency Strip -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+      <!-- Skenario Cepat (Plan A-D + Custom) -->
+      <div class="lg:col-span-7 panel rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-2.5">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-[#EBF2ED] text-[#43644F] flex items-center justify-center">
+              <i data-lucide="bookmark-check" class="w-3.5 h-3.5"></i>
+            </span>
+            <span class="text-xs font-extrabold text-[#2D3436]">Skenario Cepat (Sekali Klik di Jalan)</span>
+          </div>
+          <button id="btnSaveCustomPlan" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-[11px] font-bold text-[#43644F] transition cursor-pointer">
+            <i data-lucide="save" class="w-3 h-3"></i>
+            <span id="saveCustomLabel">Simpan Skenario Saya</span>
+          </button>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-plan="planA" class="plan-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold border border-stone-200 bg-white hover:bg-[#EBF2ED] text-[#2D3436] transition cursor-pointer">Plan A · Nap Batang → Salatiga</button>
+          <button type="button" data-plan="planB" class="plan-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold border border-stone-200 bg-white hover:bg-[#EBF2ED] text-[#2D3436] transition cursor-pointer">Plan B · Bablas → Semarang</button>
+          <button type="button" data-plan="planC" class="plan-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold border border-stone-200 bg-white hover:bg-[#F9ECE7] text-[#2D3436] transition cursor-pointer">Plan C · Macet → Pekalongan</button>
+          <button type="button" data-plan="planD" class="plan-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold border border-stone-200 bg-white hover:bg-[#F9ECE7] text-[#2D3436] transition cursor-pointer">Plan D · 50:50 KM 379A</button>
+          <button id="btnLoadCustomPlan" type="button" data-plan="custom" class="plan-btn hidden px-2.5 py-1.5 rounded-xl text-[11px] font-bold border border-[#5E836B] bg-[#EBF2ED] text-[#43644F] transition cursor-pointer">★ Skenario Saya</button>
+        </div>
+      </div>
+
+      <!-- Tombol Darurat Bumil & Balita (1-Tap) -->
+      <div class="lg:col-span-5 panel rounded-2xl p-3.5 sm:p-4 bg-gradient-to-br from-rose-50/80 via-white to-[#FAF6F0] border border-rose-200/70 flex flex-col justify-between gap-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center">
+              <i data-lucide="shield-plus" class="w-3.5 h-3.5"></i>
+            </span>
+            <span class="text-xs font-extrabold text-rose-900">Akses Darurat Bumil &amp; Tol (1-Tap)</span>
+          </div>
+          <span class="text-[10px] font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full">24 Jam</span>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <a href="tel:14080" class="flex flex-col items-center justify-center py-1.5 px-2 rounded-xl bg-white hover:bg-rose-50 border border-rose-200 text-center transition">
+            <span class="text-[11px] font-extrabold text-rose-800">14080</span>
+            <span class="text-[9px] font-semibold text-[#5F6B6E]">Jasa Marga</span>
+          </a>
+          <a href="tel:112" class="flex flex-col items-center justify-center py-1.5 px-2 rounded-xl bg-white hover:bg-rose-50 border border-rose-200 text-center transition">
+            <span class="text-[11px] font-extrabold text-rose-800">112</span>
+            <span class="text-[9px] font-semibold text-[#5F6B6E]">Darurat / IGD</span>
+          </a>
+          <a id="emergencyHospitalLink" href="https://www.google.com/maps/search/?api=1&query=Rumah+Sakit+IGD+terdekat" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center py-1.5 px-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-center transition shadow-sm">
+            <span class="text-[11px] font-extrabold">RS / IGD ↗</span>
+            <span id="emergencyHospitalSub" class="text-[9px] font-semibold text-rose-100">Cari di Maps</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact Live Pit-Stop Timer Strip -->
+    <section class="panel rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 flex-wrap">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-[#EBF2ED] text-[#43644F] flex items-center justify-center shrink-0">
+          <i data-lucide="timer" class="w-5 h-5"></i>
+        </span>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-extrabold text-[#2D3436]">Timer Pengingat Pit-Stop Bumil</span>
+            <span id="planningTimerAlert" class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500 text-white">Waktunya Istirahat!</span>
+          </div>
+          <p id="planningTimerSub" class="text-[11px] text-[#5F6B6E]">Tersinkron otomatis dengan jeda menyetir (30 mnt) · Bunyi lembut saat habis</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <span id="planningTimerDisplay" class="text-xl sm:text-2xl font-extrabold text-[#43644F] tabular-nums px-2">30:00</span>
+        <button type="button" data-timer-action="toggle" class="timer-toggle-btn px-3 py-1.5 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-xs font-bold transition cursor-pointer">▶ Mulai Jalan</button>
+        <button type="button" data-timer-action="reset" class="px-2.5 py-1.5 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer">↺ Reset</button>
+        <button type="button" data-timer-action="mute" class="timer-mute-btn px-2.5 py-1.5 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer" title="Aktifkan/Matikan Lonceng">🔔</button>
+      </div>
+    </section>
+
+    <!-- Main 12-Col Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- LEFT COLUMN: Interactive Controls -->
+      <aside class="lg:col-span-5 space-y-4">
+
+        <!-- Mode Di Jalan: Update Posisi Sekarang (Live Recalculate) -->
+        <div class="panel rounded-3xl p-4 sm:p-5 border border-[#5E836B]/30 bg-gradient-to-br from-[#F4F8F5] to-white space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-2.5 cursor-pointer">
+              <input id="toggleLivePos" type="checkbox" class="w-4 h-4 accent-[#5E836B] rounded cursor-pointer" />
+              <div>
+                <span class="text-sm font-extrabold text-[#2D3436] block leading-tight">Mode Di Jalan (Update Posisi Live)</span>
+                <span class="text-[11px] text-[#5F6B6E]">Hitung ulang sisa waktu &amp; saran kota dari KM saat ini</span>
+              </div>
+            </label>
+            <span id="livePosBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-100 text-[#5F6B6E]">Nonaktif</span>
+          </div>
+
+          <div id="livePosPanel" class="hidden pt-2.5 border-t border-stone-200/70 space-y-3">
+            <!-- GPS HP Controls & Status -->
+            <div class="rounded-2xl bg-white border border-[#5E836B]/25 p-2.5 space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span id="liveGpsDot" class="w-2.5 h-2.5 rounded-full bg-stone-400 shrink-0"></span>
+                  <span id="liveGpsStatusLabel" class="text-[11px] font-extrabold text-[#2D3436] truncate">GPS HP: Nonaktif (Mode Manual)</span>
+                </div>
+                <button type="button" data-gps-action="toggle" class="gps-toggle-btn px-2.5 py-1 rounded-lg bg-[#5E836B] hover:bg-[#43644F] text-white text-[10px] font-bold transition cursor-pointer shrink-0">
+                  📍 Aktifkan GPS HP
+                </button>
+              </div>
+              <p id="liveGpsMessage" class="hidden text-[11px] text-[#5F6B6E] leading-snug"></p>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="text-[#5F6B6E] font-medium">Posisi Tol Saat Ini</span>
+                <span id="valLiveKm" class="font-extrabold text-[#43644F]">KM 166A · Majalengka (Cipali)</span>
+              </div>
+              <input id="sliderLiveKm" type="range" min="0" max="725" step="5" value="165" class="w-full cursor-pointer" />
+              <div class="flex flex-wrap gap-1 mt-1.5">
+                <button type="button" data-live-km="57" class="live-km-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer">KM 57</button>
+                <button type="button" data-live-km="102" class="live-km-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer">KM 102</button>
+                <button type="button" data-live-km="166" class="live-km-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer">KM 166</button>
+                <button type="button" data-live-km="207" class="live-km-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer">KM 207</button>
+                <button type="button" data-live-km="287" class="live-km-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer">KM 287</button>
+                <button type="button" data-live-km="379" class="live-km-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer">KM 379</button>
+                <button type="button" data-live-km="456" class="live-km-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer">KM 456</button>
+                <button type="button" data-live-km="575" class="live-km-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer">KM 575</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="text-[#5F6B6E] font-medium">Jam Sekarang (WIB)</span>
+                <div class="flex items-center gap-2">
+                  <span id="valLiveTime" class="font-extrabold text-[#C97B63]">13:00 WIB</span>
+                  <button id="btnUseNowTime" type="button" class="px-2 py-0.5 rounded-md bg-[#5E836B] text-white text-[10px] font-bold transition cursor-pointer">Jam HP Auto: Aktif</button>
+                </div>
+              </div>
+              <input id="sliderLiveTime" type="range" min="300" max="1320" step="5" value="780" class="w-full cursor-pointer" />
+            </div>
+
+            <div id="liveRadarBox" class="rounded-2xl bg-[#EBF2ED]/70 border border-[#5E836B]/30 p-3 text-xs space-y-1.5"></div>
+            <div id="liveRecBox" class="rounded-2xl bg-white border border-[#5E836B]/25 p-3 text-xs space-y-2"></div>
+            <a id="liveShareWaBtn" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center justify-center gap-1.5 transition shadow-sm">
+              <span>💬 Kirim Posisi & ETA ke WA Keluarga</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Control 1: Hari 1 Departure & Traffic -->
+        <div class="panel rounded-3xl p-5 space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-xl bg-[#EBF2ED] text-[#43644F] flex items-center justify-center">
+              <i data-lucide="clock" class="w-4 h-4"></i>
+            </span>
+            <h2 class="text-sm font-bold text-[#2D3436]">1. Atur Jam Berangkat (Kam, 24 Des)</h2>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs text-[#5F6B6E]">Dari Woodland Park Residence</span>
+              <span id="valDepart1" class="text-lg font-extrabold text-[#43644F]">08:00 WIB</span>
+            </div>
+            <input id="sliderDepart1" type="range" min="240" max="720" step="15" value="480" class="w-full cursor-pointer" />
+            <div class="flex justify-between text-[10px] text-[#5F6B6E] mt-0.5">
+              <span>04:00</span>
+              <span>06:00</span>
+              <span>08:00</span>
+              <span>10:00</span>
+              <span>12:00</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              <button type="button" data-preset-d1="300" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 hover:bg-stone-200 transition cursor-pointer">05:00</button>
+              <button type="button" data-preset-d1="390" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 hover:bg-stone-200 transition cursor-pointer">06:30</button>
+              <button type="button" data-preset-d1="480" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#5E836B] text-white transition cursor-pointer">08:00</button>
+              <button type="button" data-preset-d1="540" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 hover:bg-stone-200 transition cursor-pointer">09:00</button>
+              <button type="button" data-preset-d1="600" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 hover:bg-stone-200 transition cursor-pointer">10:00</button>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-stone-100">
+            <p class="text-xs font-semibold text-[#5F6B6E] mb-2">Estimasi Kondisi Lalu Lintas Nataru</p>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-traffic="1.0" class="traffic-btn py-2 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white hover:bg-stone-50 transition cursor-pointer">Lancar (0%)</button>
+              <button type="button" data-traffic="1.2" class="traffic-btn py-2 px-2 rounded-xl text-xs font-semibold border border-[#5E836B] bg-[#EBF2ED] text-[#43644F] transition cursor-pointer">Padat (+20%)</button>
+              <button type="button" data-traffic="1.35" class="traffic-btn py-2 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white hover:bg-stone-50 transition cursor-pointer">Macet (+35%)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Control 2: Strategi Bungkus 10.30 & Tidur Siang Batang -->
+        <div class="panel rounded-3xl p-5 space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-xl bg-[#F9ECE7] text-[#C97B63] flex items-center justify-center">
+              <i data-lucide="utensils" class="w-4 h-4"></i>
+            </span>
+            <h2 class="text-sm font-bold text-[#2D3436]">2. Strategi Bungkus &amp; Tidur Siang Batang</h2>
+          </div>
+
+          <!-- Smart 10:30 Box -->
+          <div class="rounded-2xl bg-[#FAF6F0] border border-stone-200/80 p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label class="inline-flex items-center gap-2 text-xs font-bold text-[#2D3436] cursor-pointer">
+                <input id="toggleBungkus" type="checkbox" checked class="w-4 h-4 accent-[#5E836B] rounded cursor-pointer" />
+                <span>Bungkus Makan Siang (~10:30 WIB)</span>
+              </label>
+              <span id="valPit1" class="text-xs font-bold text-[#C97B63]">30 mnt</span>
+            </div>
+            <input id="sliderPit1" type="range" min="15" max="60" step="5" value="30" class="w-full cursor-pointer" />
+            <div id="smartBungkusHint" class="text-xs text-[#43644F] bg-[#EBF2ED] rounded-xl p-2.5 leading-relaxed"></div>
+          </div>
+
+          <!-- Scheduled Bumil Pit-stop Interval & Duration (Ketat hingga 10 mnt) -->
+          <div class="rounded-2xl bg-[#EBF2ED]/60 border border-[#5E836B]/25 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-bold text-[#2D3436] flex items-center gap-1.5">
+                <i data-lucide="footprints" class="w-3.5 h-3.5 text-[#43644F]"></i>
+                Pit-stop Terjadwal Bumil (Peregangan &amp; Toilet)
+              </span>
+              <span id="valBumilPitSummary" class="text-[11px] font-bold text-[#43644F]">Tiap 30 mnt · 10 mnt</span>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-[11px] text-[#5F6B6E] mb-1">
+                <span>Jeda maksimal menyetir (10–120 mnt):</span>
+                <span id="valIntervalSlider" class="font-bold text-[#43644F]">30 mnt</span>
+              </div>
+              <input id="sliderInterval" type="range" min="10" max="120" step="5" value="30" class="w-full cursor-pointer" />
+              <div class="grid grid-cols-3 gap-1.5 mt-1.5">
+                <button type="button" data-interval="10" class="interval-btn py-1 px-1.5 rounded-lg text-[11px] font-semibold border border-stone-200 bg-white transition cursor-pointer">10 mnt</button>
+                <button type="button" data-interval="20" class="interval-btn py-1 px-1.5 rounded-lg text-[11px] font-semibold border border-stone-200 bg-white transition cursor-pointer">20 mnt</button>
+                <button type="button" data-interval="30" class="interval-btn py-1 px-1.5 rounded-lg text-[11px] font-semibold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer">30 mnt</button>
+                <button type="button" data-interval="60" class="interval-btn py-1 px-1.5 rounded-lg text-[11px] font-semibold border border-stone-200 bg-white transition cursor-pointer">60 mnt</button>
+                <button type="button" data-interval="90" class="interval-btn py-1 px-1.5 rounded-lg text-[11px] font-semibold border border-stone-200 bg-white transition cursor-pointer">90 mnt (Ideal)</button>
+                <button type="button" data-interval="120" class="interval-btn py-1 px-1.5 rounded-lg text-[11px] font-semibold border border-stone-200 bg-white transition cursor-pointer">120 mnt</button>
+              </div>
+              <p id="intervalNote" class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 mt-2 hidden"></p>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-[11px] text-[#5F6B6E] mb-1">
+                <span>Durasi tiap pit-stop toilet &amp; peregangan</span>
+                <span id="valPitDur" class="font-bold text-[#43644F]">10 mnt</span>
+              </div>
+              <input id="sliderPitDur" type="range" min="5" max="25" step="5" value="10" class="w-full cursor-pointer" />
+            </div>
+          </div>
+
+          <!-- Optional Nap at Swiss-Belexpress KM 379A (Bisa Iya / Bisa Bablas) -->
+          <div class="rounded-2xl bg-[#FAF6F0] border border-stone-200/80 p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label class="inline-flex items-center gap-2 text-xs font-bold text-[#2D3436] cursor-pointer">
+                <input id="toggleNap" type="checkbox" checked class="w-4 h-4 accent-[#5E836B] rounded cursor-pointer" />
+                <span>Tidur Siang Swiss-Belexpress KM 379A</span>
+              </label>
+              <span id="valNap" class="text-xs font-extrabold text-[#43644F]">3,5 jam</span>
+            </div>
+            <input id="sliderNap" type="range" min="120" max="300" step="30" value="210" class="w-full cursor-pointer" />
+            <p id="napBypassNote" class="hidden text-[11px] font-medium text-[#43644F] bg-[#EBF2ED] rounded-lg px-2.5 py-1.5 mt-1.5 leading-snug"></p>
+            <div class="flex justify-between text-[10px] text-[#5F6B6E]">
+              <span>2 jam</span>
+              <span>3 jam</span>
+              <span>3,5 jam</span>
+              <span>4 jam</span>
+              <span>5 jam</span>
+            </div>
+            <p id="napStatusHint" class="text-[11px] text-[#5F6B6E]">Opsional: matikan centang jika ingin <strong>bablas langsung</strong> ke kota menginap malam tanpa tidur siang di Batang.</p>
+          </div>
+        </div>
+
+        <!-- Control 3: Pilih Kota Menginap Malam 1 -->
+        <div class="panel rounded-3xl p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-xl bg-[#EBF2ED] text-[#43644F] flex items-center justify-center">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+              </span>
+              <h2 class="text-sm font-bold text-[#2D3436]">3. Pilih Kota Menginap Malam 1</h2>
+            </div>
+            <span id="recCityTag" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F9ECE7] text-[#C97B63]">Saran: Salatiga</span>
+          </div>
+
+          <div id="cityCards" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Control 4: Jam Check-out Hari 2 -->
+        <div class="panel rounded-3xl p-5 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-xl bg-[#EBF2ED] text-[#43644F] flex items-center justify-center">
+              <i data-lucide="sunrise" class="w-4 h-4"></i>
+            </span>
+            <h2 class="text-sm font-bold text-[#2D3436]">4. Jam Check-out Hari 2 (Jum, 25 Des)</h2>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs text-[#5F6B6E]">Berangkat dari Hotel Malam 1</span>
+              <span id="valDepart2" class="text-base font-extrabold text-[#43644F]">09:30 WIB</span>
+            </div>
+            <input id="sliderDepart2" type="range" min="420" max="720" step="15" value="570" class="w-full cursor-pointer" />
+            <div class="flex justify-between text-[10px] text-[#5F6B6E] mt-0.5">
+              <span>07:00</span>
+              <span>09:30</span>
+              <span>12:00</span>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-stone-100 space-y-2.5">
+            <div class="rounded-xl bg-[#EBF2ED]/60 border border-[#5E836B]/25 p-2.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label class="inline-flex items-center gap-2 text-xs font-bold text-[#2D3436] cursor-pointer">
+                  <input id="toggleSyncPit2" type="checkbox" checked class="w-4 h-4 accent-[#5E836B] rounded cursor-pointer" />
+                  <span>Pola Pit-stop Hari 2 sama dengan Hari 1</span>
+                </label>
+                <span id="valPit2Summary" class="text-[11px] font-bold text-[#43644F]"></span>
+              </div>
+              <label class="inline-flex items-center gap-2 text-[11px] font-semibold text-[#43644F] cursor-pointer">
+                <input id="toggleBungkus2" type="checkbox" checked class="w-3.5 h-3.5 accent-[#5E836B] rounded cursor-pointer" />
+                <span>Ikut strategi bungkus makan siang Hari 2 (~10:30 WIB)</span>
+              </label>
+              <div id="bungkus2ModeWrap" class="grid grid-cols-2 gap-1.5 pt-0.5">
+                <button type="button" data-bungkus2-mode="auto" class="bungkus2-mode-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer">Rest Area Tol (Auto)</button>
+                <button type="button" id="btnBungkus2City" data-bungkus2-mode="city" class="bungkus2-mode-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-stone-200 bg-white text-[#2D3436] transition cursor-pointer">Sejak di Kota Hotel</button>
+              </div>
+              <div id="smartBungkus2Hint" class="text-xs text-[#43644F] bg-white/90 border border-[#5E836B]/20 rounded-xl p-2.5 leading-relaxed mt-1"></div>
+            </div>
+            <div id="manualPit2Wrap" class="hidden">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs text-[#5F6B6E]">Override Total Pit-stop Hari 2 (Manual)</span>
+                <span id="valPit2" class="text-xs font-bold text-[#C97B63]">30 mnt</span>
+              </div>
+              <input id="sliderPit2" type="range" min="15" max="90" step="15" value="30" class="w-full cursor-pointer" />
+            </div>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- RIGHT COLUMN: Live Timelines, Hotels, Budget & Checklist -->
+      <section class="lg:col-span-7 space-y-5">
+
+        <!-- Google Maps Live Integration Card -->
+        <div class="panel rounded-3xl p-4 sm:p-5 bg-gradient-to-br from-[#F4F8F5] via-white to-[#FAF6F0] border border-[#5E836B]/25">
+          <div class="flex items-start justify-between gap-3 flex-wrap mb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-[#5E836B] text-white flex items-center justify-center shrink-0">
+                <i data-lucide="navigation" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <h2 class="text-sm font-extrabold text-[#2D3436]">Integrasi Google Maps (Rute Live)</h2>
+                <p id="mapsSummaryNote" class="text-[11px] text-[#5F6B6E]">Otomatis menyusun titik pit-stop, bungkus &amp; hotel sesuai pilihan dashboard</p>
+              </div>
+            </div>
+            <button id="btnCopyMaps" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-stone-50 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer">
+              <i data-lucide="copy" class="w-3.5 h-3.5 text-[#5E836B]"></i>
+              <span id="copyMapsLabel">Salin Link ke WA</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <a id="mapsLinkDay1" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-xs font-bold transition shadow-sm">
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="map" class="w-3.5 h-3.5 shrink-0"></i> Rute Hari 1</span>
+              <span id="mapsBadgeDay1" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-white/20">0 titik</span>
+            </a>
+            <a id="mapsLinkDay2" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-[#C97B63] hover:bg-[#B26750] text-white text-xs font-bold transition shadow-sm">
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="map" class="w-3.5 h-3.5 shrink-0"></i> Rute Hari 2</span>
+              <span id="mapsBadgeDay2" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-white/20">0 titik</span>
+            </a>
+            <a id="mapsLinkFull" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-white hover:bg-stone-50 border border-stone-200 text-[#2D3436] text-xs font-bold transition">
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="route" class="w-3.5 h-3.5 text-[#5E836B] shrink-0"></i> Rute Penuh</span>
+              <span class="text-[10px] font-semibold text-[#5F6B6E]">Jkt → Grs</span>
+            </a>
+          </div>
+          <p id="mapsWaypointPreview" class="text-[11px] text-[#5F6B6E] mt-2.5 leading-relaxed"></p>
+        </div>
+
+        <!-- Live Schedule Tabs -->
+        <div class="panel rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#2D3436]">Simulasi Jadwal Real-Time</h2>
+              <p class="text-xs text-[#5F6B6E]">Otomatis menghitung ulang saat jam berangkat atau kota diubah</p>
+            </div>
+            <div class="inline-flex bg-stone-100 p-1 rounded-xl">
+              <button type="button" data-daytab="both" class="daytab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-[#2D3436] shadow-sm transition cursor-pointer">Semua</button>
+              <button type="button" data-daytab="day1" class="daytab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-[#5F6B6E] transition cursor-pointer">Hari 1</button>
+              <button type="button" data-daytab="day2" class="daytab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-[#5F6B6E] transition cursor-pointer">Hari 2</button>
+            </div>
+          </div>
+
+          <!-- Proportion Bar -->
+          <div class="mb-5 rounded-2xl bg-[#FAF6F0] p-3.5 border border-stone-200/70">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-[#5F6B6E] mb-1.5">
+              <span>Proporsi Waktu Hari 1 (Menyetir vs Istirahat/Tidur Siang)</span>
+              <span id="ratioLabel" class="text-[#43644F] font-bold"></span>
+            </div>
+            <div class="w-full h-3 rounded-full overflow-hidden flex bg-stone-200">
+              <div id="barDrive" class="bg-[#C97B63] h-full transition-all duration-300" style="width: 60%"></div>
+              <div id="barPit" class="bg-amber-400 h-full transition-all duration-300" style="width: 10%"></div>
+              <div id="barNap" class="bg-[#5E836B] h-full transition-all duration-300" style="width: 30%"></div>
+            </div>
+            <div class="flex flex-wrap gap-3 mt-2 text-[11px] text-[#5F6B6E]">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#C97B63]"></span> Menyetir</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Pit-stop Bungkus</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#5E836B]"></span> Tidur Siang KM 379A</span>
+            </div>
+          </div>
+
+          <!-- Rendered Timelines -->
+          <div id="timelineOutput" class="space-y-6"></div>
+        </div>
+
+        <!-- Dynamic Hotel Recommendations for Selected Night City -->
+        <div class="panel rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#5E836B]">Rekomendasi Hotel Terverifikasi</span>
+              <h2 id="hotelHeader" class="text-base sm:text-lg font-extrabold text-[#2D3436]">Pilihan Menginap di Salatiga (24–25 Des)</h2>
+            </div>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#FAF6F0] text-[#5F6B6E] border border-stone-200">Peak Natal · Reservasi Awal</span>
+          </div>
+          <div id="hotelList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <div class="mt-3 rounded-2xl bg-[#EBF2ED]/70 p-3 flex items-start gap-2.5">
+            <i data-lucide="phone-call" class="w-4 h-4 text-[#43644F] shrink-0 mt-0.5"></i>
+            <p class="text-xs text-[#2D3436]">
+              <strong>Wajib reservasi transit tidur siang:</strong> Hubungi <strong>Swiss-Belexpress Rest Area KM 379A Batang</strong> di <strong>0813-6777-7379</strong> sebelum 24 Desember agar kamar <em>short-stay</em> aman saat puncak Nataru.
+            </p>
+          </div>
+        </div>
+
+        <!-- Verified Trans-Java Rest Area Directory (Jalur A: Jakarta -> Gresik) -->
+        <div class="panel rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#5E836B]">Panduan Darurat &amp; Terjadwal · Jalur A (Arah Timur)</span>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#2D3436]">Daftar Lengkap Rest Area Jakarta → Gresik</h2>
+            </div>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2D3436] bg-[#FAF6F0] px-3 py-1.5 rounded-xl border border-stone-200 cursor-pointer">
+              <input id="filterTypeA" type="checkbox" class="w-3.5 h-3.5 accent-[#5E836B] rounded cursor-pointer" />
+              <span>Hanya Tipe A (Ada SPBU)</span>
+            </label>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <button type="button" data-ra-seg="all" class="ra-seg-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-[#5E836B] text-white transition cursor-pointer">Semua (27)</button>
+            <button type="button" data-ra-seg="d1a" class="ra-seg-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-100 text-[#5F6B6E] transition cursor-pointer">JKT – Batang (KM 19–379)</button>
+            <button type="button" data-ra-seg="d1b" class="ra-seg-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-100 text-[#5F6B6E] transition cursor-pointer">Batang – Solo (KM 391–487)</button>
+            <button type="button" data-ra-seg="d2" class="ra-seg-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-100 text-[#5F6B6E] transition cursor-pointer">Solo – Gresik (KM 519–725)</button>
+          </div>
+
+          <div id="restAreaGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-72 overflow-y-auto pr-1"></div>
+          <p class="text-[11px] text-[#5F6B6E] mt-2.5">
+            <strong>Keterangan:</strong> <strong>Tipe A</strong> = lengkap (SPBU, toilet banyak, masjid, restoran, parkir luas); <strong>Tipe B</strong> = menengah (toilet, mushola, pujasera, tanpa SPBU); <strong>Tipe C</strong> = kecil/fungsional. Tag hijau menandakan rest area yang masuk jadwal pit-stop aktif Anda.
+          </p>
+        </div>
+
+        <!-- Estimasi Biaya, Rincian E-Toll & Pengingat SPBU -->
+        <div class="panel rounded-3xl p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+          <div class="space-y-2.5">
+            <h3 class="text-sm font-extrabold text-[#2D3436] flex items-center gap-2">
+              <i data-lucide="wallet" class="w-4 h-4 text-[#5E836B]"></i> Estimasi Biaya &amp; Saldo E-Toll (Gol. I)
+            </h3>
+            <div class="text-xs space-y-2 pt-1">
+              <div class="flex justify-between text-[#5F6B6E]">
+                <span>Tol Trans Jawa (Normal 2026)</span>
+                <span class="font-bold text-[#2D3436]">Rp957rb–968rb</span>
+              </div>
+              <div class="flex justify-between text-[#5F6B6E]">
+                <span>Estimasi BBM (~785 km)</span>
+                <span class="font-bold text-[#2D3436]">Rp560rb–1,02jt</span>
+              </div>
+              <div class="pt-2 border-t border-stone-100 flex justify-between font-extrabold text-[#43644F] text-sm">
+                <span>Total Kendaraan</span>
+                <span>Rp1,52jt–1,99jt</span>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-stone-100 space-y-1.5">
+              <p class="text-[11px] font-extrabold text-[#2D3436]">Rincian Saldo E-Toll per Segmen (Gol. I):</p>
+              <div class="text-[11px] text-[#5F6B6E] space-y-1">
+                <div class="flex justify-between"><span>Dalam Kota + Japek/MBZ</span><span class="font-semibold text-[#2D3436]">Rp38.000</span></div>
+                <div class="flex justify-between"><span>Cikopo – Palimanan – Pejagan</span><span class="font-semibold text-[#2D3436]">Rp177.000</span></div>
+                <div class="flex justify-between"><span>Pejagan – Batang – Kalikangkung</span><span class="font-semibold text-[#2D3436]">Rp263.500</span></div>
+                <div class="flex justify-between"><span>Semarang ABC – Solo – Ngawi</span><span class="font-semibold text-[#2D3436]">Rp261.500</span></div>
+                <div class="flex justify-between"><span>Ngawi – Surabaya – Gresik</span><span class="font-semibold text-[#2D3436]">Rp228.000</span></div>
+              </div>
+              <p class="text-[10px] text-[#5F6B6E] leading-relaxed pt-0.5">
+                Siapkan saldo e-toll min. <strong>Rp1.100.000</strong> (termasuk cadangan keluar-masuk gerbang tol hotel).
+              </p>
+            </div>
+          </div>
+
+          <div id="spbuReminderBox" class="rounded-2xl bg-[#FAF6F0] border border-amber-200/80 p-4 text-xs text-[#2D3436] space-y-1.5"></div>
+        </div>
+
+      </section>
+    </div>
+    </div>
+  </main>
+
+  <script>
+    const CITIES = {
+      pekalongan: {
+        id: "pekalongan",
+        name: "Pekalongan",
+        mapsQuery: "Pekalongan, Jawa Tengah",
+        beforeSemarang: true,
+        directFromJktKm: 354,
+        directFromJktMin: 269,
+        endKm: 335,
+        fromBatangKm: 0,
+        fromBatangMin: 0,
+        toGresikKm: 437,
+        toGresikMin: 309,
+        vibe: "Berhenti lebih awal · tanpa nap Batang",
+        hotels: [
+          { name: "ASTON Pekalongan Syariah Hotel & Conference Center", area: "Jl. Imam Bonjol No. 53 · 4.9★", detail: "Bintang 4, lift, kolam renang, resepsionis 24 jam. Telp: (0285) 443-9999 / WA 0811-250-3344." },
+          { name: "Hotel Santika Pekalongan", area: "Jl. Gajah Mada Barat No. 7A · 4.6★", detail: "Lokasi strategis dekat jalur utama, kamar keluarga nyaman. Telp: (0285) 446-0600." }
+        ]
+      },
+      batang379: {
+        id: "batang379",
+        name: "Batang (KM 379A)",
+        mapsQuery: "Swiss-Belexpress Rest Area KM 379A Batang",
+        beforeSemarang: true,
+        directFromJktKm: 383,
+        directFromJktMin: 309,
+        endKm: 379,
+        fromBatangKm: 0,
+        fromBatangMin: 0,
+        toGresikKm: 391,
+        toGresikMin: 270,
+        vibe: "Inap penuh di tol · 50:50 tanpa keluar tol",
+        hotels: [
+          { name: "Swiss-Belexpress Rest Area KM 379A", area: "Travoy Rest Area KM 379A Batang · 4.8★", detail: "Tersedia paket menginap 12 jam atau semalam penuh di dalam tol (lounge & area bermain anak). Telp/WA: 0813-6777-7379." }
+        ]
+      },
+      semarang: {
+        id: "semarang",
+        name: "Semarang",
+        fromBatangKm: 48.3,
+        fromBatangMin: 54,
+        toGresikKm: 350,
+        toGresikMin: 262,
+        vibe: "Paling cepat istirahat malam",
+        hotels: [
+          { name: "Hotel Patra Semarang & Convention", area: "Candi Baru", detail: "Kamar luas, restoran, kolam renang. Telp: (024) 8414141." },
+          { name: "Oak Tree Emerald Semarang", area: "Gajahmungkur", detail: "Suasana tenang, buka 24 jam (weekly hours), kolam renang & restoran." }
+        ]
+      },
+      salatiga: {
+        id: "salatiga",
+        name: "Salatiga",
+        fromBatangKm: 93.1,
+        fromBatangMin: 97,
+        toGresikKm: 304,
+        toGresikMin: 225,
+        vibe: "Paling seimbang & udara sejuk",
+        hotels: [
+          { name: "Kayu Arum Resort", area: "Salatiga", detail: "Resort tenang & asri, buka 24 jam (weekly hours), kolam renang & restoran." },
+          { name: "D'Emmerick Hotel", area: "Argomulyo", detail: "Suasana perbukitan sejuk, buka 24 jam (weekly hours), kolam renang outdoor." }
+        ]
+      },
+      solo: {
+        id: "solo",
+        name: "Solo",
+        fromBatangKm: 148,
+        fromBatangMin: 139,
+        toGresikKm: 258,
+        toGresikMin: 202,
+        vibe: "Dekat tol & Hari 2 lebih singkat",
+        hotels: [
+          { name: "LORIN Solo Hotel", area: "Jl. Adi Sucipto (dekat tol)", detail: "Taman luas, restoran 24 jam (aman tiba agak malam). Telp: (0271) 724500." },
+          { name: "Adhiwangsa Hotel & Convention", area: "Jl. Adi Sucipto", detail: "Praktis dari tol, buka 24 jam (weekly hours), kamar nyaman & kolam renang." }
+        ]
+      },
+      sragen: {
+        id: "sragen",
+        name: "Sragen",
+        fromBatangKm: 178,
+        fromBatangMin: 165,
+        toGresikKm: 225,
+        toGresikMin: 173,
+        vibe: "Hari 2 paling pendek (<3 jam)",
+        hotels: [
+          { name: "Front One Hotel Sragen", area: "Jl. Brigjen Katamso", detail: "Modern & bersih (4,7★), dekat Prabu Cafe & Kedai Tjerita. WA: 0811-2851-0888." },
+          { name: "Hotel Surya Sukowati", area: "Jl. Raya Sragen–Solo", detail: "Kamar luas lantai dasar (minim tangga), sarapan bisa diantar. Telp: 0813-1057-0982." }
+        ]
+      }
+    };
+
+    const DEFAULT_STATE = {
+      depart1: 480, // 08:00
+      trafficMult: 1.2, // Padat Nataru +20%
+      bungkusEnabled: true,
+      pit1Min: 30,
+      pitInterval: 30, // 10-120 mnt
+      pitDur: 10, // 5-25 mnt per toilet/stretch pit-stop
+      raSeg: 'all',
+      onlyTypeA: false,
+      napEnabled: true,
+      napMin: 210, // 3.5 jam
+      syncPit2: true,
+      bungkus2Enabled: true,
+      bungkus2Mode: "auto", // "auto" (Rest Area Tol) | "city" (Bungkus sejak di kota hotel)
+      selectedCity: "salatiga",
+      depart2: 570, // 09:30
+      pit2Min: 30,
+      dayTab: "both",
+      liveEnabled: false,
+      liveKm: 166,
+      liveTime: 780, // 13:00 WIB
+      activePlan: "",
+      darkMode: false,
+      copilotMode: false,
+      autoClock: true
+    };
+
+    const state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+    try {
+      const saved = localStorage.getItem("roadtrip_dashboard_v1");
+      if (saved) {
+        const p = JSON.parse(saved);
+        if (typeof p.depart1 === "number") state.depart1 = p.depart1;
+        if (typeof p.trafficMult === "number") state.trafficMult = p.trafficMult;
+        if (typeof p.bungkusEnabled === "boolean") state.bungkusEnabled = p.bungkusEnabled;
+        if (typeof p.pit1Min === "number") state.pit1Min = p.pit1Min;
+        if (typeof p.pitInterval === "number") state.pitInterval = p.pitInterval;
+        if (typeof p.pitDur === "number") state.pitDur = p.pitDur;
+        if (typeof p.napEnabled === "boolean") state.napEnabled = p.napEnabled;
+        if (typeof p.napMin === "number") state.napMin = p.napMin;
+        if (typeof p.syncPit2 === "boolean") state.syncPit2 = p.syncPit2;
+        if (typeof p.bungkus2Enabled === "boolean") state.bungkus2Enabled = p.bungkus2Enabled;
+        if (p.bungkus2Mode === "auto" || p.bungkus2Mode === "city") state.bungkus2Mode = p.bungkus2Mode;
+        if (p.selectedCity && CITIES[p.selectedCity]) state.selectedCity = p.selectedCity;
+        if (typeof p.depart2 === "number") state.depart2 = p.depart2;
+        if (typeof p.pit2Min === "number") state.pit2Min = p.pit2Min;
+        if (typeof p.liveEnabled === "boolean") state.liveEnabled = p.liveEnabled;
+        if (typeof p.liveKm === "number") state.liveKm = p.liveKm;
+        if (typeof p.liveTime === "number") state.liveTime = p.liveTime;
+        if (typeof p.darkMode === "boolean") state.darkMode = p.darkMode;
+        if (typeof p.copilotMode === "boolean") state.copilotMode = p.copilotMode;
+        if (typeof p.autoClock === "boolean") state.autoClock = p.autoClock;
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem("roadtrip_dashboard_v1", JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function fmtTime(totalMins) {
+      const normalized = ((Math.round(totalMins) % 1440) + 1440) % 1440;
+      const h = Math.floor(normalized / 60);
+      const m = normalized % 60;
+      return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+    }
+
+    function fmtDuration(mins) {
+      const m = Math.round(mins);
+      const h = Math.floor(m / 60);
+      const rem = m % 60;
+      if (h === 0) return `${rem} mnt`;
+      if (rem === 0) return `${h} jam`;
+      return `${h} jam ${rem} mnt`;
+    }
+
+    // Complete verified Trans-Java Jalur A (Arah Timur: Jakarta -> Gresik) Rest Areas
+    const ALL_REST_AREAS = [
+      { km: 19,  seg: "d1a", tipe: "A", ruas: "Jakarta – Cikampek", area: "Bekasi", note: "SPBU, toilet, restoran, 24 jam" },
+      { km: 33,  seg: "d1a", tipe: "B", ruas: "Jakarta – Cikampek", area: "Cikarang", note: "Toilet & pujasera (non-SPBU)" },
+      { km: 39,  seg: "d1a", tipe: "A", ruas: "Jakarta – Cikampek", area: "Cikarang Timur", note: "SPBU, toilet, 24 jam (KM 39A/40A)" },
+      { km: 57,  seg: "d1a", tipe: "A", ruas: "Jakarta – Cikampek", area: "Karawang", note: "Favorit & sangat lengkap, SPBU, 24 jam" },
+      { km: 86,  seg: "d1a", tipe: "B", ruas: "Cikampek – Palimanan", area: "Subang", note: "Toilet, mushola, pujasera (non-SPBU)" },
+      { km: 102, seg: "d1a", tipe: "A", ruas: "Cikampek – Palimanan", area: "Subang", note: "SPBU, KFC/CFC/Simpang Raya — pas bungkus 10.30" },
+      { km: 130, seg: "d1a", tipe: "B", ruas: "Cikampek – Palimanan", area: "Indramayu", note: "Toilet & pujasera (non-SPBU)" },
+      { km: 166, seg: "d1a", tipe: "A", ruas: "Cikampek – Palimanan", area: "Majalengka", note: "SPBU, toilet bersih, makan lengkap — pas bungkus 10.30" },
+      { km: 207, seg: "d1a", tipe: "A", ruas: "Palimanan – Kanci", area: "Cirebon", note: "TRAVOY KM 207A · SPBU, RM Hidangan Sunda" },
+      { km: 228, seg: "d1a", tipe: "A", ruas: "Kanci – Pejagan", area: "Cirebon", note: "SPBU, toilet, pujasera" },
+      { km: 252, seg: "d1a", tipe: "B", ruas: "Pejagan – Pemalang", area: "Brebes", note: "Toilet & pujasera (non-SPBU)" },
+      { km: 275, seg: "d1a", tipe: "B", ruas: "Pejagan – Pemalang", area: "Adiwerna, Tegal", note: "Toilet, food court, EV charger (non-SPBU)" },
+      { km: 287, seg: "d1a", tipe: "A", ruas: "Pejagan – Pemalang", area: "Tegal", note: "SPBU, toilet, pujasera, 24 jam" },
+      { km: 338, seg: "d1a", tipe: "A", ruas: "Pemalang – Batang", area: "Pekalongan", note: "SPBU & fasilitas istirahat, 24 jam" },
+      { km: 379, seg: "d1a", tipe: "A", ruas: "Batang – Semarang", area: "Batang", note: "TITIK TIDUR SIANG · Swiss-Belexpress + SPBU lengkap" },
+      { km: 391, seg: "d1b", tipe: "B", ruas: "Batang – Semarang", area: "Kendal", note: "Toilet & pujasera (non-SPBU)" },
+      { km: 429, seg: "d1b", tipe: "A", ruas: "Semarang – Solo", area: "Ungaran", note: "SPBU, udara sejuk, pemandangan Gunung Ungaran" },
+      { km: 456, seg: "d1b", tipe: "A", ruas: "Semarang – Solo", area: "Salatiga", note: "Resta Pendopo Skybridge · nyaman & bersih" },
+      { km: 487, seg: "d1b", tipe: "C", ruas: "Semarang – Solo", area: "Boyolali", note: "Bale Nglaras · toilet, makan & view rooftop" },
+      { km: 519, seg: "d2",  tipe: "A", ruas: "Solo – Ngawi", area: "Masaran, Sragen", note: "SPBU, masjid, UMKM lokal, 24 jam" },
+      { km: 538, seg: "d2",  tipe: "B", ruas: "Solo – Ngawi", area: "Sragen – Ngawi", note: "Toilet & pujasera (non-SPBU)" },
+      { km: 575, seg: "d2",  tipe: "A", ruas: "Solo – Ngawi", area: "Ngawi", note: "SPBU, toilet luas, pujasera" },
+      { km: 597, seg: "d2",  tipe: "B", ruas: "Ngawi – Kertosono", area: "Madiun", note: "Toilet & pujasera (non-SPBU)" },
+      { km: 626, seg: "d2",  tipe: "A", ruas: "Ngawi – Kertosono", area: "Saradan, Madiun", note: "SPBU, toilet, pujasera" },
+      { km: 678, seg: "d2",  tipe: "B", ruas: "Kertosono – Mojokerto", area: "Jombang", note: "Toilet & pujasera (non-SPBU)" },
+      { km: 695, seg: "d2",  tipe: "B", ruas: "Kertosono – Mojokerto", area: "Jombang", note: "Toilet & pujasera (non-SPBU)" },
+      { km: 725, seg: "d2",  tipe: "A", ruas: "Mojokerto – Surabaya", area: "Mojokerto – Surabaya", note: "SPBU terakhir sebelum Gresik" }
+    ];
+
+    const REST_AREAS_D1A = ALL_REST_AREAS.filter(r => r.seg === "d1a" && r.km < 379);
+    const REST_AREAS_D1B = ALL_REST_AREAS.filter(r => r.seg === "d1b");
+    const REST_AREAS_D2  = ALL_REST_AREAS.filter(r => r.seg === "d2");
+
+    // Snap scheduled pit-stops to real physical Rest Areas along the corridor (never duplicating a KM!)
+    function buildLegStops(startTime, totalDriveMins, intervalMins, pitDurMins, restPool, mode, bungkusTargetTime, bungkusDur, bungkusLabel, legStartKm, legEndKm) {
+      const stops = [];
+      const kmSpan = Math.max(1, legEndKm - legStartKm);
+      const candidates = restPool.filter(r => r.km > legStartKm + 10 && r.km < legEndKm - 10);
+      if (candidates.length === 0) return { stops, totalStopMins: 0 };
+
+      let lastDriveAtStop = 0;
+      let currTime = startTime;
+      let totalStopMins = 0;
+      let bungkusMerged = false;
+
+      candidates.forEach((ra) => {
+        const raDriveFromStart = ((ra.km - legStartKm) / kmSpan) * totalDriveMins;
+        const driveSinceLast = raDriveFromStart - lastDriveAtStop;
+        const estArrivalAtRa = startTime + raDriveFromStart + totalStopMins;
+
+        // Check if this RA is the bungkus target (~10:30 WIB)
+        const isBungkusMatch = ((mode === "d1a" || mode === "d2") && bungkusTargetTime !== null && !bungkusMerged && Math.abs(estArrivalAtRa - bungkusTargetTime) <= 40);
+
+        // Stop if we've driven >= intervalMins (or >= 0.85 * intervalMins when tight) OR it's the bungkus stop
+        const threshold = intervalMins <= 20 ? 12 : Math.max(15, intervalMins * 0.85);
+        if (driveSinceLast >= threshold || isBungkusMatch) {
+          const dur = isBungkusMatch ? bungkusDur : pitDurMins;
+          if (isBungkusMatch) bungkusMerged = true;
+          stops.push({
+            km: ra.km,
+            tipe: ra.tipe,
+            ruas: ra.ruas,
+            area: ra.area,
+            start: estArrivalAtRa,
+            end: estArrivalAtRa + dur,
+            dur,
+            name: `Rest Area KM ${ra.km}A (${ra.area} · Tipe ${ra.tipe})`,
+            isBungkus: isBungkusMatch
+          });
+          lastDriveAtStop = raDriveFromStart;
+          totalStopMins += dur;
+        }
+      });
+
+      // If bungkus was enabled on d1a and no stop matched yet, attach it to the closest RA to bungkusTargetTime
+      if ((mode === "d1a" || mode === "d2") && bungkusTargetTime !== null && !bungkusMerged && candidates.length > 0) {
+        let bestRa = candidates[0];
+        let bestDiff = Infinity;
+        candidates.forEach((ra) => {
+          const est = startTime + ((ra.km - legStartKm) / kmSpan) * totalDriveMins;
+          const diff = Math.abs(est - bungkusTargetTime);
+          if (diff < bestDiff) { bestDiff = diff; bestRa = ra; }
+        });
+        const est = startTime + ((bestRa.km - legStartKm) / kmSpan) * totalDriveMins;
+        stops.push({
+          km: bestRa.km,
+          tipe: bestRa.tipe,
+          ruas: bestRa.ruas,
+          area: bestRa.area,
+          start: est,
+          end: est + bungkusDur,
+          dur: bungkusDur,
+          name: `Rest Area KM ${bestRa.km}A (${bestRa.area} · Tipe ${bestRa.tipe})`,
+          isBungkus: true
+        });
+        stops.sort((a, b) => a.km - b.km);
+        totalStopMins += bungkusDur;
+      }
+
+      return { stops, totalStopMins };
+    }
+
+    function computeSchedule() {
+      const mult = state.trafficMult;
+      const driveToBatang = Math.round(309 * mult);
+
+      // Determine smart 10:30 bungkus rest area
+      const target1030 = 630; // 10:30 WIB
+      const minsDrivenBy1030 = target1030 - state.depart1;
+      const effMinsBy1030 = minsDrivenBy1030 / mult;
+
+      let bungkusPlace = "";
+      let bungkusTime = target1030;
+      let bungkusNote = "";
+
+      if (state.depart1 >= 600) {
+        bungkusPlace = "Beli/Bungkus Sebelum Masuk Tol di Jakarta";
+        bungkusTime = state.depart1;
+        bungkusNote = "Karena berangkat ≥10:00 WIB, beli makan siang siap santap di Jakarta sebelum masuk tol agar langsung makan tepat waktu di jalan.";
+      } else if (effMinsBy1030 < 120) {
+        bungkusPlace = "Rest Area KM 102A Tol Cipali (Subang)";
+        bungkusTime = Math.max(state.depart1 + Math.round(101 * mult), 600);
+        bungkusNote = "Posisi sekitar jam 10:30 di koridor Subang: praktis bungkus di KFC, CFC, Starbucks, atau Simpang Raya KM 102A (buka 09.00–22.30).";
+      } else if (effMinsBy1030 < 160) {
+        bungkusPlace = "Rest Area KM 166A Tol Cipali";
+        bungkusTime = Math.max(state.depart1 + Math.round(145 * mult), 615);
+        bungkusNote = "Posisi ideal jam 10:30 di KM 166A: pilihan restoran lengkap, toilet bersih, sekaligus peregangan kaki Bunda.";
+      } else {
+        bungkusPlace = "Rest Area TRAVOY KM 207A Palikanci";
+        bungkusTime = Math.max(state.depart1 + Math.round(168 * mult), 615);
+        bungkusNote = "Karena berangkat lebih pagi, sekitar jam 10:30 sudah di Palikanci: bisa bungkus RM Hidangan Sunda di KM 207A.";
+      }
+
+      const d1aPlan = buildLegStops(
+        state.depart1,
+        driveToBatang,
+        state.pitInterval,
+        state.pitDur,
+        REST_AREAS_D1A,
+        "d1a",
+        (state.bungkusEnabled && state.depart1 < 600) ? bungkusTime : null,
+        state.pit1Min,
+        bungkusPlace,
+        0,
+        379
+      );
+
+      const effectiveNapMin = state.napEnabled ? state.napMin : 0;
+      const arriveBatang = state.depart1 + driveToBatang + d1aPlan.totalStopMins;
+      const departBatang = arriveBatang + effectiveNapMin;
+
+      // Evaluate all 6 cities (2 early-stop pre-Semarang options without separate Batang nap + 4 post-Batang cities)
+      const cityResults = {};
+      let bestCity = "pekalongan";
+      const order = ["pekalongan", "batang379", "semarang", "salatiga", "solo", "sragen"];
+      order.forEach((cid) => {
+        const c = CITIES[cid];
+        const cityEndKm = c.endKm || { semarang: 425, salatiga: 460, solo: 500, sragen: 530 }[cid];
+
+        let d1DriveTotal = driveToBatang;
+        let d1aStopsCity = d1aPlan.stops;
+        let d1aStopMinsCity = d1aPlan.totalStopMins;
+        let leg1b = 0;
+        let d1bPlan = { stops: [], totalStopMins: 0 };
+        let napMinCity = effectiveNapMin;
+        let arriveNight = 0;
+
+        if (c.beforeSemarang) {
+          d1DriveTotal = Math.round(c.directFromJktMin * mult);
+          const preRas = REST_AREAS_D1A.filter(r => r.km < cityEndKm);
+          const prePlan = buildLegStops(
+            state.depart1,
+            d1DriveTotal,
+            state.pitInterval,
+            state.pitDur,
+            preRas,
+            "d1a",
+            (state.bungkusEnabled && state.depart1 < 600) ? bungkusTime : null,
+            state.pit1Min,
+            bungkusPlace,
+            0,
+            cityEndKm
+          );
+          d1aStopsCity = prePlan.stops;
+          d1aStopMinsCity = prePlan.totalStopMins;
+          napMinCity = 0;
+          arriveNight = state.depart1 + d1DriveTotal + d1aStopMinsCity;
+        } else {
+          leg1b = Math.round(c.fromBatangMin * Math.max(1.0, mult - 0.05));
+          d1bPlan = buildLegStops(departBatang, leg1b, state.pitInterval, state.pitDur, ALL_REST_AREAS, "d1b", null, 0, "", 379, cityEndKm);
+          d1DriveTotal = driveToBatang + leg1b;
+          arriveNight = departBatang + leg1b + d1bPlan.totalStopMins;
+        }
+
+        const day2Drive = Math.round(c.toGresikMin * Math.max(1.0, mult - 0.1));
+
+        // Smart Day 2 Bungkus Rest Area recommender (prioritizes Tipe A / proper dining RAs near ~10:30 WIB)
+        const d2Candidates = ALL_REST_AREAS.filter(r => r.km > cityEndKm + 10 && r.km < 735);
+        const d2Proper = d2Candidates.filter(r => r.tipe === "A");
+        const poolForBungkus2 = d2Proper.length > 0 ? d2Proper : d2Candidates;
+        const kmSpan2 = Math.max(1, 745 - cityEndKm);
+
+        let bungkus2Place = "";
+        let bungkus2Time = 630;
+        let bungkus2Note = "";
+        let bungkus2Km = null;
+
+        const bungkus2InCity = state.bungkus2Mode === "city" || state.depart2 >= 615;
+        if (bungkus2InCity) {
+          bungkus2Place = `Bungkus Makan Siang sejak di ${c.name} Sebelum Masuk Tol`;
+          bungkus2Time = state.depart2;
+          bungkus2Note = state.bungkus2Mode === "city"
+            ? `Bungkus makan siang proper langsung di ${c.name} sebelum masuk tol (bisa pesan saat sarapan/check-out hotel atau mampir resto lokal). Di tol cukup pit-stop singkat peregangan & toilet.`
+            : `Karena check-out ≥10:15 WIB, lebih praktis bungkus makan siang proper di ${c.name} sebelum masuk tol agar langsung santap tepat waktu.`;
+        } else if (poolForBungkus2.length > 0) {
+          let bestRa2 = poolForBungkus2[0];
+          let bestDiff2 = Infinity;
+          poolForBungkus2.forEach((ra) => {
+            const estAtRa = state.depart2 + ((ra.km - cityEndKm) / kmSpan2) * day2Drive;
+            const diff = Math.abs(estAtRa - 630);
+            if (diff < bestDiff2) {
+              bestDiff2 = diff;
+              bestRa2 = ra;
+            }
+          });
+          bungkus2Km = bestRa2.km;
+          bungkus2Time = Math.round(state.depart2 + ((bestRa2.km - cityEndKm) / kmSpan2) * day2Drive);
+          bungkus2Place = `Rest Area KM ${bestRa2.km}A (${bestRa2.area} · Tipe ${bestRa2.tipe})`;
+          bungkus2Note = `${bestRa2.ruas} — ${bestRa2.note}. Pilihan proper terdekat dari ${c.name} sekitar jam 10:30 WIB sebelum antrean siang.`;
+        }
+
+        const d2BungkusTarget = (state.syncPit2 && state.bungkus2Enabled && !bungkus2InCity && bungkus2Km !== null) ? bungkus2Time : null;
+        const d2Plan = state.syncPit2
+          ? buildLegStops(state.depart2, day2Drive, state.pitInterval, state.pitDur, ALL_REST_AREAS, "d2", d2BungkusTarget, state.pit1Min, bungkus2Place, cityEndKm, 745)
+          : { stops: [], totalStopMins: state.pit2Min };
+
+        // Ensure if a proper Tipe A RA was picked for Day 2 bungkus, the bungkus stop snaps to it when available
+        if (state.syncPit2 && state.bungkus2Enabled && bungkus2Km !== null) {
+          const bStop = d2Plan.stops.find(s => s.isBungkus);
+          if (bStop) {
+            bungkus2Time = bStop.start;
+            bungkus2Place = bStop.name;
+          }
+        }
+
+        const totalD2Pit = state.syncPit2 ? d2Plan.totalStopMins : state.pit2Min;
+        const arriveGresik = state.depart2 + day2Drive + totalD2Pit;
+
+        cityResults[cid] = {
+          d1DriveTotal, d1aStops: d1aStopsCity, d1aStopMins: d1aStopMinsCity,
+          leg1b, d1bStops: d1bPlan.stops, d1bStopMins: d1bPlan.totalStopMins,
+          napMinCity, arriveNight,
+          day2Drive, d2Stops: d2Plan.stops, totalD2Pit, arriveGresik,
+          bungkus2Place, bungkus2Time, bungkus2Note, bungkus2InCity
+        };
+        if (arriveNight <= 1230) {
+          bestCity = cid;
+        }
+      });
+
+      const activeCity = CITIES[state.selectedCity];
+      const activeCalc = cityResults[state.selectedCity];
+
+      const km47Time = state.depart1 + 45;
+      const hitsContraflow = km47Time >= 360 && km47Time <= 960;
+
+      return {
+        driveToBatang,
+        d1aStops: activeCalc.d1aStops,
+        pit1: activeCalc.d1aStopMins + activeCalc.d1bStopMins,
+        bungkusPlace,
+        bungkusTime,
+        bungkusNote,
+        effectiveNapMin: activeCalc.napMinCity,
+        arriveBatang,
+        departBatang,
+        cityResults,
+        bestCity,
+        activeCity,
+        activeCalc,
+        hitsContraflow,
+        km47Time
+      };
+    }
+
+    function mapsSearchUrl(query) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
+
+    function raMapsQuery(km, area) {
+      if (km === 379) return "Swiss-Belexpress Rest Area KM 379A Batang";
+      const found = ALL_REST_AREAS.find(r => r.km === km);
+      const ruas = found ? found.ruas : "Tol Trans Jawa";
+      const loc = area || (found ? found.area : "");
+      return `Rest Area KM ${km}A ${loc} ${ruas}`.trim();
+    }
+
+    function pickMapsWaypoints(rawList, maxCount = 9) {
+      // Deduplicate while preserving order
+      const seen = new Set();
+      const unique = [];
+      rawList.forEach(item => {
+        if (!item || !item.query || seen.has(item.query)) return;
+        seen.add(item.query);
+        unique.push(item);
+      });
+      if (unique.length <= maxCount) {
+        return { picked: unique, truncated: false, total: unique.length };
+      }
+      // Always keep priority items (bungkus / KM 379A), evenly sample the rest
+      const priority = unique.filter(x => x.priority);
+      const others = unique.filter(x => !x.priority);
+      const slotsLeft = Math.max(0, maxCount - priority.length);
+      const sampled = [];
+      if (slotsLeft > 0 && others.length > 0) {
+        for (let i = 0; i < slotsLeft; i++) {
+          const idx = Math.min(others.length - 1, Math.round((i * (others.length - 1)) / Math.max(1, slotsLeft - 1)));
+          if (!sampled.includes(others[idx])) sampled.push(others[idx]);
+        }
+      }
+      const pickedSet = new Set([...priority, ...sampled]);
+      const picked = unique.filter(x => pickedSet.has(x)).slice(0, maxCount);
+      return { picked, truncated: true, total: unique.length };
+    }
+
+    function buildMapsDirUrl(origin, destination, waypoints) {
+      const params = new URLSearchParams({
+        api: "1",
+        origin,
+        destination,
+        travelmode: "driving"
+      });
+      if (waypoints && waypoints.length > 0) {
+        params.set("waypoints", waypoints.map(w => w.query).join("|"));
+      }
+      return `https://www.google.com/maps/dir/?${params.toString()}`;
+    }
+
+    function buildGoogleMapsBundle(calc) {
+      const c = calc.activeCity;
+      const ac = calc.activeCalc;
+      const origin1 = "Woodland Park Residence, Kalibata, Jakarta Selatan";
+      const cityDest = c.mapsQuery || `${c.name}, Jawa Tengah`;
+      const finalDest = "Gresik, Jawa Timur";
+
+      const d1Raw = [];
+      calc.d1aStops.forEach(s => {
+        d1Raw.push({
+          label: `KM ${s.km}A`,
+          query: raMapsQuery(s.km),
+          priority: Boolean(s.isBungkus)
+        });
+      });
+      if (state.napEnabled && !c.beforeSemarang) {
+        d1Raw.push({
+          label: "KM 379A Batang (Tidur Siang)",
+          query: "Swiss-Belexpress Rest Area KM 379A Batang",
+          priority: true
+        });
+      }
+      ac.d1bStops.forEach(s => {
+        d1Raw.push({
+          label: `KM ${s.km}A`,
+          query: raMapsQuery(s.km),
+          priority: false
+        });
+      });
+
+      const d2Raw = [];
+      if (ac.d2Stops.length > 0) {
+        ac.d2Stops.forEach(s => {
+          d2Raw.push({
+            label: `KM ${s.km}A`,
+            query: raMapsQuery(s.km),
+            priority: Boolean(s.isBungkus)
+          });
+        });
+      } else {
+        d2Raw.push({ label: "KM 575A", query: raMapsQuery(575), priority: false });
+      }
+
+      const d1Wp = pickMapsWaypoints(d1Raw, 9);
+      const d2Wp = pickMapsWaypoints(d2Raw, 9);
+      const fullWp = [];
+      if (state.napEnabled && !c.beforeSemarang) fullWp.push({ label: "KM 379A Batang", query: "Swiss-Belexpress Rest Area KM 379A Batang" });
+      fullWp.push({ label: c.name, query: cityDest });
+
+      return {
+        urlDay1: buildMapsDirUrl(origin1, cityDest, d1Wp.picked),
+        urlDay2: buildMapsDirUrl(cityDest, finalDest, d2Wp.picked),
+        urlFull: buildMapsDirUrl(origin1, finalDest, fullWp),
+        d1Wp,
+        d2Wp,
+        cityName: c.name
+      };
+    }
+
+    // 15 Tool-Verified Trans-Java Corridor Anchors (Jakarta KM 0 -> Gresik KM 745)
+    const CORRIDOR_ANCHORS = [
+      { km: 0,   lat: -6.2555, lng: 106.8564, label: "Jakarta (Woodland Park)" },
+      { km: 57,  lat: -6.3227, lng: 107.3376, label: "Karawang (Japek)" },
+      { km: 207, lat: -6.7063, lng: 108.5570, label: "Cirebon (Palikanci)" },
+      { km: 287, lat: -6.8699, lng: 109.1030, label: "Tegal (Pejagan-Pemalang)" },
+      { km: 335, lat: -6.8898, lng: 109.6746, label: "Pekalongan" },
+      { km: 379, lat: -6.9579, lng: 110.0146, label: "Batang (KM 379A)" },
+      { km: 425, lat: -6.9931, lng: 110.4208, label: "Semarang" },
+      { km: 460, lat: -7.3319, lng: 110.4928, label: "Salatiga" },
+      { km: 500, lat: -7.5561, lng: 110.8317, label: "Solo (Surakarta)" },
+      { km: 530, lat: -7.4264, lng: 111.0222, label: "Sragen" },
+      { km: 575, lat: -7.4038, lng: 111.4461, label: "Ngawi" },
+      { km: 626, lat: -7.6298, lng: 111.5239, label: "Madiun" },
+      { km: 678, lat: -7.6029, lng: 112.0869, label: "Kertosono" },
+      { km: 710, lat: -7.4664, lng: 112.4338, label: "Mojokerto" },
+      { km: 745, lat: -7.1652, lng: 112.6520, label: "Gresik" }
+    ];
+
+    function haversineKm(lat1, lng1, lat2, lng2) {
+      const R = 6371;
+      const toRad = d => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function projectLatLngToKm(lat, lng) {
+      let bestKm = 0;
+      let bestDist = Infinity;
+      let nearestLabel = CORRIDOR_ANCHORS[0].label;
+      for (let i = 0; i < CORRIDOR_ANCHORS.length - 1; i++) {
+        const a = CORRIDOR_ANCHORS[i];
+        const b = CORRIDOR_ANCHORS[i + 1];
+        const dx = b.lng - a.lng;
+        const dy = b.lat - a.lat;
+        const lenSq = dx * dx + dy * dy;
+        let t = lenSq > 0 ? ((lng - a.lng) * dx + (lat - a.lat) * dy) / lenSq : 0;
+        t = Math.max(0, Math.min(1, t));
+        const pLat = a.lat + t * dy;
+        const pLng = a.lng + t * dx;
+        const d = haversineKm(lat, lng, pLat, pLng);
+        if (d < bestDist) {
+          bestDist = d;
+          bestKm = a.km + t * (b.km - a.km);
+          nearestLabel = t < 0.5 ? a.label : b.label;
+        }
+      }
+      const clampedKm = Math.max(0, Math.min(745, Math.round(bestKm)));
+      return {
+        km: clampedKm,
+        distKm: Math.round(bestDist * 10) / 10,
+        offCorridor: bestDist > 60,
+        nearestLabel
+      };
+    }
+
+    function computeEffectiveLiveSpeed(rawSpeedMps, prevSmoothedKmh, trafficMult) {
+      const fallbackKmh = 75 / Math.max(0.8, trafficMult || 1.2);
+      if (typeof rawSpeedMps !== "number" || !Number.isFinite(rawSpeedMps) || rawSpeedMps < 0) {
+        return { displayKmh: null, etaSpeedKmh: fallbackKmh, source: "fallback" };
+      }
+      const rawKmh = rawSpeedMps * 3.6;
+      if (rawKmh < 10) {
+        return { displayKmh: Math.round(rawKmh), etaSpeedKmh: fallbackKmh, source: "fallback" };
+      }
+      const clamped = Math.max(25, Math.min(100, rawKmh));
+      const smoothed = (typeof prevSmoothedKmh === "number" && Number.isFinite(prevSmoothedKmh))
+        ? Math.round(0.4 * clamped + 0.6 * prevSmoothedKmh)
+        : Math.round(clamped);
+      return {
+        displayKmh: Math.round(rawKmh),
+        etaSpeedKmh: Math.max(25, Math.min(100, smoothed)),
+        source: "gps"
+      };
+    }
+
+    const gpsRuntime = {
+      active: false,
+      watchId: null,
+      status: "idle", // idle | searching | active | error
+      message: "",
+      smoothedKmh: null,
+      displayKmh: null,
+      offCorridor: false,
+      lastRadarAlertKm: null,
+      distKm: 0,
+      lastUpdateText: ""
+    };
+
+    function getCurrentPhoneMins() {
+      const now = new Date();
+      return now.getHours() * 60 + now.getMinutes();
+    }
+
+    function syncPhoneClockIfAuto() {
+      if (!state.autoClock) return;
+      const nowMins = getCurrentPhoneMins();
+      if (state.liveTime !== nowMins) {
+        state.liveTime = nowMins;
+        render();
+      }
+    }
+
+    function stopGpsTracking(keepMessage = false) {
+      if (gpsRuntime.watchId !== null && navigator.geolocation) {
+        try { navigator.geolocation.clearWatch(gpsRuntime.watchId); } catch (e) {}
+      }
+      gpsRuntime.watchId = null;
+      gpsRuntime.active = false;
+      if (!keepMessage) {
+        gpsRuntime.status = "idle";
+        gpsRuntime.message = "";
+        gpsRuntime.smoothedKmh = null;
+        gpsRuntime.displayKmh = null;
+        gpsRuntime.offCorridor = false;
+      }
+    }
+
+    function computeRestAreaRadar(liveKm, speedKmh, restAreas) {
+      const safeSpeed = Math.max(25, Number(speedKmh) || 65);
+      const nextAny = restAreas.find(r => r.km > liveKm) || null;
+      const nextSpbu = restAreas.find(r => r.km > liveKm && r.tipe === "A") || null;
+      if (!nextAny) {
+        return { nextAny: null, nextSpbu: null, distKm: 0, etaMins: 0, approaching: false, spbuDistKm: 0 };
+      }
+      const distKm = Math.max(0, Math.round(nextAny.km - liveKm));
+      const etaMins = distKm > 0 ? Math.max(1, Math.round((distKm / safeSpeed) * 60)) : 0;
+      const approaching = distKm > 0 && distKm <= 8;
+      const spbuDistKm = nextSpbu ? Math.max(0, Math.round(nextSpbu.km - liveKm)) : 0;
+      return { nextAny, nextSpbu, distKm, etaMins, approaching, spbuDistKm };
+    }
+
+    function buildFamilyWaMessage({ liveKm, nearestArea, liveTimeStr, speedText, targetName, remKm, etaStr, nextRaLabel }) {
+      const lines = [
+        "Update posisi perjalanan Jakarta -> Gresik",
+        `Posisi: KM ${liveKm}A (dekat ${nearestArea}) · ${liveTimeStr} WIB`,
+        `Kecepatan: ${speedText}`,
+        `Target hari ini: ${targetName} (sisa ${remKm} km)`,
+        `Estimasi tiba (ETA): ~${etaStr} WIB`
+      ];
+      if (nextRaLabel) lines.push(`Rest Area di depan: ${nextRaLabel}`);
+      const text = lines.join("\n");
+      return { text, waUrl: `https://wa.me/?text=${encodeURIComponent(text)}` };
+    }
+
+    function startGpsTracking() {
+      stopGpsTracking(false);
+      if (typeof window !== "undefined" && window.isSecureContext === false) {
+        gpsRuntime.status = "error";
+        gpsRuntime.message = "GPS diblokir browser karena file dibuka lokal (bukan HTTPS). Upload sebagai index.html ke GitHub Pages (https://) agar GPS aktif — Jam HP Auto & slider KM tetap bisa dipakai sekarang.";
+        render();
+        return;
+      }
+      if (!navigator.geolocation) {
+        gpsRuntime.status = "error";
+        gpsRuntime.message = "Browser ini tidak mendukung GPS. Gunakan tombol KM cepat atau buka file di Chrome/Safari HP.";
+        render();
+        return;
+      }
+      gpsRuntime.active = true;
+      gpsRuntime.status = "searching";
+      gpsRuntime.message = "Mencari sinyal GPS HP...";
+      state.liveEnabled = true;
+      if (state.autoClock) state.liveTime = getCurrentPhoneMins();
+      render();
+
+      try {
+        gpsRuntime.watchId = navigator.geolocation.watchPosition(
+          (pos) => {
+            const { latitude, longitude, speed, accuracy } = pos.coords;
+            const proj = projectLatLngToKm(latitude, longitude);
+            const spd = computeEffectiveLiveSpeed(speed, gpsRuntime.smoothedKmh, state.trafficMult);
+            gpsRuntime.status = "active";
+            gpsRuntime.offCorridor = proj.offCorridor;
+            gpsRuntime.distKm = proj.distKm;
+            gpsRuntime.displayKmh = spd.displayKmh;
+            if (spd.source === "gps") gpsRuntime.smoothedKmh = spd.etaSpeedKmh;
+            state.liveKm = Math.min(725, proj.km);
+            if (state.autoClock) state.liveTime = getCurrentPhoneMins();
+            const now = new Date();
+            gpsRuntime.lastUpdateText = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+            gpsRuntime.message = proj.offCorridor
+              ? `GPS terbaca (${proj.distKm} km dari koridor Tol Trans-Jawa — dipetakan ke KM ${state.liveKm}A). Akurasi ±${Math.round(accuracy || 0)} m.`
+              : `GPS terkunci di sekitar ${proj.nearestLabel} (akurasi ±${Math.round(accuracy || 0)} m, update ${gpsRuntime.lastUpdateText} WIB).`;
+            saveState();
+            render();
+          },
+          (err) => {
+            stopGpsTracking(true);
+            gpsRuntime.status = "error";
+            if (err && err.code === 1) {
+              gpsRuntime.message = "Izin GPS diblokir (wajar jika dibuka di pratinjau chat). Untuk GPS aktif, buka file ini langsung di Chrome/Safari HP (HTTPS) — tombol KM manual tetap siap dipakai.";
+            } else if (err && err.code === 3) {
+              gpsRuntime.message = "Sinyal GPS belum merespons (timeout). Pastikan GPS HP menyala, atau gunakan kontrol KM manual sementara.";
+            } else {
+              gpsRuntime.message = "Lokasi GPS belum tersedia saat ini. Kontrol KM manual dan pintasan Google Maps tetap bisa dipakai normal.";
+            }
+            render();
+          },
+          { enableHighAccuracy: true, maximumAge: 10000, timeout: 15000 }
+        );
+      } catch (e) {
+        stopGpsTracking(true);
+        gpsRuntime.status = "error";
+        gpsRuntime.message = "GPS diblokir oleh jendela pratinjau. Buka file di browser HP (HTTPS) untuk GPS aktif, atau gunakan kontrol KM manual.";
+        render();
+      }
+    }
+
+    function render() {
+      const calc = computeSchedule();
+      const c = calc.activeCity;
+      const ac = calc.activeCalc;
+
+      // Sync control labels
+      document.getElementById("valDepart1").textContent = `${fmtTime(state.depart1)} WIB`;
+      document.getElementById("sliderDepart1").value = state.depart1;
+      document.getElementById("toggleBungkus").checked = state.bungkusEnabled;
+      document.getElementById("sliderPit1").disabled = !state.bungkusEnabled;
+      document.getElementById("valPit1").textContent = state.bungkusEnabled ? `${state.pit1Min} mnt` : "Nonaktif";
+      document.getElementById("sliderPit1").value = state.pit1Min;
+      const napBypassEl = document.getElementById("napBypassNote");
+      document.getElementById("toggleNap").checked = state.napEnabled;
+      document.getElementById("toggleNap").disabled = Boolean(c.beforeSemarang);
+      document.getElementById("sliderNap").disabled = !state.napEnabled || Boolean(c.beforeSemarang);
+      if (c.beforeSemarang) {
+        document.getElementById("valNap").textContent = "Tanpa Nap (Inap Penuh)";
+        napBypassEl.textContent = `Otomatis nonaktif: karena kamu memilih berhenti penuh di ${c.name}, tidak perlu tidur siang terpisah di KM 379A Batang.`;
+        napBypassEl.classList.remove("hidden");
+      } else {
+        document.getElementById("valNap").textContent = state.napEnabled
+          ? `${(state.napMin / 60).toFixed(1).replace(".0", "").replace(".", ",")} jam`
+          : "Bablas (0 mnt)";
+        napBypassEl.classList.add("hidden");
+      }
+      document.getElementById("sliderNap").value = state.napMin;
+      document.getElementById("toggleSyncPit2").checked = state.syncPit2;
+      document.getElementById("toggleBungkus2").checked = state.bungkus2Enabled;
+      document.getElementById("btnBungkus2City").textContent = `Sejak di ${c.name}`;
+      const b2Wrap = document.getElementById("bungkus2ModeWrap");
+      b2Wrap.classList.toggle("opacity-50", !state.bungkus2Enabled);
+      b2Wrap.classList.toggle("pointer-events-none", !state.bungkus2Enabled);
+      document.querySelectorAll(".bungkus2-mode-btn").forEach((btn) => {
+        const mode = btn.getAttribute("data-bungkus2-mode");
+        btn.className = mode === state.bungkus2Mode
+          ? "bungkus2-mode-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer"
+          : "bungkus2-mode-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-stone-200 bg-white hover:bg-stone-50 text-[#2D3436] transition cursor-pointer";
+      });
+      document.getElementById("manualPit2Wrap").classList.toggle("hidden", state.syncPit2);
+      document.getElementById("valPit2Summary").textContent = state.syncPit2
+        ? `${ac.d2Stops.length}× stop · ${fmtDuration(ac.totalD2Pit)}`
+        : `Manual ${state.pit2Min} mnt`;
+      document.getElementById("valDepart2").textContent = `${fmtTime(state.depart2)} WIB`;
+      document.getElementById("sliderDepart2").value = state.depart2;
+      document.getElementById("valPit2").textContent = `${state.pit2Min} mnt`;
+      document.getElementById("valPitDur").textContent = `${state.pitDur} mnt`;
+      document.getElementById("sliderPitDur").value = state.pitDur;
+      document.getElementById("valBumilPitSummary").textContent = `Tiap ${state.pitInterval} mnt · ${state.pitDur} mnt`;
+      document.getElementById("valIntervalSlider").textContent = `${state.pitInterval} mnt`;
+      document.getElementById("sliderInterval").value = state.pitInterval;
+      const noteEl = document.getElementById("intervalNote");
+      if (state.pitInterval <= 25) {
+        noteEl.textContent = "Jarak fisik antar rest area Trans Jawa rata-rata 15–35 km (±15–30 mnt). Jadwal otomatis menandai setiap rest area yang dilewati.";
+        noteEl.classList.remove("hidden");
+      } else {
+        noteEl.classList.add("hidden");
+      }
+      document.querySelectorAll(".interval-btn").forEach((btn) => {
+        const iv = Number(btn.getAttribute("data-interval"));
+        btn.className = iv === state.pitInterval
+          ? "interval-btn py-1 px-1 rounded-lg text-[11px] font-semibold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer"
+          : "interval-btn py-1 px-1 rounded-lg text-[11px] font-semibold border border-stone-200 bg-white hover:bg-stone-50 text-[#2D3436] transition cursor-pointer";
+      });
+      document.getElementById("sliderPit2").value = state.pit2Min;
+
+      // Preset button styling
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        const v = Number(btn.getAttribute("data-preset-d1"));
+        btn.className = v === state.depart1
+          ? "preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#5E836B] text-white transition cursor-pointer"
+          : "preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-[#2D3436] transition cursor-pointer";
+      });
+
+      // Traffic button styling
+      document.querySelectorAll(".traffic-btn").forEach((btn) => {
+        const v = Number(btn.getAttribute("data-traffic"));
+        btn.className = v === state.trafficMult
+          ? "traffic-btn py-2 px-2 rounded-xl text-xs font-semibold border border-[#5E836B] bg-[#EBF2ED] text-[#43644F] transition cursor-pointer"
+          : "traffic-btn py-2 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white hover:bg-stone-50 text-[#2D3436] transition cursor-pointer";
+      });
+
+      // Smart Bungkus Box
+      const hintEl = document.getElementById("smartBungkusHint");
+      if (state.bungkusEnabled) {
+        hintEl.innerHTML = `<strong>Target ~${fmtTime(calc.bungkusTime)} WIB · ${calc.bungkusPlace}</strong><br/>${calc.bungkusNote}`;
+      } else {
+        hintEl.innerHTML = `Strategi bungkus nonaktif. Disarankan tetap berhenti tiap 2 jam untuk peregangan kaki Bunda.`;
+      }
+
+      const hint2El = document.getElementById("smartBungkus2Hint");
+      if (state.bungkus2Enabled && ac.bungkus2InCity) {
+        hint2El.innerHTML = `<strong>Target ~${fmtTime(ac.bungkus2Time)} WIB · ${ac.bungkus2Place}</strong><br/>${ac.bungkus2Note}`;
+      } else if (state.bungkus2Enabled && state.syncPit2) {
+        hint2El.innerHTML = `<strong>Target ~${fmtTime(ac.bungkus2Time)} WIB · ${ac.bungkus2Place}</strong><br/>${ac.bungkus2Note}`;
+      } else if (state.bungkus2Enabled && !state.syncPit2) {
+        hint2El.innerHTML = `<strong>Target ~${fmtTime(ac.bungkus2Time)} WIB · ${ac.bungkus2Place}</strong><br/>${ac.bungkus2Note}`;
+      } else {
+        hint2El.innerHTML = `Strategi bungkus Hari 2 nonaktif; pit-stop tetap berjalan untuk peregangan &amp; toilet Bunda.`;
+      }
+
+      // Google Maps Integration Panel Update
+      const mapsBundle = buildGoogleMapsBundle(calc);
+      document.getElementById("mapsLinkDay1").href = mapsBundle.urlDay1;
+      document.getElementById("mapsLinkDay2").href = mapsBundle.urlDay2;
+      document.getElementById("mapsLinkFull").href = mapsBundle.urlFull;
+      document.getElementById("mapsBadgeDay1").textContent = `${mapsBundle.d1Wp.picked.length} titik`;
+      document.getElementById("mapsBadgeDay2").textContent = `${mapsBundle.d2Wp.picked.length} titik`;
+      const d1ListStr = mapsBundle.d1Wp.picked.map(x => x.label).join(" → ") || "Langsung";
+      const d2ListStr = mapsBundle.d2Wp.picked.map(x => x.label).join(" → ") || "Langsung";
+      const truncNote = (mapsBundle.d1Wp.truncated || mapsBundle.d2Wp.truncated)
+        ? ` <span class="text-[#C97B63] font-semibold">(dibatasi maks. 9 titik prioritas/hari sesuai batas Google Maps)</span>`
+        : "";
+      document.getElementById("mapsWaypointPreview").innerHTML =
+        `<strong>H1:</strong> Jakarta → ${d1ListStr} → ${c.name} · <strong>H2:</strong> ${c.name} → ${d2ListStr} → Gresik${truncNote}`;
+
+      // KPI Strip
+      if (c.beforeSemarang) {
+        document.getElementById("kpiBatangLabel").textContent = c.id === "batang379" ? "Inap Penuh di KM 379A" : "Mode Berhenti Awal";
+        document.getElementById("kpiBatang").textContent = fmtDuration(ac.d1DriveTotal);
+        document.getElementById("kpiBatangSub").textContent = c.id === "batang379"
+          ? "Langsung tidur semalam tanpa keluar tol"
+          : `Langsung ke ${c.name} (tanpa nap Batang)`;
+      } else {
+        document.getElementById("kpiBatangLabel").textContent = state.napEnabled ? "Tiba Batang (KM 379A)" : "Lewat Batang (Bablas)";
+        document.getElementById("kpiBatang").textContent = fmtTime(calc.arriveBatang);
+        document.getElementById("kpiBatangSub").textContent = state.napEnabled
+          ? `Tidur siang s.d. ${fmtTime(calc.departBatang)} WIB`
+          : `Bablas langsung ke ${c.name}`;
+      }
+
+      document.getElementById("kpiNight").textContent = fmtTime(ac.arriveNight);
+      document.getElementById("kpiNightSub").textContent = c.beforeSemarang
+        ? `di ${c.name} (${c.directFromJktKm} km dari Jakarta)`
+        : `di ${c.name} (${c.fromBatangKm} km dari Batang)`;
+
+      const nightBadge = document.getElementById("kpiNightBadge");
+      if (ac.arriveNight <= 1230) {
+        nightBadge.textContent = "Nyaman";
+        nightBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
+      } else if (ac.arriveNight <= 1290) {
+        nightBadge.textContent = "Agak Malam";
+        nightBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800";
+      } else {
+        nightBadge.textContent = "Terlalu Malam";
+        nightBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800";
+      }
+
+      document.getElementById("kpiGresik").textContent = fmtTime(ac.arriveGresik);
+      document.getElementById("kpiGresikSub").textContent = `Sisa ${c.toGresikKm} km (${fmtDuration(ac.day2Drive)})`;
+
+      const cfEl = document.getElementById("kpiContraflow");
+      const cfSub = document.getElementById("kpiContraflowSub");
+      if (calc.hitsContraflow) {
+        cfEl.textContent = "Aktif (KM 47–70)";
+        cfEl.className = "text-base sm:text-lg font-extrabold text-amber-700 mt-1.5";
+        cfSub.textContent = `Lewat ~${fmtTime(calc.km47Time)} WIB (jadwal 06:00–16:00)`;
+      } else {
+        cfEl.textContent = "Di Luar Jadwal";
+        cfEl.className = "text-base sm:text-lg font-extrabold text-emerald-700 mt-1.5";
+        cfSub.textContent = `Lewat ~${fmtTime(calc.km47Time)} WIB (lebih lengang)`;
+      }
+
+      // City Cards
+      document.getElementById("recCityTag").textContent = `Saran: ${CITIES[calc.bestCity].name}`;
+      const cityCardsEl = document.getElementById("cityCards");
+      cityCardsEl.innerHTML = Object.values(CITIES).map((city) => {
+        const res = calc.cityResults[city.id];
+        const isSel = state.selectedCity === city.id;
+        const isRec = calc.bestCity === city.id;
+        const lateFlag = res.arriveNight > 1290;
+        return `
+          <button type="button" data-city="${city.id}" class="text-left p-3 rounded-2xl border-2 transition cursor-pointer ${isSel ? "city-active" : "border-stone-200 bg-white hover:border-[#5E836B]/50"}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-bold text-sm text-[#2D3436]">${city.name}</span>
+              <div class="flex items-center gap-1 shrink-0">
+                ${city.beforeSemarang ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-[#F9ECE7] text-[#C97B63]">Tanpa Nap</span>` : ""}
+                ${isRec ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[#5E836B] text-white">Pas</span>` : ""}
+              </div>
+            </div>
+            <p class="text-xs font-extrabold mt-1 ${lateFlag ? "text-rose-600" : "text-[#43644F]"}">Tiba ~${fmtTime(res.arriveNight)} WIB</p>
+            <p class="text-[11px] text-[#5F6B6E] mt-0.5">H2 ke Gresik: ${city.toGresikKm} km</p>
+          </button>
+        `;
+      }).join("");
+
+      // Proportion bar Day 1
+      const totalDriveD1 = ac.d1DriveTotal;
+      const totalD1 = totalDriveD1 + calc.pit1 + calc.effectiveNapMin;
+      document.getElementById("barDrive").style.width = `${(totalDriveD1 / totalD1) * 100}%`;
+      document.getElementById("barPit").style.width = `${(calc.pit1 / totalD1) * 100}%`;
+      document.getElementById("barNap").style.width = `${(calc.effectiveNapMin / totalD1) * 100}%`;
+      document.getElementById("ratioLabel").textContent = `Setir ${fmtDuration(totalDriveD1)} · Rehat ${fmtDuration(calc.pit1 + calc.effectiveNapMin)}`;
+
+      // Day Tab buttons
+      document.querySelectorAll(".daytab-btn").forEach((btn) => {
+        const t = btn.getAttribute("data-daytab");
+        btn.className = t === state.dayTab
+          ? "daytab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-[#2D3436] shadow-sm transition cursor-pointer"
+          : "daytab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-[#5F6B6E] transition cursor-pointer";
+      });
+
+      // Timelines (with scheduled bumil stretch & toilet pit-stops)
+      const day1Items = [
+        {
+          time: `${fmtTime(state.depart1)} WIB`,
+          title: "Berangkat dari Woodland Park Residence",
+          desc: "Sarapan dulu di rumah, isi BBM penuh, pasang bantal punggung & seatbelt bumil di bawah perut.",
+          color: "bg-[#5E836B]"
+        }
+      ];
+
+      if (state.bungkusEnabled && state.depart1 >= 600) {
+        day1Items.push({
+          time: `${fmtTime(state.depart1)} WIB`,
+          title: "Beli/Bungkus Makan Siang Sebelum Masuk Tol",
+          desc: "Karena berangkat ≥10:00 WIB, langsung bungkus makan siang di Jakarta agar bisa santap tepat waktu.",
+          color: "bg-amber-500"
+        });
+      }
+
+      let lunchAdded = false;
+      calc.d1aStops.forEach((st, idx) => {
+        if (st.isBungkus) {
+          day1Items.push({
+            time: `${fmtTime(st.start)} – ${fmtTime(st.end)} WIB (${st.dur} mnt)`,
+            title: `Pit-stop #${idx + 1} · Bungkus Makan Siang & Peregangan · ${st.name}`,
+            desc: "Digabung otomatis dengan jadwal istirahat Bunda: beli makan siang sebelum antrean puncak, ke toilet, dan jalan santai 10 menit.",
+            color: "bg-amber-500",
+            mapsUrl: mapsSearchUrl(raMapsQuery(st.km))
+          });
+          const eatTime = Math.max(st.end + 45, 720);
+          if (eatTime < calc.arriveBatang - 20 && !lunchAdded) {
+            lunchAdded = true;
+            day1Items.push({
+              time: `~${fmtTime(eatTime)} WIB`,
+              title: "Makan Siang Tepat Waktu (Makanan Bungkus)",
+              desc: "Santap makan siang hangat tepat jam makan tanpa perlu antre di rest area saat jam puncak.",
+              color: "bg-[#C97B63]"
+            });
+          }
+        } else {
+          day1Items.push({
+            time: `${fmtTime(st.start)} – ${fmtTime(st.end)} WIB (${st.dur} mnt)`,
+            title: `Pit-stop #${idx + 1} · Peregangan & Toilet Bumil · ${st.name}`,
+            desc: `Berhenti terjadwal tiap ${state.pitInterval} menit: jalan ringan 5–10 menit melancarkan sirkulasi kaki, ke toilet, dan ganti posisi anak.`,
+            color: "bg-teal-500",
+            mapsUrl: mapsSearchUrl(raMapsQuery(st.km))
+          });
+        }
+      });
+
+      if (!c.beforeSemarang) {
+        if (state.napEnabled) {
+          day1Items.push({
+            time: `${fmtTime(calc.arriveBatang)} – ${fmtTime(calc.departBatang)} WIB`,
+            title: `Tidur Siang Proper · Swiss-Belexpress KM 379A Batang (${fmtDuration(state.napMin)})`,
+            desc: "Istirahat di kasur hotel tanpa keluar tol Tegal. Bunda meluruskan kaki, anak tidur siang nyenyak, Ayah power nap.",
+            color: "bg-[#43644F]",
+            mapsUrl: mapsSearchUrl("Swiss-Belexpress Rest Area KM 379A Batang")
+          });
+        } else {
+          day1Items.push({
+            time: `~${fmtTime(calc.arriveBatang)} WIB`,
+            title: "Lewat Rest Area KM 379A Batang (Mode Bablas)",
+            desc: `Tidak tidur siang di Batang — langsung lanjut menuju ${c.name} dengan tetap mengikuti jadwal pit-stop peregangan.`,
+            color: "bg-stone-400"
+          });
+        }
+
+        ac.d1bStops.forEach((st) => {
+          day1Items.push({
+            time: `${fmtTime(st.start)} – ${fmtTime(st.end)} WIB (${st.dur} mnt)`,
+            title: `Pit-stop Malam · Toilet & Peregangan · ${st.name}`,
+            desc: `Istirahat singkat terjadwal agar Bunda tetap nyaman menuju ${c.name}.`,
+            color: "bg-teal-500",
+            mapsUrl: mapsSearchUrl(raMapsQuery(st.km))
+          });
+        });
+      }
+
+      day1Items.push({
+        time: `${fmtTime(ac.arriveNight)} WIB`,
+        title: c.id === "batang379"
+          ? "Tiba & Menginap Penuh Semalam · Swiss-Belexpress KM 379A Batang"
+          : `Tiba & Check-in Hotel di ${c.name}`,
+        desc: c.beforeSemarang
+          ? `Berhenti penuh lebih awal tanpa tidur siang terpisah di Batang (${c.directFromJktKm} km dari Jakarta, ~${fmtDuration(ac.d1DriveTotal)} menyetir, ${calc.d1aStops.length}× pit-stop terjadwal). Bunda & anak bisa langsung istirahat sore–malam dengan tenang.`
+          : `Perjalanan ${c.fromBatangKm} km (~${fmtDuration(ac.leg1b)}) dari Batang (${calc.d1aStops.length + ac.d1bStops.length}× pit-stop terjadwal di Hari 1). Langsung makan malam & tidur nyenyak.`,
+        color: "bg-[#C97B63]",
+        mapsUrl: mapsSearchUrl(c.mapsQuery || `${c.name}, Jawa Tengah`)
+      });
+
+      const day2Items = [
+        {
+          time: `${fmtTime(state.depart2)} WIB`,
+          title: `Sarapan Santai & Check-out dari ${c.name}`,
+          desc: "Hari Raya Natal (25 Des): jalan tol relatif lengang, pembatasan truk sumbu 3+ masih berlaku.",
+          color: "bg-[#5E836B]"
+        }
+      ];
+
+      if (state.bungkus2Enabled && ac.bungkus2InCity) {
+        day2Items.push({
+          time: `${fmtTime(state.depart2)} WIB`,
+          title: `Bungkus Makan Siang sejak di ${c.name} Sebelum Masuk Tol`,
+          desc: state.bungkus2Mode === "city"
+            ? `Pesan/bungkus makan siang proper langsung di ${c.name} sebelum masuk tol (praktis, pilihan kuliner lebih lengkap & bebas antre di rest area).`
+            : `Karena check-out ≥10:15 WIB, langsung bungkus makan siang proper di ${c.name} sebelum masuk tol.`,
+          color: "bg-amber-500",
+          mapsUrl: mapsSearchUrl(`Restoran keluarga ${c.name}`)
+        });
+      }
+
+      if (ac.d2Stops.length > 0) {
+        let lunch2Added = false;
+        ac.d2Stops.forEach((st, idx) => {
+          if (st.isBungkus) {
+            day2Items.push({
+              time: `${fmtTime(st.start)} – ${fmtTime(st.end)} WIB (${st.dur} mnt)`,
+              title: `Pit-stop Hari 2 #${idx + 1} · Bungkus Makan Siang & Peregangan · ${st.name}`,
+              desc: "Pola sama seperti Hari 1: beli makan siang sebelum antrean puncak, ke toilet, dan peregangan kaki Bunda.",
+              color: "bg-amber-500",
+              mapsUrl: mapsSearchUrl(raMapsQuery(st.km))
+            });
+            const eat2Time = Math.max(st.end + 45, 720);
+            if (eat2Time < ac.arriveGresik - 20 && !lunch2Added) {
+              lunch2Added = true;
+              day2Items.push({
+                time: `~${fmtTime(eat2Time)} WIB`,
+                title: "Makan Siang Tepat Waktu (Makanan Bungkus Hari 2)",
+                desc: "Santap makan siang hangat tepat waktu tanpa antre sebelum tiba di Gresik.",
+                color: "bg-[#C97B63]"
+              });
+            }
+          } else {
+            day2Items.push({
+              time: `${fmtTime(st.start)} – ${fmtTime(st.end)} WIB (${st.dur} mnt)`,
+              title: `Pit-stop Hari 2 #${idx + 1} · Peregangan & Toilet Bumil · ${st.name}`,
+              desc: `Berhenti terjadwal tiap ${state.pitInterval} menit (sama seperti Hari 1) untuk peregangan kaki Bunda, ke toilet, dan ganti posisi duduk anak.`,
+              color: "bg-teal-500",
+              mapsUrl: mapsSearchUrl(raMapsQuery(st.km))
+            });
+            if (state.bungkus2Enabled && ac.bungkus2InCity && !lunch2Added && st.end >= 705 && st.end < ac.arriveGresik - 20) {
+              lunch2Added = true;
+              day2Items.push({
+                time: `~${fmtTime(Math.max(st.end, 720))} WIB`,
+                title: `Makan Siang Tepat Waktu (Bungkus dari ${c.name})`,
+                desc: `Santap bekal makan siang hangat dari ${c.name} di mobil atau area duduk rest area tanpa perlu antre pesan makan.`,
+                color: "bg-[#C97B63]"
+              });
+            }
+          }
+        });
+      } else {
+        const midDay2Time = state.depart2 + Math.round(ac.day2Drive * 0.5);
+        day2Items.push({
+          time: `${fmtTime(midDay2Time)} – ${fmtTime(midDay2Time + state.pit2Min)} WIB`,
+          title: "Pit-stop Peregangan & Toilet (Rest Area KM 575A Ngawi / KM 626A Madiun)",
+          desc: `Istirahat ${state.pit2Min} menit untuk sirkulasi kaki Bunda, ke toilet, dan cek BBM.`,
+          color: "bg-teal-500"
+        });
+      }
+
+      day2Items.push({
+        time: `${fmtTime(ac.arriveGresik)} WIB`,
+        title: "Tiba di Gresik!",
+        desc: `Total perjalanan Hari 2: ${c.toGresikKm} km (${fmtDuration(ac.day2Drive)} menyetir). Sampai tujuan dalam kondisi segar.`,
+        color: "bg-[#43644F]"
+      });
+
+      const renderList = (label, badge, items) => `
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-extrabold text-[#2D3436]">${label}</h3>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FAF6F0] text-[#5F6B6E] border border-stone-200">${badge}</span>
+          </div>
+          <div class="space-y-3 border-l-2 border-stone-200 ml-2 pl-4">
+            ${items.map(it => `
+              <div class="relative">
+                <span class="w-3 h-3 rounded-full ${it.color} absolute -left-[23px] top-1 ring-4 ring-white"></span>
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <p class="text-xs font-bold text-[#43644F]">${it.time}</p>
+                  ${it.mapsUrl ? `<a href="${it.mapsUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EBF2ED] hover:bg-[#5E836B] text-[#43644F] hover:text-white transition">Maps ↗</a>` : ""}
+                </div>
+                <p class="text-sm font-bold text-[#2D3436]">${it.title}</p>
+                <p class="text-xs text-[#5F6B6E] mt-0.5 leading-relaxed">${it.desc}</p>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+
+      let htmlOut = "";
+      if (state.dayTab === "both" || state.dayTab === "day1") {
+        const d1Badge = c.beforeSemarang ? `Jakarta → ${c.name} (Inap Penuh)` : `Jakarta → Batang → ${c.name}`;
+        htmlOut += renderList("Hari 1 · Kamis, 24 Desember 2026", d1Badge, day1Items);
+      }
+      if (state.dayTab === "both" || state.dayTab === "day2") {
+        htmlOut += renderList("Hari 2 · Jumat, 25 Desember 2026 (Natal)", `${c.name} → Gresik`, day2Items);
+      }
+      document.getElementById("timelineOutput").innerHTML = htmlOut;
+
+      // Dynamic Hotel Recommendations
+      document.getElementById("hotelHeader").textContent = `Pilihan Menginap di ${c.name} (24–25 Des)`;
+      document.getElementById("hotelList").innerHTML = c.hotels.map(h => `
+        <div class="rounded-2xl bg-[#FAF6F0] p-4 border border-stone-200/80">
+          <div class="flex items-start justify-between gap-2">
+            <p class="font-bold text-sm text-[#2D3436]">${h.name}</p>
+            <a href="${mapsSearchUrl(`${h.name} ${c.name}`)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white border border-[#5E836B]/30 text-[#43644F] hover:bg-[#5E836B] hover:text-white transition">Maps ↗</a>
+          </div>
+          <p class="text-[11px] font-semibold text-[#5E836B] mt-0.5">${h.area}</p>
+          <p class="text-xs text-[#5F6B6E] mt-1.5 leading-relaxed">${h.detail}</p>
+        </div>
+      `).join("");
+
+
+
+      // Render Rest Area Directory Grid with active scheduled badges
+      const scheduledKms = new Set([
+        ...((state.napEnabled && !c.beforeSemarang) || c.id === "batang379" ? [379] : []),
+        ...calc.d1aStops.map(s => s.km),
+        ...ac.d1bStops.map(s => s.km),
+        ...ac.d2Stops.map(s => s.km)
+      ]);
+      document.querySelectorAll(".ra-seg-btn").forEach((btn) => {
+        const seg = btn.getAttribute("data-ra-seg");
+        btn.className = seg === state.raSeg
+          ? "ra-seg-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-[#5E836B] text-white transition cursor-pointer"
+          : "ra-seg-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-100 text-[#5F6B6E] hover:bg-stone-200 transition cursor-pointer";
+      });
+      document.getElementById("filterTypeA").checked = state.onlyTypeA;
+
+      const filteredRas = ALL_REST_AREAS.filter((ra) => {
+        if (state.raSeg !== "all" && ra.seg !== state.raSeg) return false;
+        if (state.onlyTypeA && ra.tipe !== "A") return false;
+        return true;
+      });
+
+      document.getElementById("restAreaGrid").innerHTML = filteredRas.map((ra) => {
+        const isSched = scheduledKms.has(ra.km);
+        const tipeColor = ra.tipe === "A" ? "bg-emerald-100 text-emerald-800" : (ra.tipe === "B" ? "bg-amber-100 text-amber-800" : "bg-stone-200 text-stone-700");
+        return `
+          <div class="rounded-xl p-2.5 border text-xs ${isSched ? "bg-[#F2F7F4] border-[#5E836B]/50" : "bg-[#FAF6F0] border-stone-200/70"}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-extrabold text-[#2D3436]">KM ${ra.km}A · ${ra.area}</span>
+              <div class="flex items-center gap-1 shrink-0">
+                ${isSched ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#5E836B] text-white">${ra.km === 379 ? (c.id === "batang379" ? "Inap Penuh" : "Tidur Siang") : "Terjadwal"}</span>` : ""}
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${tipeColor}">Tipe ${ra.tipe}${ra.tipe === "A" ? " · ⛽" : ""}</span>
+                <a href="${mapsSearchUrl(raMapsQuery(ra.km, ra.area))}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-white border border-stone-200 text-[#43644F] hover:bg-[#5E836B] hover:text-white transition">Maps ↗</a>
+              </div>
+            </div>
+            <p class="text-[11px] text-[#5F6B6E] mt-0.5">${ra.ruas} — ${ra.note}</p>
+          </div>
+        `;
+      }).join("");
+
+      // Quick Scenario active styling & custom plan visibility
+      let hasCustomPlan = false;
+      try { hasCustomPlan = Boolean(localStorage.getItem("roadtrip_custom_scenario_v1")); } catch (e) {}
+      const customBtn = document.getElementById("btnLoadCustomPlan");
+      customBtn.classList.toggle("hidden", !hasCustomPlan);
+      document.querySelectorAll(".plan-btn").forEach((btn) => {
+        const pid = btn.getAttribute("data-plan");
+        if (pid === "custom" && !hasCustomPlan) return;
+        const active = state.activePlan === pid;
+        btn.className = active
+          ? "plan-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer shadow-sm"
+          : "plan-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold border border-stone-200 bg-white hover:bg-[#EBF2ED] text-[#2D3436] transition cursor-pointer";
+      });
+
+      // Live Position Recalculator & Dynamic Emergency Hospital Link
+      const liveToggle = document.getElementById("toggleLivePos");
+      const livePanel = document.getElementById("livePosPanel");
+      const liveBadge = document.getElementById("livePosBadge");
+      liveToggle.checked = state.liveEnabled;
+      livePanel.classList.toggle("hidden", !state.liveEnabled);
+      liveBadge.textContent = state.liveEnabled ? `Aktif · KM ${state.liveKm}` : "Nonaktif";
+      liveBadge.className = state.liveEnabled
+        ? "text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#5E836B] text-white"
+        : "text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-100 text-[#5F6B6E]";
+
+      const nearestRa = ALL_REST_AREAS.reduce((best, r) => Math.abs(r.km - state.liveKm) < Math.abs(best.km - state.liveKm) ? r : best, ALL_REST_AREAS[0]);
+      document.getElementById("valLiveKm").textContent = `KM ${state.liveKm}A · Dekat ${nearestRa.area}`;
+      document.getElementById("sliderLiveKm").value = state.liveKm;
+      document.getElementById("valLiveTime").textContent = `${fmtTime(state.liveTime)} WIB`;
+      document.getElementById("sliderLiveTime").value = Math.min(1320, Math.max(300, state.liveTime));
+      const autoClkBtn = document.getElementById("btnUseNowTime");
+      autoClkBtn.textContent = state.autoClock ? "Jam HP Auto: Aktif" : "Aktifkan Jam HP Auto";
+      autoClkBtn.className = state.autoClock
+        ? "px-2 py-0.5 rounded-md bg-[#5E836B] text-white text-[10px] font-bold transition cursor-pointer"
+        : "px-2 py-0.5 rounded-md bg-[#EBF2ED] hover:bg-[#5E836B] text-[#43644F] hover:text-white text-[10px] font-bold transition cursor-pointer";
+
+      // Compute active ETA speed (GPS smoothed speed when moving, else traffic fallback)
+      const speedEval = (gpsRuntime.status === "active" && gpsRuntime.smoothedKmh !== null)
+        ? { displayKmh: gpsRuntime.displayKmh, etaSpeedKmh: gpsRuntime.smoothedKmh, source: "gps" }
+        : computeEffectiveLiveSpeed(null, null, state.trafficMult);
+
+      // Update GPS status indicators in both Mode Di Jalan & Mode Co-Pilot
+      const dotColor = gpsRuntime.status === "active"
+        ? (gpsRuntime.offCorridor ? "bg-amber-500" : "bg-emerald-500 animate-pulse")
+        : (gpsRuntime.status === "searching" ? "bg-amber-400 animate-pulse" : (gpsRuntime.status === "error" ? "bg-rose-500" : "bg-stone-400"));
+      document.getElementById("liveGpsDot").className = `w-2.5 h-2.5 rounded-full ${dotColor} shrink-0`;
+      document.getElementById("copilotGpsDot").className = `w-2.5 h-2.5 rounded-full ${dotColor} shrink-0`;
+
+      const speedText = gpsRuntime.status === "active"
+        ? (gpsRuntime.displayKmh !== null && gpsRuntime.displayKmh >= 10 ? `${gpsRuntime.displayKmh} km/jam` : "0 km/jam (berhenti)")
+        : `est. ${Math.round(speedEval.etaSpeedKmh)} km/jam`;
+
+      document.getElementById("liveGpsStatusLabel").textContent = gpsRuntime.status === "active"
+        ? `GPS Aktif · KM ${state.liveKm}A · ${speedText}`
+        : (gpsRuntime.status === "searching" ? "Mencari sinyal GPS HP..." : (gpsRuntime.status === "error" ? "GPS Tidak Tersedia (Mode Manual)" : "GPS HP: Nonaktif (Mode Manual)"));
+
+      document.getElementById("copilotGpsStatusText").textContent = gpsRuntime.status === "active"
+        ? `GPS Aktif · KM ${state.liveKm}A · ${speedText} · ${fmtTime(state.liveTime)} WIB`
+        : `${state.autoClock ? "Jam HP" : "Simulasi"} ${fmtTime(state.liveTime)} WIB · KM ${state.liveKm}A (${speedText})`;
+
+      const liveMsgEl = document.getElementById("liveGpsMessage");
+      const copMsgEl = document.getElementById("copilotGpsHint");
+      if (gpsRuntime.message) {
+        liveMsgEl.textContent = gpsRuntime.message;
+        liveMsgEl.classList.remove("hidden");
+        copMsgEl.textContent = gpsRuntime.message;
+        copMsgEl.classList.remove("hidden");
+      } else {
+        liveMsgEl.classList.add("hidden");
+        copMsgEl.classList.add("hidden");
+      }
+
+      document.querySelectorAll(".gps-toggle-btn").forEach((btn) => {
+        btn.textContent = gpsRuntime.active ? "⏹ Matikan GPS" : "📍 Aktifkan GPS HP";
+        btn.className = gpsRuntime.active
+          ? "gps-toggle-btn px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold transition cursor-pointer shrink-0"
+          : "gps-toggle-btn px-2.5 py-1 rounded-lg bg-[#5E836B] hover:bg-[#43644F] text-white text-[10px] font-bold transition cursor-pointer shrink-0";
+      });
+
+      const hospLink = document.getElementById("emergencyHospitalLink");
+      const hospSub = document.getElementById("emergencyHospitalSub");
+      if (state.liveEnabled) {
+        hospLink.href = mapsSearchUrl(`Rumah Sakit IGD terdekat ${nearestRa.area}`);
+        hospSub.textContent = `Dekat ${nearestRa.area}`;
+      } else {
+        hospLink.href = mapsSearchUrl("Rumah Sakit IGD terdekat");
+        hospSub.textContent = "Cari di Maps";
+      }
+
+      if (state.liveEnabled) {
+        const targets = [
+          { id: "pekalongan", name: "Pekalongan", km: 335 },
+          { id: "batang379", name: "Batang KM 379A", km: 379 },
+          { id: "semarang", name: "Semarang", km: 425 },
+          { id: "salatiga", name: "Salatiga", km: 460 },
+          { id: "solo", name: "Solo", km: 500 },
+          { id: "sragen", name: "Sragen", km: 530 },
+          { id: "gresik", name: "Gresik (Tujuan)", km: 745 }
+        ].filter(t => t.km > state.liveKm + 5);
+
+        const effSpeedKmh = speedEval.etaSpeedKmh;
+        const rows = targets.map(t => {
+          const remKm = t.km - state.liveKm;
+          const driveMin = Math.round((remKm / effSpeedKmh) * 60);
+          const pitCount = Math.max(0, Math.floor(driveMin / Math.max(15, state.pitInterval)));
+          const stopMin = pitCount * state.pitDur;
+          const eta = state.liveTime + driveMin + stopMin;
+          return { ...t, remKm, driveMin, stopMin, eta };
+        });
+
+        const cityRows = rows.filter(r => r.id !== "gresik");
+        const safeCity = cityRows.filter(r => r.eta <= 1230).pop() || cityRows[0];
+        const gresikRow = rows.find(r => r.id === "gresik");
+
+        let recHtml = "";
+        if (safeCity) {
+          const statusMsg = safeCity.eta <= 1230
+            ? `Dari <strong>KM ${state.liveKm}A pukul ${fmtTime(state.liveTime)} WIB</strong>, pilihan paling nyaman tiba ≤20:30 adalah <strong>${safeCity.name}</strong> (estimasi tiba <strong>${fmtTime(safeCity.eta)} WIB</strong>, sisa ${safeCity.remKm} km).`
+            : `Dari <strong>KM ${state.liveKm}A pukul ${fmtTime(state.liveTime)} WIB</strong>, perjalanan sudah cukup sore/malam — disarankan berhenti secepatnya di <strong>${safeCity.name}</strong> (estimasi tiba <strong>${fmtTime(safeCity.eta)} WIB</strong>).`;
+          recHtml = `
+            <p class="text-[#2D3436] leading-relaxed">${statusMsg}</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${rows.slice(0, 5).map(r => `
+                <span class="px-2 py-1 rounded-lg text-[10px] font-bold ${r.eta <= 1230 ? "bg-[#EBF2ED] text-[#43644F]" : (r.eta <= 1290 ? "bg-amber-100 text-amber-800" : "bg-rose-100 text-rose-800")}">
+                  ${r.name}: ~${fmtTime(r.eta)}
+                </span>
+              `).join("")}
+            </div>
+            <button type="button" data-apply-live-city="${safeCity.id}" class="w-full py-1.5 px-3 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-[11px] font-bold transition cursor-pointer">
+              Terapkan Saran: Menginap di ${safeCity.name}
+            </button>
+          `;
+        } else if (gresikRow) {
+          recHtml = `
+            <p class="text-[#2D3436] leading-relaxed">Kamu sudah di etape akhir menuju <strong>Gresik</strong>! Dari KM ${state.liveKm}A pukul ${fmtTime(state.liveTime)} WIB, sisa <strong>${gresikRow.remKm} km</strong> (estimasi tiba <strong>${fmtTime(gresikRow.eta)} WIB</strong>).</p>
+          `;
+        }
+        document.getElementById("liveRecBox").innerHTML = recHtml;
+      }
+
+      // Pengingat SPBU Strategis (Khusus Tipe A — Tipe B tidak ada SPBU)
+      const spbu1 = c.id === "pekalongan"
+        ? { km: 207, label: "KM 207A Palikanci atau KM 228A Kanci" }
+        : { km: 228, label: "KM 228A Kanci atau KM 379A Batang" };
+      const spbu2 = (c.id === "pekalongan" || c.id === "batang379" || c.id === "semarang")
+        ? { km: 519, label: "KM 519A Sragen atau KM 575A Ngawi" }
+        : { km: 575, label: "KM 575A Ngawi atau KM 626A Madiun" };
+      document.getElementById("spbuReminderBox").innerHTML = `
+        <p class="font-extrabold text-amber-900 flex items-center gap-1">⛽ Pengingat SPBU (Hanya Rest Area Tipe A)</p>
+        <p class="text-[#5F6B6E] leading-relaxed">Rest Area Tipe B <strong>tidak ada SPBU</strong>. Berangkat tangki penuh dari Jakarta, lalu jadwalkan isi ulang aman di:</p>
+        <div class="space-y-1 pt-0.5">
+          <div class="flex items-center justify-between gap-2">
+            <span>• <strong>Hari 1:</strong> ${spbu1.label}</span>
+            <a href="${mapsSearchUrl(raMapsQuery(spbu1.km))}" target="_blank" rel="noopener noreferrer" class="shrink-0 text-[10px] font-bold text-[#43644F] hover:underline">Maps ↗</a>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span>• <strong>Hari 2:</strong> ${spbu2.label}</span>
+            <a href="${mapsSearchUrl(raMapsQuery(spbu2.km))}" target="_blank" rel="noopener noreferrer" class="shrink-0 text-[10px] font-bold text-[#43644F] hover:underline">Maps ↗</a>
+          </div>
+        </div>
+      `;
+
+      // Dark Mode & Co-Pilot View sync
+      document.body.classList.toggle("dark-mode", state.darkMode);
+      document.getElementById("darkBtnLabel").textContent = state.darkMode ? "Mode Siang" : "Mode Malam";
+      document.getElementById("copilotView").classList.toggle("hidden", !state.copilotMode);
+      document.getElementById("planningView").classList.toggle("hidden", state.copilotMode);
+      document.getElementById("copilotBtnLabel").textContent = state.copilotMode ? "Mode Lengkap" : "Mode Co-Pilot";
+
+      // Update Radar Rest Area & Co-Pilot View dynamic content
+      const radar = computeRestAreaRadar(state.liveKm, speedEval.etaSpeedKmh, ALL_REST_AREAS);
+      const nextRaAhead = radar.nextAny || ALL_REST_AREAS[ALL_REST_AREAS.length - 1];
+      const distToNextRa = radar.nextAny ? radar.distKm : 0;
+      const minsToNextRa = radar.nextAny ? radar.etaMins : 0;
+      const etaNextRa = state.liveTime + minsToNextRa;
+
+      // Trigger gentle chime once when entering <= 8 km alert zone for a Rest Area while GPS is active
+      if (radar.approaching && radar.nextAny) {
+        if (gpsRuntime.status === "active" && gpsRuntime.lastRadarAlertKm !== radar.nextAny.km) {
+          gpsRuntime.lastRadarAlertKm = radar.nextAny.km;
+          playGentleChime();
+        }
+      } else if (radar.nextAny && gpsRuntime.lastRadarAlertKm !== null && state.liveKm >= gpsRuntime.lastRadarAlertKm) {
+        gpsRuntime.lastRadarAlertKm = null;
+      }
+
+      const copRadarBanner = document.getElementById("copilotRaRadarBanner");
+      const copRadarText = document.getElementById("copilotRaRadarText");
+      if (radar.approaching && radar.nextAny) {
+        copRadarBanner.classList.remove("hidden");
+        copRadarText.textContent = `🔔 SIAP MASUK! Rest Area KM ${radar.nextAny.km}A tinggal ${radar.distKm} km (~${radar.etaMins} mnt) — Ambil lajur kiri`;
+      } else {
+        copRadarBanner.classList.add("hidden");
+      }
+
+      const spbuNoteText = radar.nextSpbu
+        ? (radar.nextAny && radar.nextSpbu.km === radar.nextAny.km
+            ? `⛽ Rest Area ini Tipe A (ada SPBU & fasilitas lengkap)`
+            : `⛽ SPBU terdekat berikutnya: KM ${radar.nextSpbu.km}A · ${radar.nextSpbu.area} (${radar.spbuDistKm} km lagi)`)
+        : "Sudah melewati seluruh Rest Area Jalur A menuju keluar Gresik.";
+
+      document.getElementById("copilotNextRaName").textContent = `Rest Area KM ${nextRaAhead.km}A · ${nextRaAhead.area} (Tipe ${nextRaAhead.tipe}${nextRaAhead.tipe === "A" ? " · ⛽" : ""})`;
+      document.getElementById("copilotNextRaNote").textContent = `${nextRaAhead.ruas} — ${nextRaAhead.note}`;
+      document.getElementById("copilotNextSpbuNote").textContent = spbuNoteText;
+      document.getElementById("copilotEtaNextRa").textContent = `${fmtTime(etaNextRa)} WIB`;
+      document.getElementById("copilotEtaNextRaSub").textContent = `${distToNextRa} km · ~${fmtDuration(minsToNextRa)} (${speedEval.source === "gps" ? `GPS ${Math.round(speedEval.etaSpeedKmh)} km/jam` : "est. tol"})`;
+
+      // Update Mode Di Jalan Radar Box
+      const liveRadarBox = document.getElementById("liveRadarBox");
+      if (liveRadarBox) {
+        liveRadarBox.className = radar.approaching
+          ? "rounded-2xl bg-amber-50 border border-amber-400 p-3 text-xs space-y-1.5"
+          : "rounded-2xl bg-[#EBF2ED]/70 border border-[#5E836B]/30 p-3 text-xs space-y-1.5";
+        liveRadarBox.innerHTML = radar.nextAny ? `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold ${radar.approaching ? "text-amber-900" : "text-[#43644F]"}">
+              ${radar.approaching ? "🔔 SIAP MASUK REST AREA" : "📡 Radar Rest Area Berikutnya"}
+            </span>
+            <a href="${mapsSearchUrl(raMapsQuery(radar.nextAny.km, radar.nextAny.area))}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-[#43644F] hover:underline shrink-0">Maps ↗</a>
+          </div>
+          <p class="font-bold text-[#2D3436]">KM ${radar.nextAny.km}A · ${radar.nextAny.area} (Tipe ${radar.nextAny.tipe}${radar.nextAny.tipe === "A" ? " ⛽" : ""}) — <span class="${radar.approaching ? "text-amber-700" : "text-[#43644F]"}">${radar.distKm} km lagi (~${radar.etaMins} mnt)</span></p>
+          <p class="text-[11px] text-[#5F6B6E]">${spbuNoteText}</p>
+        ` : `<p class="font-bold text-[#43644F]">📡 Sudah mendekati pintu keluar akhir menuju Gresik.</p>`;
+      }
+
+      const cityEndKmMap = { pekalongan: 335, batang379: 379, semarang: 425, salatiga: 460, solo: 500, sragen: 530 };
+      const targetKmCopilot = state.liveKm < (cityEndKmMap[c.id] || 460) ? (cityEndKmMap[c.id] || 460) : 745;
+      const targetNameCopilot = state.liveKm < (cityEndKmMap[c.id] || 460) ? c.name : "Gresik";
+      const remKmCopilot = Math.max(0, targetKmCopilot - state.liveKm);
+      const driveMinCopilot = Math.round((remKmCopilot / speedEval.etaSpeedKmh) * 60);
+      const pitCountCopilot = Math.max(0, Math.floor(driveMinCopilot / Math.max(15, state.pitInterval)));
+      const etaTargetCopilot = state.liveTime + driveMinCopilot + pitCountCopilot * state.pitDur;
+      document.getElementById("copilotEtaCityLabel").textContent = `ETA ${targetNameCopilot}`;
+      document.getElementById("copilotEtaCityVal").textContent = `${fmtTime(etaTargetCopilot)} WIB`;
+      document.getElementById("copilotEtaCitySub").textContent = `Sisa ${remKmCopilot} km · ~${fmtDuration(driveMinCopilot + pitCountCopilot * state.pitDur)}`;
+      document.getElementById("copilotNextRaMaps").href = mapsSearchUrl(raMapsQuery(nextRaAhead.km, nextRaAhead.area));
+
+      // Update 1-Tap Family WhatsApp Share URLs
+      const waPayload = buildFamilyWaMessage({
+        liveKm: state.liveKm,
+        nearestArea: nearestRa.area,
+        liveTimeStr: fmtTime(state.liveTime),
+        speedText,
+        targetName: targetNameCopilot,
+        remKm: remKmCopilot,
+        etaStr: fmtTime(etaTargetCopilot),
+        nextRaLabel: radar.nextAny ? `KM ${radar.nextAny.km}A ${radar.nextAny.area} (${radar.distKm} km lagi)` : ""
+      });
+      const copWaBtn = document.getElementById("copilotShareWaBtn");
+      const liveWaBtn = document.getElementById("liveShareWaBtn");
+      if (copWaBtn) copWaBtn.href = waPayload.waUrl;
+      if (liveWaBtn) liveWaBtn.href = waPayload.waUrl;
+      document.getElementById("copilotKmLabel").textContent = `Posisi acuan: KM ${state.liveKm}A`;
+      document.getElementById("copilotMapsDay1").href = mapsBundle.urlDay1;
+      document.getElementById("copilotMapsDay2").href = mapsBundle.urlDay2;
+      document.getElementById("copilotCitySub").textContent = `Menuju ${c.name}`;
+      document.getElementById("copilotHospitalLink").href = hospLink.href;
+
+      if (!timerState.running && !timerState.alerted) {
+        timerState.remainingSec = state.pitInterval * 60;
+      }
+      renderTimerUI();
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // Event Listeners
+    document.getElementById("sliderDepart1").addEventListener("input", (e) => {
+      state.depart1 = Number(e.target.value);
+      saveState();
+      render();
+    });
+
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.depart1 = Number(btn.getAttribute("data-preset-d1"));
+        saveState();
+        render();
+      });
+    });
+
+    document.querySelectorAll(".traffic-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.trafficMult = Number(btn.getAttribute("data-traffic"));
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("toggleBungkus").addEventListener("change", (e) => {
+      state.bungkusEnabled = e.target.checked;
+      saveState();
+      render();
+    });
+
+    document.getElementById("sliderPit1").addEventListener("input", (e) => {
+      state.pit1Min = Number(e.target.value);
+      saveState();
+      render();
+    });
+
+    document.querySelectorAll(".interval-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.pitInterval = Number(btn.getAttribute("data-interval"));
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("sliderInterval").addEventListener("input", (e) => {
+      state.pitInterval = Number(e.target.value);
+      saveState();
+      render();
+    });
+
+    document.querySelectorAll(".ra-seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.raSeg = btn.getAttribute("data-ra-seg");
+        render();
+      });
+    });
+
+    document.getElementById("filterTypeA").addEventListener("change", (e) => {
+      state.onlyTypeA = e.target.checked;
+      render();
+    });
+
+    document.getElementById("sliderPitDur").addEventListener("input", (e) => {
+      state.pitDur = Number(e.target.value);
+      saveState();
+      render();
+    });
+
+    document.getElementById("toggleNap").addEventListener("change", (e) => {
+      state.napEnabled = e.target.checked;
+      saveState();
+      render();
+    });
+
+    document.getElementById("toggleSyncPit2").addEventListener("change", (e) => {
+      state.syncPit2 = e.target.checked;
+      saveState();
+      render();
+    });
+
+    document.getElementById("toggleBungkus2").addEventListener("change", (e) => {
+      state.bungkus2Enabled = e.target.checked;
+      saveState();
+      render();
+    });
+
+    document.querySelectorAll(".bungkus2-mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.bungkus2Mode = btn.getAttribute("data-bungkus2-mode");
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("btnCopyMaps").addEventListener("click", () => {
+      const calc = computeSchedule();
+      const mb = buildGoogleMapsBundle(calc);
+      const txt = [
+        `Rute Google Maps Road Trip Jakarta -> ${mb.cityName} -> Gresik (24-25 Des 2026)`,
+        `Hari 1 (Berangkat ${fmtTime(state.depart1)} WIB${calc.activeCity.beforeSemarang ? `, inap penuh di ${mb.cityName} tanpa nap Batang` : (state.napEnabled ? ", tidur siang KM 379A" : ", bablas")}):`,
+        mb.urlDay1,
+        ``,
+        `Hari 2 (Check-out ${mb.cityName} ${fmtTime(state.depart2)} WIB${state.bungkus2Enabled ? (calc.activeCalc.bungkus2InCity ? `, bungkus sejak di ${mb.cityName}` : ", bungkus di rest area tol") : ""}):`,
+        mb.urlDay2
+      ].join("\n");
+
+      const doneCopy = () => {
+        const lbl = document.getElementById("copyMapsLabel");
+        lbl.textContent = "Link Tersalin!";
+        setTimeout(() => { lbl.textContent = "Salin Link ke WA"; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(doneCopy).catch(() => {
+          const ta = document.createElement("textarea");
+          ta.value = txt;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+          doneCopy();
+        });
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        doneCopy();
+      }
+    });
+
+    document.getElementById("sliderNap").addEventListener("input", (e) => {
+      state.napMin = Number(e.target.value);
+      saveState();
+      render();
+    });
+
+    document.getElementById("sliderDepart2").addEventListener("input", (e) => {
+      state.depart2 = Number(e.target.value);
+      saveState();
+      render();
+    });
+
+    document.getElementById("sliderPit2").addEventListener("input", (e) => {
+      state.pit2Min = Number(e.target.value);
+      saveState();
+      render();
+    });
+
+    document.getElementById("cityCards").addEventListener("click", (e) => {
+      const card = e.target.closest("[data-city]");
+      if (!card) return;
+      state.selectedCity = card.getAttribute("data-city");
+      saveState();
+      render();
+    });
+
+    document.querySelectorAll(".daytab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.dayTab = btn.getAttribute("data-daytab");
+        render();
+      });
+    });
+
+
+
+    document.getElementById("btnAutoCity").addEventListener("click", () => {
+      const calc = computeSchedule();
+      state.selectedCity = calc.bestCity;
+      saveState();
+      render();
+    });
+
+    const QUICK_PLANS = {
+      planA: { depart1: 480, trafficMult: 1.2, bungkusEnabled: true, pitInterval: 30, pitDur: 10, napEnabled: true, napMin: 210, selectedCity: "salatiga", depart2: 570, syncPit2: true, bungkus2Enabled: true, bungkus2Mode: "auto" },
+      planB: { depart1: 480, trafficMult: 1.2, bungkusEnabled: true, pitInterval: 30, pitDur: 10, napEnabled: false, selectedCity: "semarang", depart2: 570, syncPit2: true, bungkus2Enabled: true, bungkus2Mode: "city" },
+      planC: { depart1: 480, trafficMult: 1.35, bungkusEnabled: true, pitInterval: 20, pitDur: 10, napEnabled: false, selectedCity: "pekalongan", depart2: 540, syncPit2: true, bungkus2Enabled: true, bungkus2Mode: "auto" },
+      planD: { depart1: 480, trafficMult: 1.2, bungkusEnabled: true, pitInterval: 30, pitDur: 10, napEnabled: false, selectedCity: "batang379", depart2: 540, syncPit2: true, bungkus2Enabled: true, bungkus2Mode: "auto" }
+    };
+
+    document.querySelectorAll(".plan-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pid = btn.getAttribute("data-plan");
+        if (pid === "custom") {
+          try {
+            const raw = localStorage.getItem("roadtrip_custom_scenario_v1");
+            if (raw) {
+              const saved = JSON.parse(raw);
+              Object.assign(state, saved, { activePlan: "custom" });
+              saveState();
+              render();
+            }
+          } catch (e) {}
+        } else if (QUICK_PLANS[pid]) {
+          Object.assign(state, QUICK_PLANS[pid], { activePlan: pid });
+          saveState();
+          render();
+        }
+      });
+    });
+
+    document.getElementById("btnSaveCustomPlan").addEventListener("click", () => {
+      try {
+        const snap = {
+          depart1: state.depart1, trafficMult: state.trafficMult, bungkusEnabled: state.bungkusEnabled,
+          pit1Min: state.pit1Min, pitInterval: state.pitInterval, pitDur: state.pitDur,
+          napEnabled: state.napEnabled, napMin: state.napMin, selectedCity: state.selectedCity,
+          depart2: state.depart2, syncPit2: state.syncPit2, bungkus2Enabled: state.bungkus2Enabled,
+          bungkus2Mode: state.bungkus2Mode
+        };
+        localStorage.setItem("roadtrip_custom_scenario_v1", JSON.stringify(snap));
+        state.activePlan = "custom";
+        saveState();
+        render();
+        const lbl = document.getElementById("saveCustomLabel");
+        lbl.textContent = "Tersimpan!";
+        setTimeout(() => { lbl.textContent = "Simpan Skenario Saya"; }, 1800);
+      } catch (e) {}
+    });
+
+    document.getElementById("toggleLivePos").addEventListener("change", (e) => {
+      state.liveEnabled = e.target.checked;
+      saveState();
+      render();
+    });
+
+    document.getElementById("sliderLiveKm").addEventListener("input", (e) => {
+      state.liveKm = Number(e.target.value);
+      saveState();
+      render();
+    });
+
+    document.querySelectorAll(".live-km-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.liveKm = Number(btn.getAttribute("data-live-km"));
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("sliderLiveTime").addEventListener("input", (e) => {
+      state.autoClock = false;
+      state.liveTime = Number(e.target.value);
+      saveState();
+      render();
+    });
+
+    document.getElementById("btnUseNowTime").addEventListener("click", () => {
+      state.autoClock = !state.autoClock;
+      if (state.autoClock) {
+        state.liveTime = getCurrentPhoneMins();
+      }
+      saveState();
+      render();
+    });
+
+    document.getElementById("liveRecBox").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-apply-live-city]");
+      if (!btn) return;
+      const cid = btn.getAttribute("data-apply-live-city");
+      if (CITIES[cid]) {
+        state.selectedCity = cid;
+        state.activePlan = "";
+        saveState();
+        render();
+      }
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      stopGpsTracking(false);
+      Object.assign(state, JSON.parse(JSON.stringify(DEFAULT_STATE)));
+      if (state.autoClock) state.liveTime = getCurrentPhoneMins();
+      saveState();
+      render();
+    });
+
+    // Live Countdown Pit-Stop Timer (Web Audio API gentle chime)
+    const timerState = {
+      running: false,
+      remainingSec: state.pitInterval * 60,
+      muted: false,
+      alerted: false,
+      intervalId: null
+    };
+
+    function playGentleChime() {
+      if (timerState.muted) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.22);
+          gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + i * 0.22 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.22 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.22);
+          osc.stop(ctx.currentTime + i * 0.22 + 0.48);
+        });
+      } catch (e) {}
+    }
+
+    function fmtCountdown(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+    }
+
+    function renderTimerUI() {
+      const txt = fmtCountdown(timerState.remainingSec);
+      const pDisp = document.getElementById("planningTimerDisplay");
+      const cDisp = document.getElementById("copilotTimerDisplay");
+      if (pDisp) pDisp.textContent = txt;
+      if (cDisp) cDisp.textContent = txt;
+
+      const pSub = document.getElementById("planningTimerSub");
+      const cSub = document.getElementById("copilotTimerSub");
+      if (pSub) pSub.textContent = `Tersinkron otomatis dengan jeda menyetir (${state.pitInterval} mnt) · Bunyi lembut saat habis`;
+      if (cSub) cSub.textContent = timerState.running
+        ? `Sedang berjalan · Target istirahat tiap ${state.pitInterval} menit menyetir`
+        : `Target jeda maksimal ${state.pitInterval} menit menyetir · Tekan Mulai Jalan saat masuk tol`;
+
+      document.getElementById("planningTimerAlert").classList.toggle("hidden", !timerState.alerted);
+      document.getElementById("copilotAlertBanner").classList.toggle("hidden", !timerState.alerted);
+
+      document.querySelectorAll(".timer-toggle-btn").forEach((btn) => {
+        btn.textContent = timerState.running ? "⏸ Jeda" : "▶ Mulai Jalan";
+      });
+      document.querySelectorAll(".timer-mute-btn").forEach((btn) => {
+        const isCopilot = btn.textContent.includes("Lonceng");
+        btn.textContent = isCopilot
+          ? (timerState.muted ? "🔕 Lonceng Mati" : "🔔 Lonceng Aktif")
+          : (timerState.muted ? "🔕" : "🔔");
+      });
+    }
+
+    function startTimer() {
+      if (timerState.intervalId) clearInterval(timerState.intervalId);
+      if (timerState.remainingSec <= 0) {
+        timerState.remainingSec = state.pitInterval * 60;
+        timerState.alerted = false;
+      }
+      timerState.running = true;
+      timerState.intervalId = setInterval(() => {
+        if (timerState.remainingSec > 0) {
+          timerState.remainingSec -= 1;
+          if (timerState.remainingSec === 0) {
+            timerState.running = false;
+            timerState.alerted = true;
+            clearInterval(timerState.intervalId);
+            timerState.intervalId = null;
+            playGentleChime();
+          }
+          renderTimerUI();
+        }
+      }, 1000);
+      renderTimerUI();
+    }
+
+    function pauseTimer() {
+      timerState.running = false;
+      if (timerState.intervalId) {
+        clearInterval(timerState.intervalId);
+        timerState.intervalId = null;
+      }
+      renderTimerUI();
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timerState.remainingSec = state.pitInterval * 60;
+      timerState.alerted = false;
+      renderTimerUI();
+    }
+
+    document.addEventListener("click", (e) => {
+      const tBtn = e.target.closest("[data-timer-action]");
+      if (tBtn) {
+        const act = tBtn.getAttribute("data-timer-action");
+        if (act === "toggle") {
+          timerState.running ? pauseTimer() : startTimer();
+        } else if (act === "reset") {
+          resetTimer();
+        } else if (act === "mute") {
+          timerState.muted = !timerState.muted;
+          renderTimerUI();
+        }
+        return;
+      }
+      const gpsBtn = e.target.closest("[data-gps-action]");
+      if (gpsBtn) {
+        gpsRuntime.active ? (stopGpsTracking(false), render()) : startGpsTracking();
+        return;
+      }
+      const kmBtn = e.target.closest("[data-km-step]");
+      if (kmBtn) {
+        const delta = Number(kmBtn.getAttribute("data-km-step"));
+        state.liveKm = Math.min(725, Math.max(0, state.liveKm + delta));
+        saveState();
+        render();
+      }
+    });
+
+    document.getElementById("btnDarkMode").addEventListener("click", () => {
+      state.darkMode = !state.darkMode;
+      saveState();
+      render();
+    });
+
+    document.getElementById("btnCopilotMode").addEventListener("click", () => {
+      state.copilotMode = !state.copilotMode;
+      saveState();
+      render();
+    });
+
+    document.getElementById("btnExitCopilot").addEventListener("click", () => {
+      state.copilotMode = false;
+      saveState();
+      render();
+    });
+
+    if (state.autoClock) state.liveTime = getCurrentPhoneMins();
+    setInterval(syncPhoneClockIfAuto, 15000);
+    render();
+  </script>
+</body>
+</html>
