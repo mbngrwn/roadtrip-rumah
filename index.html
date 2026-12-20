@@ -126,28 +126,48 @@
             <i data-lucide="bell-ring" class="w-5 h-5"></i>
           </span>
           <div>
-            <p class="text-sm sm:text-base font-extrabold">Waktunya Pit-Stop Peregangan &amp; Toilet Bunda!</p>
-            <p class="text-xs text-amber-50">Cari rest area terdekat, jalan ringan 5–10 menit, lalu reset timer saat lanjut jalan.</p>
+            <p id="copilotAlertTitle" class="text-sm sm:text-base font-extrabold">Waktunya Pit-Stop Peregangan &amp; Toilet Bunda!</p>
+            <p id="copilotAlertSub" class="text-xs text-amber-50">Cari Rest Area terdekat, lalu tekan Mulai Istirahat saat parkir (atau +10 mnt jika masih di tengah tol).</p>
           </div>
         </div>
-        <button type="button" data-timer-action="reset" class="px-4 py-2 rounded-xl bg-white text-amber-800 text-xs font-extrabold cursor-pointer">Sudah Istirahat · Reset</button>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="copilotAlertPrimaryBtn" type="button" data-timer-action="start-rest" class="px-3.5 py-2 rounded-xl bg-white text-amber-800 text-xs font-extrabold cursor-pointer">☕ Mulai Istirahat</button>
+          <button id="copilotAlertSnoozeBtn" type="button" data-timer-action="snooze" class="px-3 py-2 rounded-xl bg-amber-700/80 hover:bg-amber-800 text-white text-xs font-extrabold cursor-pointer">⏱ +10 mnt</button>
+        </div>
       </div>
 
-      <!-- Giant Countdown Timer Card -->
-      <div class="panel rounded-3xl p-6 text-center space-y-4">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-[#5F6B6E]">Timer Pit-Stop Bumil</span>
+      <!-- Giant Countdown Timer Card (2-Phase: Menyetir <-> Istirahat) -->
+      <div class="panel rounded-3xl p-6 text-center space-y-3.5">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2">
+            <span id="copilotTimerPhaseBadge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#EBF2ED] text-[#43644F]">🚗 Fase Menyetir</span>
+            <span id="copilotTimerCountBadge" class="text-[11px] font-bold text-[#5F6B6E]">Istirahat: 0x</span>
+          </div>
           <button type="button" data-timer-action="mute" class="timer-mute-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FAF6F0] border border-stone-200 text-xs font-bold text-[#2D3436] cursor-pointer">
             🔔 Lonceng Aktif
           </button>
         </div>
-        <p id="copilotTimerDisplay" class="text-6xl sm:text-7xl font-extrabold tracking-tight text-[#43644F] tabular-nums">30:00</p>
-        <p id="copilotTimerSub" class="text-xs text-[#5F6B6E]">Target jeda maksimal 30 menit menyetir · Tekan Mulai Jalan saat masuk tol</p>
-        <div class="grid grid-cols-2 gap-3 pt-1">
+        <div>
+          <p class="text-[11px] font-semibold text-[#5F6B6E]">Durasi Duduk di Kabin · Pengingat Stretching &amp; Toilet</p>
+          <p id="copilotTimerDisplay" class="text-6xl sm:text-7xl font-extrabold tracking-tight text-[#43644F] tabular-nums mt-1">30:00</p>
+        </div>
+        <p id="copilotTimerSub" class="text-xs text-[#5F6B6E]">Target jeda maksimal 30 menit menyetir · Akurat meski pindah ke Google Maps</p>
+        <div id="copilotRestTips" class="hidden rounded-2xl bg-[#FAF6F0] border border-amber-300/80 px-3.5 py-2.5 text-[11px] font-semibold text-[#2D3436]">
+          ✅ Checklist Istirahat: Ke toilet · Minum air · Jalan santai 2–3 mnt · Cek balita
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
           <button type="button" data-timer-action="toggle" class="timer-toggle-btn py-3.5 px-4 rounded-2xl bg-[#5E836B] hover:bg-[#43644F] text-white text-sm sm:text-base font-extrabold transition cursor-pointer shadow-sm">
             ▶ Mulai Jalan
           </button>
-          <button type="button" data-timer-action="reset" class="py-3.5 px-4 rounded-2xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-[#2D3436] text-sm sm:text-base font-extrabold transition cursor-pointer">
+          <button type="button" data-timer-action="start-rest" class="timer-phase-btn py-3.5 px-4 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-sm sm:text-base font-extrabold transition cursor-pointer">
+            ☕ Istirahat (10m)
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-timer-action="snooze" class="py-2 px-3 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer">
+            ⏱ Tunda +10 mnt
+          </button>
+          <button type="button" data-timer-action="reset" class="py-2 px-3 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer">
             ↺ Reset Timer
           </button>
         </div>
@@ -340,25 +360,29 @@
       </div>
     </section>
 
-    <!-- Compact Live Pit-Stop Timer Strip -->
+    <!-- Compact Live Pit-Stop Timer Strip (2-Phase: Menyetir <-> Istirahat) -->
     <section class="panel rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 flex-wrap">
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-3 min-w-0">
         <span class="w-9 h-9 rounded-xl bg-[#EBF2ED] text-[#43644F] flex items-center justify-center shrink-0">
           <i data-lucide="timer" class="w-5 h-5"></i>
         </span>
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-xs font-extrabold text-[#2D3436]">Timer Pengingat Pit-Stop Bumil</span>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-xs font-extrabold text-[#2D3436]">Timer Duduk di Kabin (Pit-Stop Bumil)</span>
+            <span id="planningTimerPhaseBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#EBF2ED] text-[#43644F]">🚗 Menyetir</span>
             <span id="planningTimerAlert" class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500 text-white">Waktunya Istirahat!</span>
+            <span id="planningTimerCountBadge" class="text-[10px] font-bold text-[#5F6B6E]">Istirahat: 0x</span>
           </div>
-          <p id="planningTimerSub" class="text-[11px] text-[#5F6B6E]">Tersinkron otomatis dengan jeda menyetir (30 mnt) · Bunyi lembut saat habis</p>
+          <p id="planningTimerSub" class="text-[11px] text-[#5F6B6E]">Pengingat stretching &amp; toilet tiap 30 mnt menyetir · Akurat meski pindah ke Google Maps</p>
         </div>
       </div>
-      <div class="flex items-center gap-2 flex-wrap">
-        <span id="planningTimerDisplay" class="text-xl sm:text-2xl font-extrabold text-[#43644F] tabular-nums px-2">30:00</span>
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <span id="planningTimerDisplay" class="text-xl sm:text-2xl font-extrabold text-[#43644F] tabular-nums px-1.5">30:00</span>
         <button type="button" data-timer-action="toggle" class="timer-toggle-btn px-3 py-1.5 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-xs font-bold transition cursor-pointer">▶ Mulai Jalan</button>
-        <button type="button" data-timer-action="reset" class="px-2.5 py-1.5 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer">↺ Reset</button>
-        <button type="button" data-timer-action="mute" class="timer-mute-btn px-2.5 py-1.5 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer" title="Aktifkan/Matikan Lonceng">🔔</button>
+        <button type="button" data-timer-action="start-rest" class="timer-phase-btn px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-xs font-bold text-amber-900 transition cursor-pointer">☕ Istirahat</button>
+        <button type="button" data-timer-action="snooze" class="px-2 py-1.5 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer" title="Tunda 10 menit">+10m</button>
+        <button type="button" data-timer-action="reset" class="px-2 py-1.5 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer" title="Reset Timer">↺</button>
+        <button type="button" data-timer-action="mute" class="timer-mute-btn px-2 py-1.5 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer" title="Aktifkan/Matikan Lonceng">🔔</button>
       </div>
     </section>
 
@@ -2274,8 +2298,8 @@
       document.getElementById("copilotCitySub").textContent = `Menuju ${c.name}`;
       document.getElementById("copilotHospitalLink").href = hospLink.href;
 
-      if (!timerState.running && !timerState.alerted) {
-        timerState.remainingSec = state.pitInterval * 60;
+      if (!timerState.running && !timerState.alerted && !timerState.startedOnce) {
+        timerState.remainingSec = (timerState.phase === "rest" ? state.pitDur : state.pitInterval) * 60;
       }
       renderTimerUI();
 
@@ -2558,14 +2582,64 @@
       render();
     });
 
-    // Live Countdown Pit-Stop Timer (Web Audio API gentle chime)
+    // Live 2-Phase Pit-Stop Timer (Timestamp-Based + Persistent + Web Audio Chime)
+    const TIMER_STORAGE_KEY = "roadtrip_pitstop_timer_v2";
     const timerState = {
+      phase: "drive", // "drive" | "rest"
       running: false,
+      startedOnce: false,
       remainingSec: state.pitInterval * 60,
+      targetEndMs: null,
       muted: false,
       alerted: false,
+      completedStops: 0,
+      lastStopTime: "",
       intervalId: null
     };
+
+    function computeRemainingFromTarget(targetEndMs, nowMs) {
+      if (!targetEndMs || typeof targetEndMs !== "number") return 0;
+      return Math.max(0, Math.ceil((targetEndMs - nowMs) / 1000));
+    }
+
+    function saveTimerState() {
+      try {
+        const { intervalId, ...serializable } = timerState;
+        localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(serializable));
+      } catch (e) {}
+    }
+
+    function loadTimerState() {
+      try {
+        const raw = localStorage.getItem(TIMER_STORAGE_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (p.phase === "drive" || p.phase === "rest") timerState.phase = p.phase;
+        if (typeof p.muted === "boolean") timerState.muted = p.muted;
+        if (typeof p.startedOnce === "boolean") timerState.startedOnce = p.startedOnce;
+        if (typeof p.alerted === "boolean") timerState.alerted = p.alerted;
+        if (typeof p.completedStops === "number") timerState.completedStops = Math.max(0, p.completedStops);
+        if (typeof p.lastStopTime === "string") timerState.lastStopTime = p.lastStopTime;
+        if (typeof p.remainingSec === "number") timerState.remainingSec = Math.max(0, p.remainingSec);
+        if (p.running && typeof p.targetEndMs === "number") {
+          timerState.targetEndMs = p.targetEndMs;
+          const rem = computeRemainingFromTarget(p.targetEndMs, Date.now());
+          timerState.remainingSec = rem;
+          if (rem <= 0) {
+            timerState.running = false;
+            timerState.alerted = true;
+            timerState.targetEndMs = null;
+          } else {
+            timerState.running = true;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function nowClockHHMM() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
 
     function playGentleChime() {
       if (timerState.muted) return;
@@ -2597,26 +2671,130 @@
       return `${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
     }
 
+    function tickTimerFromClock() {
+      if (!timerState.running || !timerState.targetEndMs) return;
+      const rem = computeRemainingFromTarget(timerState.targetEndMs, Date.now());
+      timerState.remainingSec = rem;
+      if (rem <= 0) {
+        timerState.running = false;
+        timerState.alerted = true;
+        timerState.targetEndMs = null;
+        if (timerState.intervalId) {
+          clearInterval(timerState.intervalId);
+          timerState.intervalId = null;
+        }
+        saveTimerState();
+        playGentleChime();
+      }
+      renderTimerUI();
+    }
+
     function renderTimerUI() {
+      const isRest = timerState.phase === "rest";
       const txt = fmtCountdown(timerState.remainingSec);
       const pDisp = document.getElementById("planningTimerDisplay");
       const cDisp = document.getElementById("copilotTimerDisplay");
-      if (pDisp) pDisp.textContent = txt;
-      if (cDisp) cDisp.textContent = txt;
+      const dispColor = isRest ? "text-[#C97B63]" : "text-[#43644F]";
+      if (pDisp) {
+        pDisp.textContent = txt;
+        pDisp.className = `text-xl sm:text-2xl font-extrabold ${dispColor} tabular-nums px-1.5`;
+      }
+      if (cDisp) {
+        cDisp.textContent = txt;
+        cDisp.className = `text-6xl sm:text-7xl font-extrabold tracking-tight ${dispColor} tabular-nums mt-1`;
+      }
+
+      const pPhase = document.getElementById("planningTimerPhaseBadge");
+      const cPhase = document.getElementById("copilotTimerPhaseBadge");
+      if (pPhase) {
+        pPhase.textContent = isRest ? "☕ Istirahat" : "🚗 Menyetir";
+        pPhase.className = isRest
+          ? "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900"
+          : "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#EBF2ED] text-[#43644F]";
+      }
+      if (cPhase) {
+        cPhase.textContent = isRest ? "☕ Fase Istirahat Rest Area" : "🚗 Fase Menyetir";
+        cPhase.className = isRest
+          ? "text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900"
+          : "text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#EBF2ED] text-[#43644F]";
+      }
+
+      const countText = timerState.completedStops > 0
+        ? `Istirahat: ${timerState.completedStops}x${timerState.lastStopTime ? ` (terakhir ${timerState.lastStopTime} WIB)` : ""}`
+        : "Istirahat: 0x";
+      const pCount = document.getElementById("planningTimerCountBadge");
+      const cCount = document.getElementById("copilotTimerCountBadge");
+      if (pCount) pCount.textContent = countText;
+      if (cCount) cCount.textContent = countText;
 
       const pSub = document.getElementById("planningTimerSub");
       const cSub = document.getElementById("copilotTimerSub");
-      if (pSub) pSub.textContent = `Tersinkron otomatis dengan jeda menyetir (${state.pitInterval} mnt) · Bunyi lembut saat habis`;
-      if (cSub) cSub.textContent = timerState.running
-        ? `Sedang berjalan · Target istirahat tiap ${state.pitInterval} menit menyetir`
-        : `Target jeda maksimal ${state.pitInterval} menit menyetir · Tekan Mulai Jalan saat masuk tol`;
+      if (pSub) {
+        pSub.textContent = isRest
+          ? `Istirahat di Rest Area (${state.pitDur} mnt) · Ke toilet, minum air, jalan santai & cek balita`
+          : `Pengingat stretching & toilet tiap ${state.pitInterval} mnt menyetir · Akurat meski pindah ke Google Maps`;
+      }
+      if (cSub) {
+        cSub.textContent = isRest
+          ? (timerState.running
+              ? `Sedang istirahat (${state.pitDur} mnt) · Tekan Lanjut Jalan jika sudah siap berangkat`
+              : `Fase istirahat di Rest Area (${state.pitDur} mnt) · Selesai? Tekan Lanjut Jalan`)
+          : (timerState.running
+              ? `Sedang menyetir · Target berhenti tiap ${state.pitInterval} mnt (sinkron jam HP)`
+              : `Target jeda maksimal ${state.pitInterval} menit menyetir · Tekan Mulai Jalan saat masuk tol`);
+      }
 
-      document.getElementById("planningTimerAlert").classList.toggle("hidden", !timerState.alerted);
-      document.getElementById("copilotAlertBanner").classList.toggle("hidden", !timerState.alerted);
+      const restTips = document.getElementById("copilotRestTips");
+      if (restTips) restTips.classList.toggle("hidden", !isRest);
+
+      const pAlert = document.getElementById("planningTimerAlert");
+      if (pAlert) {
+        pAlert.classList.toggle("hidden", !timerState.alerted);
+        pAlert.textContent = isRest ? "Istirahat Selesai · Siap Jalan!" : "Waktunya Istirahat!";
+      }
+      const cBanner = document.getElementById("copilotAlertBanner");
+      if (cBanner) cBanner.classList.toggle("hidden", !timerState.alerted);
+      const cAlertTitle = document.getElementById("copilotAlertTitle");
+      const cAlertSub = document.getElementById("copilotAlertSub");
+      const cAlertPrimary = document.getElementById("copilotAlertPrimaryBtn");
+      const cAlertSnooze = document.getElementById("copilotAlertSnoozeBtn");
+      if (cAlertTitle && cAlertSub && cAlertPrimary && cAlertSnooze) {
+        if (isRest) {
+          cAlertTitle.textContent = "Waktu Istirahat Rest Area Selesai!";
+          cAlertSub.textContent = "Kalau Bunda & si kecil sudah nyaman, tekan Lanjut Jalan untuk mulai hitung mundur berikutnya.";
+          cAlertPrimary.textContent = "🚗 Lanjut Jalan";
+          cAlertPrimary.setAttribute("data-timer-action", "finish-rest");
+          cAlertSnooze.textContent = "☕ +10 mnt Istirahat";
+        } else {
+          cAlertTitle.textContent = "Waktunya Pit-Stop Peregangan & Toilet Bunda!";
+          cAlertSub.textContent = "Cari Rest Area terdekat, lalu tekan Mulai Istirahat saat parkir (atau +10 mnt jika masih di tengah tol).";
+          cAlertPrimary.textContent = `☕ Mulai Istirahat (${state.pitDur}m)`;
+          cAlertPrimary.setAttribute("data-timer-action", "start-rest");
+          cAlertSnooze.textContent = "⏱ +10 mnt";
+        }
+      }
 
       document.querySelectorAll(".timer-toggle-btn").forEach((btn) => {
-        btn.textContent = timerState.running ? "⏸ Jeda" : "▶ Mulai Jalan";
+        if (timerState.running) {
+          btn.textContent = "⏸ Jeda";
+        } else if (isRest) {
+          btn.textContent = timerState.alerted ? "🚗 Lanjut Jalan" : "▶ Lanjut Istirahat";
+        } else {
+          btn.textContent = timerState.alerted ? `☕ Istirahat (${state.pitDur}m)` : "▶ Mulai Jalan";
+        }
       });
+
+      document.querySelectorAll(".timer-phase-btn").forEach((btn) => {
+        const isCopilotBtn = btn.className.includes("py-3.5");
+        if (isRest) {
+          btn.textContent = isCopilotBtn ? "🚗 Selesai · Lanjut Jalan" : "🚗 Lanjut Jalan";
+          btn.setAttribute("data-timer-action", "finish-rest");
+        } else {
+          btn.textContent = isCopilotBtn ? `☕ Istirahat (${state.pitDur}m)` : "☕ Istirahat";
+          btn.setAttribute("data-timer-action", "start-rest");
+        }
+      });
+
       document.querySelectorAll(".timer-mute-btn").forEach((btn) => {
         const isCopilot = btn.textContent.includes("Lonceng");
         btn.textContent = isCopilot
@@ -2625,44 +2803,110 @@
       });
     }
 
-    function startTimer() {
+    function ensureTimerInterval() {
       if (timerState.intervalId) clearInterval(timerState.intervalId);
-      if (timerState.remainingSec <= 0) {
-        timerState.remainingSec = state.pitInterval * 60;
-        timerState.alerted = false;
-      }
-      timerState.running = true;
-      timerState.intervalId = setInterval(() => {
-        if (timerState.remainingSec > 0) {
-          timerState.remainingSec -= 1;
-          if (timerState.remainingSec === 0) {
-            timerState.running = false;
-            timerState.alerted = true;
-            clearInterval(timerState.intervalId);
-            timerState.intervalId = null;
-            playGentleChime();
-          }
-          renderTimerUI();
+      timerState.intervalId = setInterval(tickTimerFromClock, 1000);
+    }
+
+    function startTimer() {
+      if (timerState.alerted) {
+        if (timerState.phase === "drive") {
+          startRestPhase();
+          return;
+        } else {
+          finishRestAndDrive();
+          return;
         }
-      }, 1000);
+      }
+      if (timerState.remainingSec <= 0) {
+        timerState.remainingSec = (timerState.phase === "rest" ? state.pitDur : state.pitInterval) * 60;
+      }
+      timerState.startedOnce = true;
+      timerState.alerted = false;
+      timerState.running = true;
+      timerState.targetEndMs = Date.now() + timerState.remainingSec * 1000;
+      saveTimerState();
+      ensureTimerInterval();
       renderTimerUI();
     }
 
     function pauseTimer() {
+      if (timerState.running && timerState.targetEndMs) {
+        timerState.remainingSec = computeRemainingFromTarget(timerState.targetEndMs, Date.now());
+      }
       timerState.running = false;
+      timerState.targetEndMs = null;
       if (timerState.intervalId) {
         clearInterval(timerState.intervalId);
         timerState.intervalId = null;
       }
+      saveTimerState();
+      renderTimerUI();
+    }
+
+    function startRestPhase() {
+      if (timerState.intervalId) clearInterval(timerState.intervalId);
+      timerState.phase = "rest";
+      timerState.startedOnce = true;
+      timerState.alerted = false;
+      timerState.remainingSec = Math.max(1, state.pitDur) * 60;
+      timerState.running = true;
+      timerState.targetEndMs = Date.now() + timerState.remainingSec * 1000;
+      saveTimerState();
+      ensureTimerInterval();
+      renderTimerUI();
+    }
+
+    function finishRestAndDrive() {
+      if (timerState.intervalId) clearInterval(timerState.intervalId);
+      timerState.completedStops += 1;
+      timerState.lastStopTime = nowClockHHMM();
+      timerState.phase = "drive";
+      timerState.startedOnce = true;
+      timerState.alerted = false;
+      timerState.remainingSec = Math.max(1, state.pitInterval) * 60;
+      timerState.running = true;
+      timerState.targetEndMs = Date.now() + timerState.remainingSec * 1000;
+      saveTimerState();
+      ensureTimerInterval();
+      renderTimerUI();
+    }
+
+    function snoozeTimer(extraMins = 10) {
+      const addSec = extraMins * 60;
+      if (timerState.running && timerState.targetEndMs) {
+        timerState.remainingSec = computeRemainingFromTarget(timerState.targetEndMs, Date.now()) + addSec;
+      } else {
+        timerState.remainingSec = Math.max(0, timerState.remainingSec) + addSec;
+      }
+      timerState.startedOnce = true;
+      timerState.alerted = false;
+      timerState.running = true;
+      timerState.targetEndMs = Date.now() + timerState.remainingSec * 1000;
+      saveTimerState();
+      ensureTimerInterval();
       renderTimerUI();
     }
 
     function resetTimer() {
       pauseTimer();
+      timerState.phase = "drive";
+      timerState.startedOnce = false;
       timerState.remainingSec = state.pitInterval * 60;
       timerState.alerted = false;
+      saveTimerState();
       renderTimerUI();
     }
+
+    loadTimerState();
+    if (timerState.running && timerState.targetEndMs) {
+      ensureTimerInterval();
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && timerState.running) {
+        tickTimerFromClock();
+      }
+    });
 
     document.addEventListener("click", (e) => {
       const tBtn = e.target.closest("[data-timer-action]");
@@ -2670,10 +2914,17 @@
         const act = tBtn.getAttribute("data-timer-action");
         if (act === "toggle") {
           timerState.running ? pauseTimer() : startTimer();
+        } else if (act === "start-rest") {
+          startRestPhase();
+        } else if (act === "finish-rest") {
+          finishRestAndDrive();
+        } else if (act === "snooze") {
+          snoozeTimer(10);
         } else if (act === "reset") {
           resetTimer();
         } else if (act === "mute") {
           timerState.muted = !timerState.muted;
+          saveTimerState();
           renderTimerUI();
         }
         return;
