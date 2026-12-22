@@ -1,4 +1,4 @@
-const CACHE_NAME = "roadtrip-rumah-v5";
+const CACHE_NAME = "roadtrip-rumah-v6";
 const APP_SHELL_URLS = [
   "./",
   "./index.html",

@@ -1007,35 +1007,23 @@
         </div>
       </section>
 
-      <!-- TAB 2: DI JALAN (Mode Live GPS, Posisi KM, Jam HP Auto & Radar Rest Area) -->
+      <!-- TAB 2: DI JALAN (Mode Live GPS, Posisi KM, Jam HP Auto, Radar Rest Area & Penyesuaian Cepat) -->
       <section id="tabPanelLive" role="tabpanel" data-tab-panel="live" class="hidden space-y-4">
-        <!-- Slot Smart Detect saat Sudah Di Jalan -->
-        <div id="smartDetectSlotOnRoad"></div>
-
         <div class="panel rounded-3xl p-4 sm:p-5 border border-[#5E836B]/30 bg-gradient-to-br from-[#F4F8F5] to-white space-y-3.5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <label class="inline-flex items-center gap-3 min-h-[44px] cursor-pointer flex-1 min-w-[200px]">
-              <input id="toggleLivePos" type="checkbox" class="w-5 h-5 accent-[#5E836B] rounded cursor-pointer shrink-0" />
-              <div>
-                <span class="text-sm sm:text-base font-extrabold text-[#2D3436] block leading-tight">Mode Di Jalan (Update Posisi Live)</span>
-                <span class="text-[11px] sm:text-xs text-[#5F6B6E]">Otomatis aktif saat pilih Sudah Di Jalan · Pantau KM, GPS HP &amp; ETA real-time</span>
-              </div>
-            </label>
+            <div class="min-w-0 flex-1">
+              <span class="text-sm sm:text-base font-extrabold text-[#2D3436] block leading-tight">🚗 Mode Di Jalan (Pantauan Live)</span>
+              <span class="text-[11px] sm:text-xs text-[#5F6B6E]">Aktif otomatis saat pilih Sudah Di Jalan · Keluar lewat tombol <strong>🏠 Belum Jalan</strong> di atas</span>
+            </div>
             <div class="flex items-center gap-2 shrink-0">
-              <span id="livePosBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-stone-100 text-[#5F6B6E] shrink-0">Nonaktif</span>
+              <span id="livePosBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#5E836B] text-white shrink-0">Aktif · KM 166</span>
               <button type="button" id="btnLiveOpenCopilot" class="min-h-[36px] px-3 py-1.5 rounded-xl bg-[#C97B63] hover:bg-[#B26750] text-white text-xs font-bold transition cursor-pointer shrink-0">
                 🚗 Co-Pilot
               </button>
             </div>
           </div>
 
-          <div id="livePosOffHint" class="rounded-2xl bg-white/90 border border-stone-200/80 p-3.5 flex items-center justify-between gap-3 flex-wrap">
-            <p class="text-xs text-[#5F6B6E] leading-relaxed flex-1 min-w-[200px]">
-              Centang <strong>Mode Di Jalan</strong> di atas untuk mengaktifkan radar rest area &amp; hitung ulang ETA, atau pilih <strong>🏠 Belum Jalan</strong> di panel atas untuk kembali ke mode perencanaan awal.
-            </p>
-          </div>
-
-          <div id="livePosPanel" class="hidden pt-2.5 border-t border-stone-200/70 space-y-3.5">
+          <div id="livePosPanel" class="pt-2.5 border-t border-stone-200/70 space-y-3.5">
             <!-- GPS HP Controls & Status -->
             <div class="rounded-2xl bg-white border border-[#5E836B]/25 p-3 space-y-2">
               <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -1094,10 +1082,8 @@
             <!-- Banner Saran 1-Tap (Muncul otomatis jika Nap > 16:30 atau ETA Hotel > 21:00) -->
             <div id="liveSmartAlerts" class="hidden space-y-2"></div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-              <div id="liveRadarBox" class="rounded-2xl bg-[#EBF2ED]/70 border border-[#5E836B]/30 p-3 text-xs space-y-1.5"></div>
-              <div id="liveRecBox" class="rounded-2xl bg-white border border-[#5E836B]/25 p-3 text-xs space-y-2"></div>
-            </div>
+            <!-- Radar Rest Area Berikutnya (Full-Width) -->
+            <div id="liveRadarBox" class="rounded-2xl bg-[#EBF2ED]/70 border border-[#5E836B]/30 p-3.5 text-xs space-y-1.5"></div>
 
             <!-- Kartu Ringkas: Sesuaikan Rencana Di Jalan (Nap, Kota Hotel, Macet & Jeda Bumil) -->
             <div id="liveQuickAdjustCard" class="rounded-2xl bg-white border border-stone-200/90 p-3.5 space-y-3 text-xs">
@@ -3268,24 +3254,8 @@
           ? "Mode Di Jalan Aktif · GPS & Jam HP Auto terkunci"
           : "Mode Rencana · Atur jadwal sebelum berangkat";
       }
-
-      // Move single #smartDetectPanel between Step 1 (Belum Jalan) and Di Jalan tab (Sudah Di Jalan)
-      const sdPanel = document.getElementById("smartDetectPanel");
-      const targetSlot = document.getElementById(isOnRoad ? "smartDetectSlotOnRoad" : "smartDetectSlotPreTrip");
-      if (sdPanel && targetSlot && sdPanel.parentElement !== targetSlot) {
-        targetSlot.appendChild(sdPanel);
-      }
-      const sdTitle = document.getElementById("smartDetectTitle");
-      if (sdTitle) {
-        sdTitle.textContent = isOnRoad
-          ? "Lacak GPS & Usulan Kota Malam Ini"
-          : "Bantuan Cepat · Deteksi Jam & GPS";
-      }
-      const sdRunBtn = document.getElementById("btnRunSmartDetect");
-      if (sdRunBtn) {
-        sdRunBtn.textContent = isOnRoad
-          ? "📍 Lacak GPS & Usulan Kota"
-          : "📍 Deteksi Jam & GPS";
+      if (isOnRoad && !state.liveEnabled) {
+        state.liveEnabled = true;
       }
     }
 
@@ -3799,14 +3769,16 @@
       const liveOffHint = document.getElementById("livePosOffHint");
       const liveBadge = document.getElementById("livePosBadge");
       const tabLiveDot = document.getElementById("tabLiveActiveDot");
-      liveToggle.checked = state.liveEnabled;
-      livePanel.classList.toggle("hidden", !state.liveEnabled);
+      if (liveToggle) liveToggle.checked = state.liveEnabled;
+      if (livePanel) livePanel.classList.toggle("hidden", !state.liveEnabled);
       if (liveOffHint) liveOffHint.classList.toggle("hidden", state.liveEnabled);
       if (tabLiveDot) tabLiveDot.classList.toggle("hidden", !state.liveEnabled);
-      liveBadge.textContent = state.liveEnabled ? `Aktif · KM ${state.liveKm}` : "Nonaktif";
-      liveBadge.className = state.liveEnabled
-        ? "text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#5E836B] text-white shrink-0"
-        : "text-[11px] font-bold px-2.5 py-1 rounded-full bg-stone-100 text-[#5F6B6E] shrink-0";
+      if (liveBadge) {
+        liveBadge.textContent = state.liveEnabled ? `Aktif · KM ${state.liveKm}` : "Nonaktif";
+        liveBadge.className = state.liveEnabled
+          ? "text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#5E836B] text-white shrink-0"
+          : "text-[11px] font-bold px-2.5 py-1 rounded-full bg-stone-100 text-[#5F6B6E] shrink-0";
+      }
 
       const nearestRa = ALL_REST_AREAS.reduce((best, r) => Math.abs(r.km - state.liveKm) < Math.abs(best.km - state.liveKm) ? r : best, ALL_REST_AREAS[0]);
       document.getElementById("valLiveKm").textContent = `KM ${state.liveKm}A · Dekat ${nearestRa.area}`;
@@ -3893,42 +3865,6 @@
       } else {
         hospLink.href = mapsSearchUrl("Rumah Sakit IGD terdekat");
         hospSub.textContent = "Cari di Maps";
-      }
-
-      if (state.liveEnabled) {
-        const effSpeedKmh = speedEval.etaSpeedKmh;
-        const rows = computeLiveTargetRows(state.liveKm, state.liveTime, effSpeedKmh, state.pitInterval, state.pitDur, 0);
-
-        const cityRows = rows.filter(r => r.id !== "gresik");
-        const safeCity = cityRows.filter(r => r.eta <= 1230).pop() || cityRows[0];
-        const gresikRow = rows.find(r => r.id === "gresik");
-
-        let recHtml = "";
-        if (safeCity) {
-          const statusMsg = safeCity.eta <= 1230
-            ? `Dari <strong>KM ${state.liveKm}A pukul ${fmtTime(state.liveTime)} WIB</strong>, pilihan paling nyaman tiba ≤20:30 adalah <strong>${safeCity.name}</strong> (estimasi tiba <strong>${fmtTimeWithDay(safeCity.eta)} WIB</strong>, sisa ${safeCity.remKm} km).`
-            : `Dari <strong>KM ${state.liveKm}A pukul ${fmtTime(state.liveTime)} WIB</strong>, perjalanan sudah cukup sore/malam — disarankan berhenti secepatnya di <strong>${safeCity.name}</strong> (estimasi tiba <strong>${fmtTimeWithDay(safeCity.eta)} WIB</strong>).`;
-          recHtml = `
-            <p class="text-[#2D3436] leading-relaxed">${statusMsg}</p>
-            <div class="flex flex-wrap gap-1.5">
-              ${rows.slice(0, 5).map(r => `
-                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${r.eta <= 1230 ? "bg-[#EBF2ED] text-[#43644F]" : (r.eta <= 1290 ? "bg-amber-100 text-amber-800" : "bg-rose-100 text-rose-800")}">
-                  ${r.name}: ~${fmtTimeWithDay(r.eta)}
-                </span>
-              `).join("")}
-            </div>
-            <button type="button" data-apply-live-city="${safeCity.id}" class="w-full min-h-[42px] py-2 px-3 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-xs font-bold transition cursor-pointer">
-              Terapkan Saran: Menginap di ${safeCity.name}
-            </button>
-          `;
-        } else if (gresikRow) {
-          recHtml = `
-            <p class="text-[#2D3436] leading-relaxed">Kamu sudah di etape akhir menuju <strong>Gresik</strong>! Dari KM ${state.liveKm}A pukul ${fmtTime(state.liveTime)} WIB, sisa <strong>${gresikRow.remKm} km</strong> (estimasi tiba <strong>${fmtTimeWithDay(gresikRow.eta)} WIB</strong>).</p>
-          `;
-        } else {
-          recHtml = `<p class="text-[#2D3436] leading-relaxed font-semibold">🎉 Kamu sudah sangat dekat / tiba di tujuan akhir <strong>Gresik</strong>!</p>`;
-        }
-        document.getElementById("liveRecBox").innerHTML = recHtml;
       }
 
       // Update Radar Rest Area & Co-Pilot View dynamic content
@@ -4101,6 +4037,7 @@
           const city = CITIES[cid];
           const cr = liveCalc.cityResults[cid];
           const isSel = state.selectedCity === cid;
+          const isRec = !cr.cityPassed && liveCalc.recommendedCity === cid;
           const etaLabel = cr.cityPassed ? "Lewat" : `${fmtTimeWithDay(cr.arriveNight)}`;
           const baseCls = isSel
             ? "border-[#5E836B] bg-[#5E836B] text-white shadow-sm"
@@ -4108,7 +4045,7 @@
                 ? "border-stone-200 bg-stone-100 text-[#5F6B6E] opacity-70"
                 : "border-stone-200 bg-[#FAF6F0] hover:bg-[#EBF2ED] text-[#2D3436]");
           return `<button type="button" data-live-city-pick="${cid}" class="min-h-[38px] px-2.5 py-1.5 rounded-xl border text-left transition cursor-pointer flex items-center justify-between gap-1 ${baseCls}">
-            <span class="font-bold truncate">${city.name}</span>
+            <span class="font-bold truncate">${city.name}${isRec ? " ★" : ""}</span>
             <span class="text-[10px] font-extrabold tabular-nums shrink-0 ${isSel ? "opacity-95" : "text-[#43644F]"}">${etaLabel}</span>
           </button>`;
         }).join("");
@@ -4504,8 +4441,12 @@
       btnApplySmartDetect.addEventListener("click", () => {
         const s = uiRuntime.lastSuggestion;
         if (!s || !s.patch) return;
-        const extra = s.patch.liveEnabled ? { tripPhase: "onroad", mainTab: "live" } : {};
-        Object.assign(state, s.patch, extra, { activePlan: "" });
+        const safePatch = { ...s.patch };
+        if (state.tripPhase === "onroad") {
+          delete safePatch.liveEnabled;
+        }
+        const extra = safePatch.liveEnabled ? { tripPhase: "onroad", mainTab: "live" } : {};
+        Object.assign(state, safePatch, extra, { activePlan: "" });
         saveState();
         render();
         if (s.startLiveGps && !gpsRuntime.active) {
@@ -4612,17 +4553,6 @@
       } catch (e) {}
     });
 
-    document.getElementById("toggleLivePos").addEventListener("change", (e) => {
-      state.liveEnabled = e.target.checked;
-      if (state.liveEnabled) {
-        // Always auto-lock to phone clock whenever Mode Di Jalan is turned ON
-        state.autoClock = true;
-        state.liveTime = getCurrentPhoneMins();
-      }
-      saveState();
-      render();
-    });
-
     document.getElementById("sliderLiveKm").addEventListener("input", (e) => {
       if (gpsRuntime.active && gpsRuntime.status === "active") return;
       state.liveKm = Number(e.target.value);
@@ -4667,18 +4597,6 @@
         render();
       });
     }
-
-    document.getElementById("liveRecBox").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-apply-live-city]");
-      if (!btn) return;
-      const cid = btn.getAttribute("data-apply-live-city");
-      if (CITIES[cid]) {
-        state.selectedCity = cid;
-        state.activePlan = "";
-        saveState();
-        render();
-      }
-    });
 
     // 1-Tap Live Smart Alerts & Quick-Adjust Card Listeners
     const liveSmartAlertsEl = document.getElementById("liveSmartAlerts");
