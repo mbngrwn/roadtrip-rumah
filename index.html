@@ -614,319 +614,312 @@
         </div>
       </section>
 
-      <!-- STICKY 4-TAB BAR (Di bawah Dashboard Atas, di atas isi Tab) -->
+      <!-- STICKY 5-TAB BAR (Di bawah Dashboard Atas, di atas isi Tab) -->
       <nav id="mainTabBar" aria-label="Menu Utama Perencanaan" class="sticky top-[61px] z-20 -mx-3 sm:-mx-6 px-3 sm:px-6 py-2 bg-[#FAF6F0]/95 backdrop-blur-md border-y border-stone-200/80">
         <div class="max-w-7xl mx-auto space-y-1.5">
           <div class="flex items-center justify-between gap-2 text-[11px] lg:hidden">
             <span id="mobileMiniEtaNight" class="font-extrabold text-[#2D3436] truncate">Malam 1: 19:55 · Salatiga</span>
             <span id="mobileMiniEtaGresik" class="font-extrabold text-[#43644F] shrink-0">Gresik: 14:15</span>
           </div>
-          <div role="tablist" aria-label="Halaman Perencanaan" class="grid grid-cols-4 gap-1.5 sm:gap-2">
-            <button type="button" role="tab" data-main-tab="atur" aria-selected="true" aria-controls="tabPanelAtur" class="main-tab-btn min-h-[42px] inline-flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-xs font-extrabold bg-[#5E836B] text-white shadow-sm transition cursor-pointer">
-              <span>🎛 Atur</span>
+          <div role="tablist" aria-label="Halaman Perencanaan" class="grid grid-cols-5 gap-1 sm:gap-2">
+            <button type="button" role="tab" data-main-tab="atur" aria-selected="true" aria-controls="tabPanelAtur" class="main-tab-btn min-h-[44px] inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-2.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-extrabold bg-[#5E836B] text-white shadow-sm transition cursor-pointer leading-tight">
+              <span class="text-sm sm:text-xs leading-none">🎛</span>
+              <span>Atur</span>
             </button>
-            <button type="button" role="tab" data-main-tab="jadwal" aria-selected="false" aria-controls="tabPanelJadwal" class="main-tab-btn min-h-[42px] inline-flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-xs font-bold bg-white border border-stone-200 text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer">
-              <span>🗓 Jadwal</span>
+            <button type="button" role="tab" data-main-tab="live" aria-selected="false" aria-controls="tabPanelLive" class="main-tab-btn min-h-[44px] inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-2.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-white border border-stone-200 text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer leading-tight">
+              <span class="text-sm sm:text-xs leading-none">🚗</span>
+              <span class="inline-flex items-center gap-1"><span>Di Jalan</span><span id="tabLiveActiveDot" class="hidden w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span></span>
             </button>
-            <button type="button" role="tab" data-main-tab="hotel" aria-selected="false" aria-controls="tabPanelHotel" class="main-tab-btn min-h-[42px] inline-flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-xs font-bold bg-white border border-stone-200 text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer">
-              <span>🏨 Hotel</span>
+            <button type="button" role="tab" data-main-tab="jadwal" aria-selected="false" aria-controls="tabPanelJadwal" class="main-tab-btn min-h-[44px] inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-2.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-white border border-stone-200 text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer leading-tight">
+              <span class="text-sm sm:text-xs leading-none">🗓</span>
+              <span>Jadwal</span>
             </button>
-            <button type="button" role="tab" data-main-tab="tol" aria-selected="false" aria-controls="tabPanelTol" class="main-tab-btn min-h-[42px] inline-flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-xs font-bold bg-white border border-stone-200 text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer">
-              <span>⛽ Tol/RA</span>
+            <button type="button" role="tab" data-main-tab="hotel" aria-selected="false" aria-controls="tabPanelHotel" class="main-tab-btn min-h-[44px] inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-2.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-white border border-stone-200 text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer leading-tight">
+              <span class="text-sm sm:text-xs leading-none">🏨</span>
+              <span>Hotel</span>
+            </button>
+            <button type="button" role="tab" data-main-tab="tol" aria-selected="false" aria-controls="tabPanelTol" class="main-tab-btn min-h-[44px] inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-2.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-white border border-stone-200 text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer leading-tight">
+              <span class="text-sm sm:text-xs leading-none">⛽</span>
+              <span>Tol/RA</span>
             </button>
           </div>
         </div>
       </nav>
 
-      <!-- TAB 1: ATUR -->
-      <section id="tabPanelAtur" role="tabpanel" data-tab-panel="atur" class="space-y-4 sm:space-y-5">
-        <!-- Skenario Cepat (Plan A-D + Custom) -->
-        <div class="panel rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-2.5">
+      <!-- TAB 1: ATUR (4-Step Guided Wizard — Parameter Utama Terpisah Jelas dari Opsi Lanjutan) -->
+      <section id="tabPanelAtur" role="tabpanel" data-tab-panel="atur" class="space-y-3.5 sm:space-y-4">
+        <!-- Shortcut Skenario Cepat (Opsional, ringkas di atas Wizard) -->
+        <div class="panel rounded-2xl p-3 sm:p-3.5 space-y-2">
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 min-w-0">
               <span class="w-6 h-6 rounded-lg bg-[#EBF2ED] text-[#43644F] flex items-center justify-center shrink-0">
                 <i data-lucide="bookmark-check" class="w-3.5 h-3.5"></i>
               </span>
-              <span class="text-xs font-extrabold text-[#2D3436]">Skenario Cepat (Sekali Klik di Jalan)</span>
+              <span class="text-xs font-extrabold text-[#2D3436]">Jalan Pintas Skenario <span class="font-medium text-[#5F6B6E]">(opsional · isi otomatis)</span></span>
             </div>
-            <button id="btnSaveCustomPlan" type="button" class="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#43644F] transition cursor-pointer">
-              <i data-lucide="save" class="w-3.5 h-3.5"></i>
-              <span id="saveCustomLabel">Simpan Skenario Saya</span>
+            <button type="button" id="btnQuickJumpJadwal" class="hidden min-h-[32px] px-2.5 py-1 rounded-lg bg-[#EBF2ED] hover:bg-[#5E836B] text-[#43644F] hover:text-white text-[11px] font-bold transition cursor-pointer">
+              🗓 Lihat Jadwal →
             </button>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" data-plan="planA" class="plan-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold border border-stone-200 bg-white hover:bg-[#EBF2ED] text-[#2D3436] transition cursor-pointer">Plan A · Nap Batang → Salatiga</button>
-            <button type="button" data-plan="planB" class="plan-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold border border-stone-200 bg-white hover:bg-[#EBF2ED] text-[#2D3436] transition cursor-pointer">Plan B · Bablas → Semarang</button>
-            <button type="button" data-plan="planC" class="plan-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold border border-stone-200 bg-white hover:bg-[#F9ECE7] text-[#2D3436] transition cursor-pointer">Plan C · Macet → Pekalongan</button>
-            <button type="button" data-plan="planD" class="plan-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold border border-stone-200 bg-white hover:bg-[#F9ECE7] text-[#2D3436] transition cursor-pointer">Plan D · 50:50 KM 379A</button>
-            <button id="btnLoadCustomPlan" type="button" data-plan="custom" class="plan-btn hidden min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold border border-[#5E836B] bg-[#EBF2ED] text-[#43644F] transition cursor-pointer">★ Skenario Saya</button>
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5 sm:gap-2">
+            <button type="button" data-plan="planA" class="plan-btn min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold border border-stone-200 bg-white hover:bg-[#EBF2ED] text-[#2D3436] transition cursor-pointer text-left sm:text-center truncate">Plan A · Salatiga</button>
+            <button type="button" data-plan="planB" class="plan-btn min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold border border-stone-200 bg-white hover:bg-[#EBF2ED] text-[#2D3436] transition cursor-pointer text-left sm:text-center truncate">Plan B · Semarang</button>
+            <button type="button" data-plan="planC" class="plan-btn min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold border border-stone-200 bg-white hover:bg-[#F9ECE7] text-[#2D3436] transition cursor-pointer text-left sm:text-center truncate">Plan C · Pekalongan</button>
+            <button type="button" data-plan="planD" class="plan-btn min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold border border-stone-200 bg-white hover:bg-[#F9ECE7] text-[#2D3436] transition cursor-pointer text-left sm:text-center truncate">Plan D · KM 379A</button>
+            <button id="btnLoadCustomPlan" type="button" data-plan="custom" class="plan-btn hidden col-span-2 sm:col-span-1 min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold border border-[#5E836B] bg-[#EBF2ED] text-[#43644F] transition cursor-pointer">★ Skenario Saya</button>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 items-start">
-          <!-- Column 1 -->
-          <div class="space-y-4">
-            <!-- Mode Di Jalan: Update Posisi Sekarang (Live Recalculate) -->
-            <div class="panel rounded-3xl p-4 sm:p-5 border border-[#5E836B]/30 bg-gradient-to-br from-[#F4F8F5] to-white space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <label class="inline-flex items-center gap-3 min-h-[44px] cursor-pointer flex-1">
-                  <input id="toggleLivePos" type="checkbox" class="w-5 h-5 accent-[#5E836B] rounded cursor-pointer shrink-0" />
-                  <div>
-                    <span class="text-sm font-extrabold text-[#2D3436] block leading-tight">Mode Di Jalan (Update Posisi Live)</span>
-                    <span class="text-[11px] text-[#5F6B6E]">Hitung ulang sisa waktu &amp; saran kota dari KM saat ini</span>
-                  </div>
+        <!-- WIZARD CONTAINER -->
+        <div id="aturWizardCard" class="panel rounded-3xl p-4 sm:p-6 space-y-4">
+          <!-- Stepper Header -->
+          <div class="space-y-2.5 pb-3 border-b border-stone-200/70">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2">
+                <span id="wizardStepPill" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#EBF2ED] text-[#43644F]">Langkah 1 dari 4</span>
+                <span class="text-[11px] font-semibold text-[#5F6B6E]">Atur parameter utama bertahap</span>
+              </div>
+              <span id="wizardStepTitleMini" class="text-xs font-extrabold text-[#2D3436]">Berangkat &amp; Macet</span>
+            </div>
+
+            <div id="wizardStepper" role="tablist" aria-label="Langkah Wizard Pengaturan" class="grid grid-cols-4 gap-1.5 sm:gap-2">
+              <button type="button" role="tab" data-wizard-step="1" aria-selected="true" class="wizard-step-btn min-h-[42px] px-2 py-1.5 rounded-xl text-left border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer">
+                <span class="block text-[10px] font-bold opacity-85">1. Hari 1</span>
+                <span class="block text-[11px] sm:text-xs font-extrabold truncate">Berangkat</span>
+              </button>
+              <button type="button" role="tab" data-wizard-step="2" aria-selected="false" class="wizard-step-btn min-h-[42px] px-2 py-1.5 rounded-xl text-left border border-stone-200 bg-[#FAF6F0] text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer">
+                <span class="block text-[10px] font-bold text-[#5F6B6E]">2. Bumil</span>
+                <span class="block text-[11px] sm:text-xs font-extrabold truncate">Istirahat</span>
+              </button>
+              <button type="button" role="tab" data-wizard-step="3" aria-selected="false" class="wizard-step-btn min-h-[42px] px-2 py-1.5 rounded-xl text-left border border-stone-200 bg-[#FAF6F0] text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer">
+                <span class="block text-[10px] font-bold text-[#5F6B6E]">3. Malam 1</span>
+                <span class="block text-[11px] sm:text-xs font-extrabold truncate">Kota Inap</span>
+              </button>
+              <button type="button" role="tab" data-wizard-step="4" aria-selected="false" class="wizard-step-btn min-h-[42px] px-2 py-1.5 rounded-xl text-left border border-stone-200 bg-[#FAF6F0] text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer">
+                <span class="block text-[10px] font-bold text-[#5F6B6E]">4. Selesai</span>
+                <span class="block text-[11px] sm:text-xs font-extrabold truncate">Hari 2</span>
+              </button>
+            </div>
+
+            <div class="h-1.5 w-full rounded-full bg-stone-200/80 overflow-hidden">
+              <div id="wizardProgressBar" class="h-full bg-[#5E836B] rounded-full transition-all duration-200" style="width: 25%"></div>
+            </div>
+          </div>
+
+          <!-- WIZARD STEP 1: Berangkat & Lalu Lintas -->
+          <div data-wizard-panel="1" class="space-y-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-[#EBF2ED] text-[#43644F] flex items-center justify-center shrink-0">
+                <i data-lucide="clock" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <h2 class="text-sm sm:text-base font-extrabold text-[#2D3436]">Langkah 1 · Jam Berangkat &amp; Lalu Lintas (Kam, 24 Des)</h2>
+                <p class="text-xs text-[#5F6B6E]">Parameter utama: tentukan jam keluar dari Woodland Park Residence &amp; perkiraan padatnya tol</p>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-[#FAF6F0] border border-stone-200/80 p-3.5 sm:p-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-xs font-bold text-[#2D3436]">Jam Berangkat Hari 1</span>
+                <span id="valDepart1" class="text-lg font-extrabold text-[#43644F] tabular-nums">08:00 WIB</span>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#5F6B6E]">
+                  <span>Jam tepat:</span>
+                  <input id="inputDepart1Time" type="time" value="08:00" aria-label="Pilih jam berangkat tepat Hari 1" class="min-h-[38px] px-2.5 py-1 rounded-xl bg-white border border-stone-200 text-xs font-bold text-[#2D3436] tabular-nums" />
                 </label>
-                <span id="livePosBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-stone-100 text-[#5F6B6E] shrink-0">Nonaktif</span>
+                <button id="btnDepart1Now" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#EBF2ED] hover:bg-[#5E836B] text-[#43644F] hover:text-white text-xs font-bold transition cursor-pointer">
+                  ⏱ Jam Sekarang
+                </button>
               </div>
-
-              <div id="livePosPanel" class="hidden pt-2.5 border-t border-stone-200/70 space-y-3">
-                <!-- GPS HP Controls & Status -->
-                <div class="rounded-2xl bg-white border border-[#5E836B]/25 p-3 space-y-2">
-                  <div class="flex items-center justify-between gap-2 flex-wrap">
-                    <div class="flex items-center gap-2 min-w-0 flex-1">
-                      <span id="liveGpsDot" class="w-2.5 h-2.5 rounded-full bg-stone-400 shrink-0"></span>
-                      <span id="liveGpsStatusLabel" class="text-xs font-extrabold text-[#2D3436] leading-snug">GPS HP: Nonaktif (Mode Manual)</span>
-                    </div>
-                    <button type="button" data-gps-action="toggle" data-gps-variant="live" class="gps-toggle-btn min-h-[40px] px-3 py-1.5 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-xs font-bold transition cursor-pointer shrink-0">
-                      📍 Aktifkan GPS HP
-                    </button>
-                  </div>
-                  <p id="liveGpsMessage" class="hidden text-xs text-[#5F6B6E] leading-snug"></p>
-                </div>
-
-                <div>
-                  <div class="flex items-center justify-between gap-2 text-xs mb-1">
-                    <span class="text-[#5F6B6E] font-medium">Posisi Tol Saat Ini</span>
-                    <span id="valLiveKm" class="font-extrabold text-[#43644F] text-right">KM 166A · Majalengka (Cipali)</span>
-                  </div>
-                  <input id="sliderLiveKm" type="range" min="0" max="745" step="1" value="166" class="w-full cursor-pointer" />
-                  <p id="liveKmLockHint" class="hidden text-[11px] font-semibold text-[#5F6B6E] mt-1">🔒 Terkunci mengikuti GPS HP · Matikan GPS untuk geser KM manual</p>
-                  <div class="grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5 mt-2">
-                    <button type="button" data-live-km="57" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 57</button>
-                    <button type="button" data-live-km="102" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 102</button>
-                    <button type="button" data-live-km="166" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 166</button>
-                    <button type="button" data-live-km="207" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 207</button>
-                    <button type="button" data-live-km="287" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 287</button>
-                    <button type="button" data-live-km="379" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 379</button>
-                    <button type="button" data-live-km="456" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 456</button>
-                    <button type="button" data-live-km="575" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 575</button>
-                    <button type="button" data-live-km="725" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 725</button>
-                  </div>
-                </div>
-
-                <div>
-                  <div class="flex items-center justify-between gap-2 text-xs mb-1.5 flex-wrap">
-                    <span class="text-[#5F6B6E] font-medium">Jam Sekarang (WIB)</span>
-                    <div class="flex items-center gap-2 flex-wrap">
-                      <span id="valLiveTime" class="font-extrabold text-[#C97B63] tabular-nums">13:00 WIB</span>
-                      <button id="btnSyncLiveNow" type="button" class="hidden min-h-[30px] px-2 py-0.5 rounded-lg bg-[#EBF2ED] hover:bg-[#5E836B] text-[#43644F] hover:text-white text-[11px] font-bold transition cursor-pointer">↻ Samakan Jam HP</button>
-                    </div>
-                  </div>
-                  <div class="flex items-center justify-between gap-2 rounded-xl bg-white border border-stone-200/80 px-3 py-1.5 mb-2">
-                    <label class="inline-flex items-center gap-2.5 min-h-[32px] text-xs font-bold text-[#2D3436] cursor-pointer flex-1">
-                      <input id="toggleAutoClock" type="checkbox" checked class="w-4 h-4 accent-[#5E836B] rounded cursor-pointer shrink-0" />
-                      <span>Jam HP Auto</span>
-                    </label>
-                    <span id="liveTimeAutoBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#5E836B] text-white shrink-0">🔒 Terkunci</span>
-                  </div>
-                  <input id="sliderLiveTime" type="range" min="0" max="1439" step="1" value="780" class="w-full cursor-pointer" disabled />
-                  <p id="liveTimeLockHint" class="text-[11px] font-semibold text-[#5F6B6E] mt-1">🔒 Terkunci abu-abu mengikuti Jam HP · Hilangkan centang Jam HP Auto untuk geser manual</p>
-                </div>
-
-                <div id="liveRadarBox" class="rounded-2xl bg-[#EBF2ED]/70 border border-[#5E836B]/30 p-3 text-xs space-y-1.5"></div>
-                <div id="liveRecBox" class="rounded-2xl bg-white border border-[#5E836B]/25 p-3 text-xs space-y-2"></div>
-                <a id="liveShareWaBtn" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="w-full min-h-[44px] py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition shadow-sm">
-                  <span>💬 Kirim Posisi &amp; ETA ke WA Keluarga</span>
-                </a>
+              <p id="depart1ExactNote" class="hidden text-[11px] font-semibold text-[#43644F] bg-[#EBF2ED]/70 rounded-lg px-2.5 py-1"></p>
+              <input id="sliderDepart1" type="range" min="240" max="900" step="15" value="480" class="w-full cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-[#5F6B6E]">
+                <span>04:00</span>
+                <span>07:00</span>
+                <span>10:00</span>
+                <span>12:00</span>
+                <span>15:00</span>
+              </div>
+              <div class="grid grid-cols-5 gap-1.5 pt-1">
+                <button type="button" data-preset-d1="300" class="preset-btn min-h-[40px] px-2 py-2 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-stone-200 transition cursor-pointer">05:00</button>
+                <button type="button" data-preset-d1="390" class="preset-btn min-h-[40px] px-2 py-2 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-stone-200 transition cursor-pointer">06:30</button>
+                <button type="button" data-preset-d1="480" class="preset-btn min-h-[40px] px-2 py-2 rounded-xl text-xs font-semibold bg-[#5E836B] text-white transition cursor-pointer">08:00</button>
+                <button type="button" data-preset-d1="540" class="preset-btn min-h-[40px] px-2 py-2 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-stone-200 transition cursor-pointer">09:00</button>
+                <button type="button" data-preset-d1="600" class="preset-btn min-h-[40px] px-2 py-2 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-stone-200 transition cursor-pointer">10:00</button>
               </div>
             </div>
 
-            <!-- Control 1: Hari 1 Departure & Traffic -->
-            <div class="panel rounded-3xl p-4 sm:p-5 space-y-4">
-              <div class="flex items-center gap-2">
-                <span class="w-7 h-7 rounded-xl bg-[#EBF2ED] text-[#43644F] flex items-center justify-center shrink-0">
-                  <i data-lucide="clock" class="w-4 h-4"></i>
-                </span>
-                <h2 class="text-sm font-bold text-[#2D3436]">1. Atur Jam Berangkat (Kam, 24 Des)</h2>
+            <div class="rounded-2xl bg-[#FAF6F0] border border-stone-200/80 p-3.5 sm:p-4 space-y-2.5">
+              <p class="text-xs font-bold text-[#2D3436]">Estimasi Kondisi Lalu Lintas Nataru</p>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-traffic="1.0" class="traffic-btn min-h-[44px] py-2 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white hover:bg-stone-50 transition cursor-pointer">Lancar (0%)</button>
+                <button type="button" data-traffic="1.2" class="traffic-btn min-h-[44px] py-2 px-2 rounded-xl text-xs font-semibold border border-[#5E836B] bg-[#EBF2ED] text-[#43644F] transition cursor-pointer">Padat (+20%)</button>
+                <button type="button" data-traffic="1.35" class="traffic-btn min-h-[44px] py-2 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white hover:bg-stone-50 transition cursor-pointer">Macet (+35%)</button>
               </div>
+            </div>
+          </div>
 
-              <div class="space-y-2">
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <span class="text-xs text-[#5F6B6E]">Dari Woodland Park Residence</span>
-                  <span id="valDepart1" class="text-lg font-extrabold text-[#43644F] tabular-nums">08:00 WIB</span>
-                </div>
-                <div class="flex items-center gap-2 flex-wrap">
-                  <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#5F6B6E]">
-                    <span>Jam tepat:</span>
-                    <input id="inputDepart1Time" type="time" value="08:00" aria-label="Pilih jam berangkat tepat Hari 1" class="min-h-[38px] px-2.5 py-1 rounded-xl bg-[#FAF6F0] border border-stone-200 text-xs font-bold text-[#2D3436] tabular-nums" />
-                  </label>
-                  <button id="btnDepart1Now" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#EBF2ED] hover:bg-[#5E836B] text-[#43644F] hover:text-white text-xs font-bold transition cursor-pointer">
-                    ⏱ Jam Sekarang
-                  </button>
-                </div>
-                <p id="depart1ExactNote" class="hidden text-[11px] font-semibold text-[#43644F] bg-[#EBF2ED]/70 rounded-lg px-2.5 py-1"></p>
-                <input id="sliderDepart1" type="range" min="240" max="900" step="1" value="480" class="w-full cursor-pointer" />
-                <div class="flex justify-between text-[11px] text-[#5F6B6E] mt-0.5">
-                  <span>04:00</span>
-                  <span>07:00</span>
-                  <span>10:00</span>
-                  <span>12:00</span>
-                  <span>15:00</span>
-                </div>
-                <div class="grid grid-cols-5 gap-1.5 mt-2">
-                  <button type="button" data-preset-d1="300" class="preset-btn min-h-[40px] px-2 py-2 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-stone-200 transition cursor-pointer">05:00</button>
-                  <button type="button" data-preset-d1="390" class="preset-btn min-h-[40px] px-2 py-2 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-stone-200 transition cursor-pointer">06:30</button>
-                  <button type="button" data-preset-d1="480" class="preset-btn min-h-[40px] px-2 py-2 rounded-xl text-xs font-semibold bg-[#5E836B] text-white transition cursor-pointer">08:00</button>
-                  <button type="button" data-preset-d1="540" class="preset-btn min-h-[40px] px-2 py-2 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-stone-200 transition cursor-pointer">09:00</button>
-                  <button type="button" data-preset-d1="600" class="preset-btn min-h-[40px] px-2 py-2 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-stone-200 transition cursor-pointer">10:00</button>
-                </div>
-              </div>
-
-              <div class="pt-3 border-t border-stone-100">
-                <p class="text-xs font-semibold text-[#5F6B6E] mb-2">Estimasi Kondisi Lalu Lintas Nataru</p>
-                <div class="grid grid-cols-3 gap-2">
-                  <button type="button" data-traffic="1.0" class="traffic-btn min-h-[44px] py-2 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white hover:bg-stone-50 transition cursor-pointer">Lancar (0%)</button>
-                  <button type="button" data-traffic="1.2" class="traffic-btn min-h-[44px] py-2 px-2 rounded-xl text-xs font-semibold border border-[#5E836B] bg-[#EBF2ED] text-[#43644F] transition cursor-pointer">Padat (+20%)</button>
-                  <button type="button" data-traffic="1.35" class="traffic-btn min-h-[44px] py-2 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white hover:bg-stone-50 transition cursor-pointer">Macet (+35%)</button>
-                </div>
+          <!-- WIZARD STEP 2: Istirahat Bumil & Tidur Siang Batang -->
+          <div data-wizard-panel="2" class="hidden space-y-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-[#F9ECE7] text-[#C97B63] flex items-center justify-center shrink-0">
+                <i data-lucide="footprints" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <h2 class="text-sm sm:text-base font-extrabold text-[#2D3436]">Langkah 2 · Istirahat Bumil &amp; Tidur Siang Batang</h2>
+                <p class="text-xs text-[#5F6B6E]">Parameter utama: atur seberapa sering berhenti peregangan &amp; apakah tidur siang di KM 379A</p>
               </div>
             </div>
 
-            <!-- Control 2: Strategi Bungkus 10.30 & Tidur Siang Batang -->
-            <div class="panel rounded-3xl p-4 sm:p-5 space-y-4">
-              <div class="flex items-center gap-2">
-                <span class="w-7 h-7 rounded-xl bg-[#F9ECE7] text-[#C97B63] flex items-center justify-center shrink-0">
-                  <i data-lucide="utensils" class="w-4 h-4"></i>
+            <!-- Primary: Jeda Pit-Stop Bumil -->
+            <div class="rounded-2xl bg-[#EBF2ED]/60 border border-[#5E836B]/25 p-3.5 sm:p-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-xs font-bold text-[#2D3436] flex items-center gap-1.5">
+                  <i data-lucide="footprints" class="w-3.5 h-3.5 text-[#43644F]"></i>
+                  Jeda Maksimal Menyetir (Pit-Stop Bumil)
                 </span>
-                <h2 class="text-sm font-bold text-[#2D3436]">2. Strategi Bungkus &amp; Tidur Siang Batang</h2>
+                <span id="valBumilPitSummary" class="text-xs font-bold text-[#43644F]">Tiap 30 mnt · 10 mnt</span>
               </div>
-
-              <!-- Smart 10:30 Box -->
-              <div class="rounded-2xl bg-[#FAF6F0] border border-stone-200/80 p-3.5 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <label class="inline-flex items-center gap-2.5 min-h-[38px] text-xs font-bold text-[#2D3436] cursor-pointer">
-                    <input id="toggleBungkus" type="checkbox" checked class="w-5 h-5 accent-[#5E836B] rounded cursor-pointer shrink-0" />
-                    <span>Bungkus Makan Siang (~10:30 WIB)</span>
-                  </label>
-                  <span id="valPit1" class="text-xs font-bold text-[#C97B63] shrink-0">30 mnt</span>
+              <div>
+                <div class="flex items-center justify-between text-xs text-[#5F6B6E] mb-1">
+                  <span>Berhenti peregangan &amp; toilet tiap:</span>
+                  <span id="valIntervalSlider" class="font-bold text-[#43644F]">30 mnt</span>
                 </div>
-                <input id="sliderPit1" type="range" min="15" max="60" step="5" value="30" class="w-full cursor-pointer" />
-                <div id="smartBungkusHint" class="text-xs text-[#43644F] bg-[#EBF2ED] rounded-xl p-2.5 leading-relaxed"></div>
+                <input id="sliderInterval" type="range" min="10" max="120" step="5" value="30" class="w-full cursor-pointer" />
+                <div class="grid grid-cols-3 gap-2 mt-2">
+                  <button type="button" data-interval="10" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white transition cursor-pointer">10 mnt</button>
+                  <button type="button" data-interval="20" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white transition cursor-pointer">20 mnt</button>
+                  <button type="button" data-interval="30" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer">30 mnt</button>
+                  <button type="button" data-interval="60" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white transition cursor-pointer">60 mnt</button>
+                  <button type="button" data-interval="90" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white transition cursor-pointer">90 mnt (Ideal)</button>
+                  <button type="button" data-interval="120" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white transition cursor-pointer">120 mnt</button>
+                </div>
+                <p id="intervalNote" class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mt-2 hidden"></p>
               </div>
+            </div>
 
-              <!-- Scheduled Bumil Pit-stop Interval & Duration (Ketat hingga 10 mnt) -->
-              <div class="rounded-2xl bg-[#EBF2ED]/60 border border-[#5E836B]/25 p-3.5 space-y-2.5">
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <span class="text-xs font-bold text-[#2D3436] flex items-center gap-1.5">
-                    <i data-lucide="footprints" class="w-3.5 h-3.5 text-[#43644F]"></i>
-                    Pit-stop Terjadwal Bumil (Peregangan &amp; Toilet)
-                  </span>
-                  <span id="valBumilPitSummary" class="text-xs font-bold text-[#43644F]">Tiap 30 mnt · 10 mnt</span>
-                </div>
-                <div>
-                  <div class="flex items-center justify-between text-xs text-[#5F6B6E] mb-1">
-                    <span>Jeda maksimal menyetir (10–120 mnt):</span>
-                    <span id="valIntervalSlider" class="font-bold text-[#43644F]">30 mnt</span>
-                  </div>
-                  <input id="sliderInterval" type="range" min="10" max="120" step="5" value="30" class="w-full cursor-pointer" />
-                  <div class="grid grid-cols-3 gap-2 mt-2">
-                    <button type="button" data-interval="10" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white transition cursor-pointer">10 mnt</button>
-                    <button type="button" data-interval="20" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white transition cursor-pointer">20 mnt</button>
-                    <button type="button" data-interval="30" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer">30 mnt</button>
-                    <button type="button" data-interval="60" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white transition cursor-pointer">60 mnt</button>
-                    <button type="button" data-interval="90" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white transition cursor-pointer">90 mnt (Ideal)</button>
-                    <button type="button" data-interval="120" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white transition cursor-pointer">120 mnt</button>
-                  </div>
-                  <p id="intervalNote" class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mt-2 hidden"></p>
-                </div>
-                <div>
+            <!-- Primary: Tidur Siang Swiss-Belexpress KM 379A -->
+            <div class="rounded-2xl bg-[#FAF6F0] border border-stone-200/80 p-3.5 sm:p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label class="inline-flex items-center gap-2.5 min-h-[38px] text-xs font-bold text-[#2D3436] cursor-pointer">
+                  <input id="toggleNap" type="checkbox" checked class="w-5 h-5 accent-[#5E836B] rounded cursor-pointer shrink-0" />
+                  <span>Tidur Siang Swiss-Belexpress KM 379A</span>
+                </label>
+                <span id="valNap" class="text-xs font-extrabold text-[#43644F] shrink-0">3,5 jam</span>
+              </div>
+              <input id="sliderNap" type="range" min="120" max="300" step="30" value="210" class="w-full cursor-pointer" />
+              <p id="napBypassNote" class="hidden text-xs font-medium text-[#43644F] bg-[#EBF2ED] rounded-xl px-3 py-2 mt-1.5 leading-snug"></p>
+              <div class="flex justify-between text-[11px] text-[#5F6B6E]">
+                <span>2 jam</span>
+                <span>3 jam</span>
+                <span>3,5 jam</span>
+                <span>4 jam</span>
+                <span>5 jam</span>
+              </div>
+              <p id="napStatusHint" class="text-xs text-[#5F6B6E]">Opsional: matikan centang jika ingin <strong>bablas langsung</strong> ke kota menginap malam tanpa tidur siang di Batang.</p>
+            </div>
+
+            <!-- Collapsible Advanced Options for Step 2 -->
+            <details id="wizardStep2Advanced" class="rounded-2xl bg-white border border-stone-200/90 p-3.5">
+              <summary class="flex items-center justify-between gap-2 text-xs font-extrabold text-[#5F6B6E] cursor-pointer list-none select-none min-h-[32px]">
+                <span class="inline-flex items-center gap-1.5">
+                  <i data-lucide="utensils" class="w-3.5 h-3.5 text-[#C97B63]"></i>
+                  <span>Opsi Lanjutan · Durasi Pit-Stop &amp; Bungkus Makan Siang (~10:30)</span>
+                </span>
+                <span class="text-[11px] font-bold text-[#43644F] shrink-0">Buka / Tutup ▾</span>
+              </summary>
+              <div class="pt-3 mt-3 border-t border-stone-200/70 space-y-3">
+                <div class="rounded-xl bg-[#FAF6F0] border border-stone-200/80 p-3">
                   <div class="flex items-center justify-between text-xs text-[#5F6B6E] mb-1">
                     <span>Durasi tiap pit-stop toilet &amp; peregangan</span>
                     <span id="valPitDur" class="font-bold text-[#43644F]">10 mnt</span>
                   </div>
                   <input id="sliderPitDur" type="range" min="5" max="25" step="5" value="10" class="w-full cursor-pointer" />
                 </div>
-              </div>
 
-              <!-- Optional Nap at Swiss-Belexpress KM 379A (Bisa Iya / Bisa Bablas) -->
-              <div class="rounded-2xl bg-[#FAF6F0] border border-stone-200/80 p-3.5 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <label class="inline-flex items-center gap-2.5 min-h-[38px] text-xs font-bold text-[#2D3436] cursor-pointer">
-                    <input id="toggleNap" type="checkbox" checked class="w-5 h-5 accent-[#5E836B] rounded cursor-pointer shrink-0" />
-                    <span>Tidur Siang Swiss-Belexpress KM 379A</span>
-                  </label>
-                  <span id="valNap" class="text-xs font-extrabold text-[#43644F] shrink-0">3,5 jam</span>
+                <div class="rounded-xl bg-[#FAF6F0] border border-stone-200/80 p-3 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <label class="inline-flex items-center gap-2.5 min-h-[38px] text-xs font-bold text-[#2D3436] cursor-pointer">
+                      <input id="toggleBungkus" type="checkbox" checked class="w-5 h-5 accent-[#5E836B] rounded cursor-pointer shrink-0" />
+                      <span>Bungkus Makan Siang (~10:30 WIB)</span>
+                    </label>
+                    <span id="valPit1" class="text-xs font-bold text-[#C97B63] shrink-0">30 mnt</span>
+                  </div>
+                  <input id="sliderPit1" type="range" min="15" max="60" step="5" value="30" class="w-full cursor-pointer" />
+                  <div id="smartBungkusHint" class="text-xs text-[#43644F] bg-[#EBF2ED] rounded-xl p-2.5 leading-relaxed"></div>
                 </div>
-                <input id="sliderNap" type="range" min="120" max="300" step="30" value="210" class="w-full cursor-pointer" />
-                <p id="napBypassNote" class="hidden text-xs font-medium text-[#43644F] bg-[#EBF2ED] rounded-xl px-3 py-2 mt-1.5 leading-snug"></p>
-                <div class="flex justify-between text-[11px] text-[#5F6B6E]">
-                  <span>2 jam</span>
-                  <span>3 jam</span>
-                  <span>3,5 jam</span>
-                  <span>4 jam</span>
-                  <span>5 jam</span>
-                </div>
-                <p id="napStatusHint" class="text-xs text-[#5F6B6E]">Opsional: matikan centang jika ingin <strong>bablas langsung</strong> ke kota menginap malam tanpa tidur siang di Batang.</p>
               </div>
-            </div>
+            </details>
           </div>
 
-          <!-- Column 2 -->
-          <div class="space-y-4">
-            <!-- Control 3: Pilih Kota Menginap Malam 1 -->
-            <div class="panel rounded-3xl p-4 sm:p-5 space-y-3">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div class="flex items-center gap-2">
-                  <span class="w-7 h-7 rounded-xl bg-[#EBF2ED] text-[#43644F] flex items-center justify-center shrink-0">
-                    <i data-lucide="map-pin" class="w-4 h-4"></i>
-                  </span>
-                  <h2 class="text-sm font-bold text-[#2D3436]">3. Pilih Kota Menginap Malam 1</h2>
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <span id="recCityTag" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#F9ECE7] text-[#C97B63]">Saran: Salatiga</span>
-                  <button id="btnAutoCityMobile" type="button" class="md:hidden min-h-[34px] inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-[11px] font-bold cursor-pointer">
-                    ✨ Auto
-                  </button>
+          <!-- WIZARD STEP 3: Pilih Kota Menginap Malam 1 -->
+          <div data-wizard-panel="3" class="hidden space-y-3.5">
+            <div class="flex items-start justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-xl bg-[#EBF2ED] text-[#43644F] flex items-center justify-center shrink-0">
+                  <i data-lucide="map-pin" class="w-4 h-4"></i>
+                </span>
+                <div>
+                  <h2 class="text-sm sm:text-base font-extrabold text-[#2D3436]">Langkah 3 · Pilih Kota Menginap Malam 1</h2>
+                  <p class="text-xs text-[#5F6B6E]">Parameter utama: bandingkan estimasi tiba tiap kota agar tiba nyaman ≤20:30 WIB</p>
                 </div>
               </div>
-
-              <div id="cityCards" class="grid grid-cols-2 gap-2.5"></div>
+              <div class="flex items-center gap-1.5">
+                <span id="recCityTag" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#F9ECE7] text-[#C97B63]">Saran: Salatiga</span>
+                <button id="btnAutoCityMobile" type="button" class="min-h-[36px] inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-xs font-bold cursor-pointer transition">
+                  ✨ Auto-Pilih
+                </button>
+              </div>
             </div>
 
-            <!-- Control 4: Jam Check-out Hari 2 -->
-            <div class="panel rounded-3xl p-4 sm:p-5 space-y-3">
-              <div class="flex items-center gap-2">
-                <span class="w-7 h-7 rounded-xl bg-[#EBF2ED] text-[#43644F] flex items-center justify-center shrink-0">
-                  <i data-lucide="sunrise" class="w-4 h-4"></i>
-                </span>
-                <h2 class="text-sm font-bold text-[#2D3436]">4. Jam Check-out Hari 2 (Jum, 25 Des)</h2>
-              </div>
+            <div id="cityCards" class="grid grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+          </div>
 
-              <div class="space-y-2">
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <span class="text-xs text-[#5F6B6E]">Berangkat dari Hotel Malam 1</span>
-                  <span id="valDepart2" class="text-base font-extrabold text-[#43644F] tabular-nums">09:30 WIB</span>
-                </div>
-                <div class="flex items-center gap-2 flex-wrap">
-                  <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#5F6B6E]">
-                    <span>Jam tepat:</span>
-                    <input id="inputDepart2Time" type="time" value="09:30" aria-label="Pilih jam check-out tepat Hari 2" class="min-h-[38px] px-2.5 py-1 rounded-xl bg-[#FAF6F0] border border-stone-200 text-xs font-bold text-[#2D3436] tabular-nums" />
-                  </label>
-                  <button id="btnDepart2Now" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#EBF2ED] hover:bg-[#5E836B] text-[#43644F] hover:text-white text-xs font-bold transition cursor-pointer">
-                    ⏱ Jam Sekarang
-                  </button>
-                </div>
-                <p id="depart2ExactNote" class="hidden text-[11px] font-semibold text-[#43644F] bg-[#EBF2ED]/70 rounded-lg px-2.5 py-1"></p>
-                <input id="sliderDepart2" type="range" min="360" max="840" step="1" value="570" class="w-full cursor-pointer" />
-                <div class="flex justify-between text-[11px] text-[#5F6B6E] mt-0.5">
-                  <span>06:00</span>
-                  <span>09:30</span>
-                  <span>12:00</span>
-                  <span>14:00</span>
-                </div>
+          <!-- WIZARD STEP 4: Check-out Hari 2 & Ringkasan Pengaturan -->
+          <div data-wizard-panel="4" class="hidden space-y-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-[#EBF2ED] text-[#43644F] flex items-center justify-center shrink-0">
+                <i data-lucide="sunrise" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <h2 class="text-sm sm:text-base font-extrabold text-[#2D3436]">Langkah 4 · Jam Check-out Hari 2 &amp; Ringkasan (Jum, 25 Des)</h2>
+                <p class="text-xs text-[#5F6B6E]">Parameter utama: atur jam berangkat dari hotel menuju Gresik, lalu cek ringkasan akhir</p>
               </div>
+            </div>
 
-              <div class="pt-2 border-t border-stone-100 space-y-2.5">
+            <!-- Primary: Jam Check-out Hari 2 -->
+            <div class="rounded-2xl bg-[#FAF6F0] border border-stone-200/80 p-3.5 sm:p-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-xs font-bold text-[#2D3436]">Berangkat dari Hotel Malam 1</span>
+                <span id="valDepart2" class="text-lg font-extrabold text-[#43644F] tabular-nums">09:30 WIB</span>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#5F6B6E]">
+                  <span>Jam tepat:</span>
+                  <input id="inputDepart2Time" type="time" value="09:30" aria-label="Pilih jam check-out tepat Hari 2" class="min-h-[38px] px-2.5 py-1 rounded-xl bg-white border border-stone-200 text-xs font-bold text-[#2D3436] tabular-nums" />
+                </label>
+                <button id="btnDepart2Now" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#EBF2ED] hover:bg-[#5E836B] text-[#43644F] hover:text-white text-xs font-bold transition cursor-pointer">
+                  ⏱ Jam Sekarang
+                </button>
+              </div>
+              <p id="depart2ExactNote" class="hidden text-[11px] font-semibold text-[#43644F] bg-[#EBF2ED]/70 rounded-lg px-2.5 py-1"></p>
+              <input id="sliderDepart2" type="range" min="360" max="840" step="15" value="570" class="w-full cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-[#5F6B6E]">
+                <span>06:00</span>
+                <span>09:30</span>
+                <span>12:00</span>
+                <span>14:00</span>
+              </div>
+            </div>
+
+            <!-- Collapsible Advanced Options for Step 4 -->
+            <details id="wizardStep4Advanced" class="rounded-2xl bg-white border border-stone-200/90 p-3.5">
+              <summary class="flex items-center justify-between gap-2 text-xs font-extrabold text-[#5F6B6E] cursor-pointer list-none select-none min-h-[32px]">
+                <span>⚙️ Opsi Lanjutan Hari 2 · Pola Pit-Stop &amp; Bungkus (~10:30)</span>
+                <span class="text-[11px] font-bold text-[#43644F] shrink-0">Buka / Tutup ▾</span>
+              </summary>
+              <div class="pt-3 mt-3 border-t border-stone-200/70 space-y-2.5">
                 <div class="rounded-xl bg-[#EBF2ED]/60 border border-[#5E836B]/25 p-3 space-y-2">
                   <div class="flex items-center justify-between gap-2 flex-wrap">
                     <label class="inline-flex items-center gap-2.5 min-h-[36px] text-xs font-bold text-[#2D3436] cursor-pointer">
@@ -953,7 +946,126 @@
                   <input id="sliderPit2" type="range" min="15" max="90" step="15" value="30" class="w-full cursor-pointer" />
                 </div>
               </div>
+            </details>
+
+            <!-- Ringkasan Hasil Pengaturan + Simpan Skenario -->
+            <div class="rounded-2xl bg-[#EBF2ED]/60 border border-[#5E836B]/30 p-3.5 sm:p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-xs font-extrabold text-[#2D3436]">📋 Ringkasan Pengaturan Anda</span>
+                <button id="btnSaveCustomPlan" type="button" class="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-stone-100 border border-stone-200 text-xs font-bold text-[#43644F] transition cursor-pointer">
+                  <i data-lucide="save" class="w-3.5 h-3.5"></i>
+                  <span id="saveCustomLabel">Simpan Skenario Saya</span>
+                </button>
+              </div>
+              <div id="wizardSummaryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
             </div>
+          </div>
+
+          <!-- Wizard Footer Navigation -->
+          <div id="wizardNavFooter" class="pt-3 border-t border-stone-200/70 flex items-center justify-between gap-2 flex-wrap">
+            <button id="btnWizardPrev" type="button" class="min-h-[42px] px-3.5 py-2 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed" disabled>
+              ← Kembali
+            </button>
+            <span id="wizardFooterProgress" class="text-[11px] font-bold text-[#5F6B6E]">Langkah 1 / 4</span>
+            <div class="flex items-center gap-2">
+              <button id="btnWizardNext" type="button" class="min-h-[42px] px-4 py-2 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-xs font-extrabold transition cursor-pointer shadow-sm">
+                Lanjut: Istirahat →
+              </button>
+              <button id="btnWizardFinish" type="button" class="hidden min-h-[42px] px-4 py-2 rounded-xl bg-[#C97B63] hover:bg-[#B26750] text-white text-xs font-extrabold transition cursor-pointer shadow-sm">
+                🗓 Lihat Jadwal Lengkap →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: DI JALAN (Mode Live GPS, Posisi KM, Jam HP Auto & Radar Rest Area) -->
+      <section id="tabPanelLive" role="tabpanel" data-tab-panel="live" class="hidden space-y-4">
+        <div class="panel rounded-3xl p-4 sm:p-5 border border-[#5E836B]/30 bg-gradient-to-br from-[#F4F8F5] to-white space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-3 min-h-[44px] cursor-pointer flex-1">
+              <input id="toggleLivePos" type="checkbox" class="w-5 h-5 accent-[#5E836B] rounded cursor-pointer shrink-0" />
+              <div>
+                <span class="text-sm sm:text-base font-extrabold text-[#2D3436] block leading-tight">Mode Di Jalan (Update Posisi Live)</span>
+                <span class="text-[11px] sm:text-xs text-[#5F6B6E]">Aktifkan saat sudah di tol untuk pantau KM, GPS HP &amp; hitung ulang ETA real-time</span>
+              </div>
+            </label>
+            <span id="livePosBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-stone-100 text-[#5F6B6E] shrink-0">Nonaktif</span>
+          </div>
+
+          <div id="livePosOffHint" class="rounded-2xl bg-white/90 border border-stone-200/80 p-3.5 flex items-center justify-between gap-3 flex-wrap">
+            <p class="text-xs text-[#5F6B6E] leading-relaxed flex-1 min-w-[200px]">
+              Fitur ini terpisah dari <strong>Wizard Atur</strong> agar perencanaan awal tetap rapi. Centang kotak di atas saat perjalanan dimulai — atau gunakan <strong>Mode Co-Pilot</strong> untuk tampilan tombol besar di mobil.
+            </p>
+            <button type="button" id="btnLiveOpenCopilot" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#C97B63] hover:bg-[#B26750] text-white text-xs font-bold transition cursor-pointer shrink-0">
+              🚗 Buka Mode Co-Pilot
+            </button>
+          </div>
+
+          <div id="livePosPanel" class="hidden pt-2.5 border-t border-stone-200/70 space-y-3.5">
+            <!-- GPS HP Controls & Status -->
+            <div class="rounded-2xl bg-white border border-[#5E836B]/25 p-3 space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-2 min-w-0 flex-1">
+                  <span id="liveGpsDot" class="w-2.5 h-2.5 rounded-full bg-stone-400 shrink-0"></span>
+                  <span id="liveGpsStatusLabel" class="text-xs font-extrabold text-[#2D3436] leading-snug">GPS HP: Nonaktif (Mode Manual)</span>
+                </div>
+                <button type="button" data-gps-action="toggle" data-gps-variant="live" class="gps-toggle-btn min-h-[40px] px-3 py-1.5 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-xs font-bold transition cursor-pointer shrink-0">
+                  📍 Aktifkan GPS HP
+                </button>
+              </div>
+              <p id="liveGpsMessage" class="hidden text-xs text-[#5F6B6E] leading-snug"></p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 text-xs mb-1">
+                  <span class="text-[#5F6B6E] font-medium">Posisi Tol Saat Ini</span>
+                  <span id="valLiveKm" class="font-extrabold text-[#43644F] text-right">KM 166A · Majalengka (Cipali)</span>
+                </div>
+                <input id="sliderLiveKm" type="range" min="0" max="745" step="1" value="166" class="w-full cursor-pointer" />
+                <p id="liveKmLockHint" class="hidden text-[11px] font-semibold text-[#5F6B6E] mt-1">🔒 Terkunci mengikuti GPS HP · Matikan GPS untuk geser KM manual</p>
+                <div class="grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5 mt-2">
+                  <button type="button" data-live-km="57" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 57</button>
+                  <button type="button" data-live-km="102" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 102</button>
+                  <button type="button" data-live-km="166" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 166</button>
+                  <button type="button" data-live-km="207" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 207</button>
+                  <button type="button" data-live-km="287" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 287</button>
+                  <button type="button" data-live-km="379" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 379</button>
+                  <button type="button" data-live-km="456" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 456</button>
+                  <button type="button" data-live-km="575" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 575</button>
+                  <button type="button" data-live-km="725" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 725</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between gap-2 text-xs mb-1.5 flex-wrap">
+                  <span class="text-[#5F6B6E] font-medium">Jam Sekarang (WIB)</span>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span id="valLiveTime" class="font-extrabold text-[#C97B63] tabular-nums">13:00 WIB</span>
+                    <button id="btnSyncLiveNow" type="button" class="hidden min-h-[30px] px-2 py-0.5 rounded-lg bg-[#EBF2ED] hover:bg-[#5E836B] text-[#43644F] hover:text-white text-[11px] font-bold transition cursor-pointer">↻ Samakan Jam HP</button>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 rounded-xl bg-white border border-stone-200/80 px-3 py-1.5 mb-2">
+                  <label class="inline-flex items-center gap-2.5 min-h-[32px] text-xs font-bold text-[#2D3436] cursor-pointer flex-1">
+                    <input id="toggleAutoClock" type="checkbox" checked class="w-4 h-4 accent-[#5E836B] rounded cursor-pointer shrink-0" />
+                    <span>Jam HP Auto</span>
+                  </label>
+                  <span id="liveTimeAutoBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#5E836B] text-white shrink-0">🔒 Terkunci</span>
+                </div>
+                <input id="sliderLiveTime" type="range" min="0" max="1439" step="1" value="780" class="w-full cursor-pointer" disabled />
+                <p id="liveTimeLockHint" class="text-[11px] font-semibold text-[#5F6B6E] mt-1">🔒 Terkunci abu-abu mengikuti Jam HP · Hilangkan centang Jam HP Auto untuk geser manual</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+              <div id="liveRadarBox" class="rounded-2xl bg-[#EBF2ED]/70 border border-[#5E836B]/30 p-3 text-xs space-y-1.5"></div>
+              <div id="liveRecBox" class="rounded-2xl bg-white border border-[#5E836B]/25 p-3 text-xs space-y-2"></div>
+            </div>
+
+            <a id="liveShareWaBtn" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="w-full min-h-[44px] py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition shadow-sm">
+              <span>💬 Kirim Posisi &amp; ETA ke WA Keluarga</span>
+            </a>
           </div>
         </div>
       </section>
@@ -1267,7 +1379,8 @@
       smartDetectGpsNote: "",
       lastGpsProj: null,
       mobileToolsOpen: false,
-      smartDetectAppliedTimer: null
+      smartDetectAppliedTimer: null,
+      wizardStep: 1
     };
 
     try {
@@ -1299,7 +1412,7 @@
         if (typeof p.copilotMode === "boolean") state.copilotMode = p.copilotMode;
         if (typeof p.autoClock === "boolean") state.autoClock = p.autoClock;
         if (typeof p.wakeLockPreferred === "boolean") state.wakeLockPreferred = p.wakeLockPreferred;
-        if (p.mainTab === "atur" || p.mainTab === "jadwal" || p.mainTab === "hotel" || p.mainTab === "tol") state.mainTab = p.mainTab;
+        if (p.mainTab === "atur" || p.mainTab === "live" || p.mainTab === "jadwal" || p.mainTab === "hotel" || p.mainTab === "tol") state.mainTab = p.mainTab;
       }
     } catch (e) {}
 
@@ -2510,9 +2623,10 @@
         const pid = btn.getAttribute("data-plan");
         if (pid === "custom" && !hasCustomPlan) return;
         const active = state.activePlan === pid;
+        const spanCls = pid === "custom" ? "col-span-2 sm:col-span-1 " : "";
         btn.className = active
-          ? "plan-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer shadow-sm"
-          : "plan-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold border border-stone-200 bg-white hover:bg-[#EBF2ED] text-[#2D3436] transition cursor-pointer";
+          ? `plan-btn ${spanCls}min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer shadow-sm text-left sm:text-center truncate`
+          : `plan-btn ${spanCls}min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold border border-stone-200 bg-white hover:bg-[#EBF2ED] text-[#2D3436] transition cursor-pointer text-left sm:text-center truncate`;
       });
 
       // Pengingat SPBU Strategis (Khusus Tipe A — Tipe B tidak ada SPBU)
@@ -2547,6 +2661,7 @@
       }
 
       renderMainTabs();
+      renderWizard(calc);
       renderThemeAndMode();
       renderLiveAndCopilot();
       refreshSmartDetectPreview();
@@ -2555,6 +2670,95 @@
         timerState.remainingSec = (timerState.phase === "rest" ? state.pitDur : state.pitInterval) * 60;
       }
       renderTimerUI();
+    }
+
+    const WIZARD_STEPS_META = {
+      1: { title: "Berangkat & Macet", nextLabel: "Lanjut: Istirahat →" },
+      2: { title: "Istirahat & Nap", nextLabel: "Lanjut: Kota Inap →" },
+      3: { title: "Kota Inap Malam 1", nextLabel: "Lanjut: Hari 2 →" },
+      4: { title: "Hari 2 & Ringkasan", nextLabel: "" }
+    };
+
+    function renderWizard(calcOverride) {
+      const step = Math.min(4, Math.max(1, Number(uiRuntime.wizardStep) || 1));
+      uiRuntime.wizardStep = step;
+      const meta = WIZARD_STEPS_META[step];
+
+      document.querySelectorAll("[data-wizard-panel]").forEach((panel) => {
+        const isCurrent = Number(panel.getAttribute("data-wizard-panel")) === step;
+        panel.classList.toggle("hidden", !isCurrent);
+      });
+
+      document.querySelectorAll(".wizard-step-btn").forEach((btn) => {
+        const sNum = Number(btn.getAttribute("data-wizard-step"));
+        const isCurrent = sNum === step;
+        const isDone = sNum < step;
+        btn.setAttribute("aria-selected", isCurrent ? "true" : "false");
+        if (isCurrent) {
+          btn.className = "wizard-step-btn min-h-[42px] px-2 py-1.5 rounded-xl text-left border border-[#5E836B] bg-[#5E836B] text-white shadow-sm transition cursor-pointer";
+        } else if (isDone) {
+          btn.className = "wizard-step-btn min-h-[42px] px-2 py-1.5 rounded-xl text-left border border-[#5E836B]/45 bg-[#EBF2ED] text-[#43644F] hover:bg-[#5E836B]/15 transition cursor-pointer";
+        } else {
+          btn.className = "wizard-step-btn min-h-[42px] px-2 py-1.5 rounded-xl text-left border border-stone-200 bg-[#FAF6F0] text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer";
+        }
+        const sub = btn.querySelector("span:first-child");
+        if (sub) {
+          sub.className = isCurrent
+            ? "block text-[10px] font-bold opacity-90"
+            : (isDone ? "block text-[10px] font-bold text-[#43644F]" : "block text-[10px] font-bold text-[#5F6B6E]");
+        }
+      });
+
+      const pill = document.getElementById("wizardStepPill");
+      if (pill) pill.textContent = `Langkah ${step} dari 4`;
+      const mini = document.getElementById("wizardStepTitleMini");
+      if (mini) mini.textContent = meta.title;
+      const bar = document.getElementById("wizardProgressBar");
+      if (bar) bar.style.width = `${step * 25}%`;
+      const footerProg = document.getElementById("wizardFooterProgress");
+      if (footerProg) footerProg.textContent = `Langkah ${step} / 4`;
+
+      const prevBtn = document.getElementById("btnWizardPrev");
+      if (prevBtn) prevBtn.disabled = step <= 1;
+      const nextBtn = document.getElementById("btnWizardNext");
+      const finishBtn = document.getElementById("btnWizardFinish");
+      if (nextBtn) {
+        nextBtn.classList.toggle("hidden", step >= 4);
+        if (meta.nextLabel) nextBtn.textContent = meta.nextLabel;
+      }
+      if (finishBtn) finishBtn.classList.toggle("hidden", step < 4);
+
+      const quickJump = document.getElementById("btnQuickJumpJadwal");
+      if (quickJump) quickJump.classList.toggle("hidden", !state.activePlan);
+
+      const summaryEl = document.getElementById("wizardSummaryGrid");
+      const calc = calcOverride || uiRuntime.lastCalc || computeSchedule();
+      if (summaryEl && calc) {
+        const c = calc.activeCity;
+        const ac = calc.activeCalc;
+        const trafficText = state.trafficMult === 1.0 ? "Lancar (0%)" : (state.trafficMult === 1.35 ? "Macet (+35%)" : "Padat (+20%)");
+        const napText = c.beforeSemarang
+          ? `Tanpa Nap (inap penuh di ${c.name})`
+          : (state.napEnabled ? `Nap KM 379A (${(state.napMin / 60).toFixed(1).replace(".0", "").replace(".", ",")} jam)` : "Bablas tanpa Nap");
+        summaryEl.innerHTML = `
+          <div class="rounded-xl bg-white border border-stone-200/80 p-2.5">
+            <span class="block text-[11px] font-semibold text-[#5F6B6E]">1. Berangkat Hari 1</span>
+            <span class="font-extrabold text-[#2D3436]">${fmtTime(state.depart1)} WIB · ${trafficText}</span>
+          </div>
+          <div class="rounded-xl bg-white border border-stone-200/80 p-2.5">
+            <span class="block text-[11px] font-semibold text-[#5F6B6E]">2. Istirahat &amp; Nap</span>
+            <span class="font-extrabold text-[#2D3436]">Pit-stop tiap ${state.pitInterval} mnt · ${napText}</span>
+          </div>
+          <div class="rounded-xl bg-white border border-stone-200/80 p-2.5">
+            <span class="block text-[11px] font-semibold text-[#5F6B6E]">3. Hotel Malam 1</span>
+            <span class="font-extrabold text-[#43644F]">${c.name} · ETA ${fmtTimeWithDay(ac.arriveNight)} WIB</span>
+          </div>
+          <div class="rounded-xl bg-white border border-stone-200/80 p-2.5">
+            <span class="block text-[11px] font-semibold text-[#5F6B6E]">4. Check-out H2 → Gresik</span>
+            <span class="font-extrabold text-[#43644F]">${fmtTime(state.depart2)} WIB · Tiba ${fmtTimeWithDay(ac.arriveGresik)} WIB</span>
+          </div>
+        `;
+      }
     }
 
     function renderMainTabs() {
@@ -2567,8 +2771,8 @@
         const isTarget = btn.getAttribute("data-main-tab") === activeTab;
         btn.setAttribute("aria-selected", isTarget ? "true" : "false");
         btn.className = isTarget
-          ? "main-tab-btn min-h-[42px] inline-flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-xs font-extrabold bg-[#5E836B] text-white shadow-sm transition cursor-pointer"
-          : "main-tab-btn min-h-[42px] inline-flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-xs font-bold bg-white border border-stone-200 text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer";
+          ? "main-tab-btn min-h-[44px] inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-2.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-extrabold bg-[#5E836B] text-white shadow-sm transition cursor-pointer leading-tight"
+          : "main-tab-btn min-h-[44px] inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-2.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-white border border-stone-200 text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer leading-tight";
       });
     }
 
@@ -3058,9 +3262,13 @@
       // Live Position Recalculator & Dynamic Emergency Hospital Link
       const liveToggle = document.getElementById("toggleLivePos");
       const livePanel = document.getElementById("livePosPanel");
+      const liveOffHint = document.getElementById("livePosOffHint");
       const liveBadge = document.getElementById("livePosBadge");
+      const tabLiveDot = document.getElementById("tabLiveActiveDot");
       liveToggle.checked = state.liveEnabled;
       livePanel.classList.toggle("hidden", !state.liveEnabled);
+      if (liveOffHint) liveOffHint.classList.toggle("hidden", state.liveEnabled);
+      if (tabLiveDot) tabLiveDot.classList.toggle("hidden", !state.liveEnabled);
       liveBadge.textContent = state.liveEnabled ? `Aktif · KM ${state.liveKm}` : "Nonaktif";
       liveBadge.className = state.liveEnabled
         ? "text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#5E836B] text-white shrink-0"
@@ -3524,24 +3732,76 @@
       });
     }
 
-    // Main 4-Tab Bar switching
-    document.querySelectorAll(".main-tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const nextTab = btn.getAttribute("data-main-tab");
-        if (!nextTab) return;
-        state.mainTab = nextTab;
-        saveState();
-        renderMainTabs();
+    // Main 5-Tab Bar switching & 4-Step Wizard Navigation
+    function switchMainTab(nextTab, scrollToTabs = true) {
+      if (!nextTab) return;
+      state.mainTab = nextTab;
+      saveState();
+      renderMainTabs();
+      if (scrollToTabs) {
         const bar = document.getElementById("mainTabBar");
         if (bar) {
           const rect = bar.getBoundingClientRect();
-          if (rect.top <= 63) {
+          if (rect.top <= 63 || nextTab === "jadwal") {
             const targetTop = Math.max(0, window.scrollY + rect.top - 64);
             window.scrollTo({ top: targetTop, behavior: "smooth" });
           }
         }
+      }
+    }
+
+    document.querySelectorAll(".main-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        switchMainTab(btn.getAttribute("data-main-tab"), true);
       });
     });
+
+    function goToWizardStep(stepNum) {
+      const next = Math.min(4, Math.max(1, Number(stepNum) || 1));
+      uiRuntime.wizardStep = next;
+      renderWizard();
+      const wiz = document.getElementById("aturWizardCard");
+      if (wiz) {
+        const rect = wiz.getBoundingClientRect();
+        if (rect.top < 110) {
+          const targetTop = Math.max(0, window.scrollY + rect.top - 125);
+          window.scrollTo({ top: targetTop, behavior: "smooth" });
+        }
+      }
+    }
+
+    document.querySelectorAll(".wizard-step-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        goToWizardStep(btn.getAttribute("data-wizard-step"));
+      });
+    });
+
+    const btnWizardPrev = document.getElementById("btnWizardPrev");
+    if (btnWizardPrev) {
+      btnWizardPrev.addEventListener("click", () => goToWizardStep(uiRuntime.wizardStep - 1));
+    }
+    const btnWizardNext = document.getElementById("btnWizardNext");
+    if (btnWizardNext) {
+      btnWizardNext.addEventListener("click", () => goToWizardStep(uiRuntime.wizardStep + 1));
+    }
+    const btnWizardFinish = document.getElementById("btnWizardFinish");
+    if (btnWizardFinish) {
+      btnWizardFinish.addEventListener("click", () => switchMainTab("jadwal", true));
+    }
+    const btnQuickJumpJadwal = document.getElementById("btnQuickJumpJadwal");
+    if (btnQuickJumpJadwal) {
+      btnQuickJumpJadwal.addEventListener("click", () => switchMainTab("jadwal", true));
+    }
+    const btnLiveOpenCopilot = document.getElementById("btnLiveOpenCopilot");
+    if (btnLiveOpenCopilot) {
+      btnLiveOpenCopilot.addEventListener("click", () => {
+        state.copilotMode = true;
+        saveState();
+        renderThemeAndMode();
+        renderLiveAndCopilot();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
 
     // Smart Auto-Detect Panel buttons
     const btnRunSmartDetect = document.getElementById("btnRunSmartDetect");
@@ -3758,6 +4018,11 @@
       uiRuntime.smartDetectSource = "clock";
       uiRuntime.smartDetectGpsNote = "";
       uiRuntime.mobileToolsOpen = false;
+      uiRuntime.wizardStep = 1;
+      const adv2 = document.getElementById("wizardStep2Advanced");
+      if (adv2) adv2.open = false;
+      const adv4 = document.getElementById("wizardStep4Advanced");
+      if (adv4) adv4.open = false;
       renderMobileToolsVisibility();
       const appliedBadge = document.getElementById("smartDetectAppliedBadge");
       if (appliedBadge) appliedBadge.classList.add("hidden");
