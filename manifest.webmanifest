@@ -1,0 +1,32 @@
+{
+  "name": "Dashboard Road Trip Jakarta – Gresik (2H1M)",
+  "short_name": "Road Trip Gresik",
+  "description": "Simulator & Mode Co-Pilot Road Trip Jakarta – Gresik (24–25 Des 2026) ramah bumil & balita, siap pakai offline di tol.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF6F0",
+  "theme_color": "#5E836B",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -7,9 +7,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Road Trip Gresik" />
-  <meta name="theme-color" content="#5E836B" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235E836B'/%3E%3Cpath d='M16 38l4-12c1-3 3-4 6-4h12c3 0 5 1 6 4l4 12v8a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-2H23v2a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-8z' fill='%23FAF6F0'/%3E%3Ccircle cx='23' cy='38' r='2.5' fill='%235E836B'/%3E%3Ccircle cx='41' cy='38' r='2.5' fill='%235E836B'/%3E%3Cpath d='M23 29h18l-2-5H25l-2 5z' fill='%235E836B'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235E836B'/%3E%3Cpath d='M16 38l4-12c1-3 3-4 6-4h12c3 0 5 1 6 4l4 12v8a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-2H23v2a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-8z' fill='%23FAF6F0'/%3E%3Ccircle cx='23' cy='38' r='2.5' fill='%235E836B'/%3E%3Ccircle cx='41' cy='38' r='2.5' fill='%235E836B'/%3E%3Cpath d='M23 29h18l-2-5H25l-2 5z' fill='%235E836B'/%3E%3C/svg%3E" />
+  <meta id="metaThemeColor" name="theme-color" content="#5E836B" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
   <title>Dashboard Simulator Road Trip Jakarta – Gresik (2H1M)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -17,14 +19,63 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: #FAF6F0;
       color: #2D3436;
       overflow-x: hidden;
+      padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
     }
+    button, a, label, input {
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, a {
+      touch-action: manipulation;
+    }
+    /* Thumb-friendly range sliders for Android mobile */
     input[type="range"] {
       accent-color: #5E836B;
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      height: 32px;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: #DFD9CE;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #5E836B;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(45, 52, 54, 0.25);
+      margin-top: -8px;
+    }
+    input[type="range"]::-moz-range-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: #DFD9CE;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #5E836B;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(45, 52, 54, 0.25);
+    }
+    input[type="range"]:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
     .panel {
       background: #FFFFFF;
@@ -36,43 +87,121 @@
       background-color: #F2F7F4 !important;
       box-shadow: 0 4px 14px rgba(94, 131, 107, 0.16);
     }
-    /* Dark Mode Malam (anti silau saat nyetir malam) */
+    /* Dark Mode Malam (anti silau tuntas saat nyetir malam) */
     body.dark-mode {
       background-color: #111614;
       color: #EAEFE9;
     }
-    body.dark-mode header {
-      background-color: rgba(17, 22, 20, 0.92) !important;
-      border-color: rgba(148, 174, 158, 0.18) !important;
+    body.dark-mode header,
+    body.dark-mode #mobileQuickBar {
+      background-color: rgba(17, 22, 20, 0.94) !important;
+      border-color: rgba(148, 174, 158, 0.2) !important;
     }
     body.dark-mode .panel {
       background: #1A211E !important;
       background-image: none !important;
-      border-color: rgba(148, 174, 158, 0.2) !important;
-      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+      border-color: rgba(148, 174, 158, 0.22) !important;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
     }
+    body.dark-mode input[type="range"]::-webkit-slider-runnable-track {
+      background: #2F3B36;
+    }
+    body.dark-mode input[type="range"]::-moz-range-track {
+      background: #2F3B36;
+    }
+    body.dark-mode input[type="range"]::-webkit-slider-thumb {
+      background: #7BB18E;
+      border-color: #1A211E;
+    }
+    body.dark-mode input[type="range"]::-moz-range-thumb {
+      background: #7BB18E;
+      border-color: #1A211E;
+    }
+    /* Text contrast overrides in Dark Mode */
     body.dark-mode .text-\[\#2D3436\] { color: #EEF2ED !important; }
-    body.dark-mode .text-\[\#5F6B6E\] { color: #A2B0A7 !important; }
-    body.dark-mode .text-\[\#43644F\] { color: #8BC49E !important; }
+    body.dark-mode .text-\[\#5F6B6E\] { color: #A6B5AC !important; }
+    body.dark-mode .text-\[\#43644F\] { color: #8FD0A4 !important; }
+    body.dark-mode .text-\[\#5E836B\] { color: #8FD0A4 !important; }
+    body.dark-mode .text-\[\#C97B63\] { color: #EA9E87 !important; }
+    body.dark-mode .text-rose-900,
+    body.dark-mode .text-rose-800,
+    body.dark-mode .text-rose-700,
+    body.dark-mode .text-rose-600 { color: #FDA4AF !important; }
+    body.dark-mode .text-amber-900,
+    body.dark-mode .text-amber-800,
+    body.dark-mode .text-amber-700 { color: #FCD34D !important; }
+    body.dark-mode .text-emerald-800,
+    body.dark-mode .text-emerald-700 { color: #6EE7B7 !important; }
+    body.dark-mode .text-stone-700 { color: #D6DCD8 !important; }
+    /* Surface background overrides in Dark Mode */
     body.dark-mode .bg-white,
     body.dark-mode .bg-white\/90,
     body.dark-mode .bg-\[\#FAF6F0\],
+    body.dark-mode .bg-\[\#F4F8F5\],
+    body.dark-mode .bg-stone-50,
     body.dark-mode .bg-stone-100 {
       background-color: #232C28 !important;
     }
+    body.dark-mode .bg-stone-200 {
+      background-color: #303B36 !important;
+    }
     body.dark-mode .bg-\[\#EBF2ED\],
     body.dark-mode .bg-\[\#EBF2ED\]\/60,
+    body.dark-mode .bg-\[\#EBF2ED\]\/70,
     body.dark-mode .bg-\[\#F2F7F4\] {
-      background-color: rgba(94, 131, 107, 0.22) !important;
+      background-color: rgba(94, 131, 107, 0.24) !important;
     }
+    body.dark-mode .bg-\[\#F9ECE7\] {
+      background-color: rgba(201, 123, 99, 0.22) !important;
+    }
+    body.dark-mode .bg-amber-50,
+    body.dark-mode .bg-amber-100 {
+      background-color: rgba(217, 119, 6, 0.22) !important;
+    }
+    body.dark-mode .bg-rose-50,
+    body.dark-mode .bg-rose-50\/80,
+    body.dark-mode .bg-rose-100 {
+      background-color: rgba(225, 29, 72, 0.2) !important;
+    }
+    body.dark-mode .bg-emerald-100 {
+      background-color: rgba(16, 185, 129, 0.22) !important;
+    }
+    /* Hover overrides in Dark Mode */
+    body.dark-mode .hover\:bg-stone-50:hover,
+    body.dark-mode .hover\:bg-stone-100:hover,
+    body.dark-mode .hover\:bg-stone-200:hover,
+    body.dark-mode .hover\:bg-stone-200\/70:hover {
+      background-color: #2E3934 !important;
+    }
+    body.dark-mode .hover\:bg-\[\#EBF2ED\]:hover {
+      background-color: rgba(94, 131, 107, 0.34) !important;
+    }
+    body.dark-mode .hover\:bg-amber-100:hover {
+      background-color: rgba(217, 119, 6, 0.32) !important;
+    }
+    body.dark-mode .hover\:bg-rose-50:hover {
+      background-color: rgba(225, 29, 72, 0.3) !important;
+    }
+    /* Border overrides in Dark Mode */
     body.dark-mode .border-stone-200,
     body.dark-mode .border-stone-200\/80,
     body.dark-mode .border-stone-200\/70,
     body.dark-mode .border-stone-100 {
-      border-color: rgba(148, 174, 158, 0.18) !important;
+      border-color: rgba(148, 174, 158, 0.2) !important;
+    }
+    body.dark-mode .border-amber-200,
+    body.dark-mode .border-amber-200\/80,
+    body.dark-mode .border-amber-300,
+    body.dark-mode .border-amber-300\/80,
+    body.dark-mode .border-amber-400 {
+      border-color: rgba(245, 158, 11, 0.45) !important;
+    }
+    body.dark-mode .border-rose-200,
+    body.dark-mode .border-rose-200\/70 {
+      border-color: rgba(244, 63, 94, 0.38) !important;
     }
     body.dark-mode .city-active {
-      background-color: rgba(94, 131, 107, 0.28) !important;
+      background-color: rgba(94, 131, 107, 0.3) !important;
       border-color: #7BB18E !important;
     }
     body.dark-mode .ring-white {
@@ -82,41 +211,51 @@
 </head>
 <body class="min-h-screen pb-10">
 
-  <!-- Top Bar -->
-  <header class="sticky top-0 z-30 bg-[#FAF6F0]/90 backdrop-blur-md border-b border-stone-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3 flex-wrap">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-2xl bg-[#5E836B] text-white flex items-center justify-center shrink-0 shadow-sm">
-          <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+  <!-- Top Bar (Compact 1-row on mobile Android) -->
+  <header class="sticky top-0 z-30 bg-[#FAF6F0]/95 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0 flex-1">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#5E836B] text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4 sm:w-5 sm:h-5"></i>
         </div>
         <div class="min-w-0">
-          <h1 class="text-base sm:text-lg font-extrabold text-[#2D3436] truncate">Dashboard Road Trip Jakarta → Gresik</h1>
-          <p class="text-xs text-[#5F6B6E] truncate">Woodland Park Residence · 24–25 Des 2026 · Bumil 6 Bln &amp; Balita 3,5 Th</p>
+          <h1 class="text-sm sm:text-lg font-extrabold text-[#2D3436] truncate leading-tight">
+            <span class="sm:hidden">Road Trip Jkt → Gresik</span>
+            <span class="hidden sm:inline">Dashboard Road Trip Jakarta → Gresik</span>
+          </h1>
+          <p class="text-[11px] sm:text-xs text-[#5F6B6E] truncate leading-tight">
+            <span class="sm:hidden">24–25 Des 2026 · Bumil &amp; Balita</span>
+            <span class="hidden sm:inline">Woodland Park Residence · 24–25 Des 2026 · Bumil 6 Bln &amp; Balita 3,5 Th</span>
+          </p>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap shrink-0">
-        <button id="btnCopilotMode" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-[#C97B63] text-white hover:bg-[#B26750] transition cursor-pointer shadow-sm">
-          <i data-lucide="car" class="w-3.5 h-3.5"></i>
-          <span id="copilotBtnLabel">Mode Co-Pilot</span>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="btnCopilotMode" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3 sm:px-3.5 py-2 rounded-xl text-xs font-bold bg-[#C97B63] text-white hover:bg-[#B26750] transition cursor-pointer shadow-sm">
+          <i data-lucide="car" class="w-4 h-4 shrink-0"></i>
+          <span id="copilotBtnLabel">Co-Pilot</span>
         </button>
-        <button id="btnDarkMode" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-white border border-stone-200 text-[#2D3436] hover:bg-stone-100 transition cursor-pointer" title="Mode Malam Anti Silau">
-          <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+        <button id="btnDarkMode" type="button" class="inline-flex items-center justify-center gap-1.5 min-h-[42px] min-w-[42px] px-2.5 py-2 rounded-xl text-xs font-semibold bg-white border border-stone-200 text-[#2D3436] hover:bg-stone-100 transition cursor-pointer" title="Mode Malam Anti Silau" aria-label="Ganti Mode Siang atau Malam">
+          <i id="iconDarkMoon" data-lucide="moon" class="w-4 h-4 shrink-0"></i>
+          <i id="iconDarkSun" data-lucide="sun" class="w-4 h-4 shrink-0 hidden"></i>
           <span id="darkBtnLabel" class="hidden sm:inline">Mode Malam</span>
         </button>
-        <button id="btnAutoCity" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#5E836B] text-white hover:bg-[#43644F] transition cursor-pointer shadow-sm">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+        <button id="btnAutoCity" type="button" class="planning-only-header hidden md:inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3 py-2 rounded-xl text-xs font-semibold bg-[#5E836B] text-white hover:bg-[#43644F] transition cursor-pointer shadow-sm">
+          <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
           <span>Auto-Pilih Kota Malam</span>
         </button>
-        <button id="btnReset" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-white border border-stone-200 text-[#2D3436] hover:bg-stone-100 transition cursor-pointer">
-          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+        <button id="btnReset" type="button" class="planning-only-header inline-flex items-center justify-center gap-1.5 min-h-[42px] min-w-[42px] px-2.5 py-2 rounded-xl text-xs font-semibold bg-white border border-stone-200 text-[#2D3436] hover:bg-stone-100 transition cursor-pointer" title="Reset Simulasi" aria-label="Reset Simulasi">
+          <i data-lucide="rotate-ccw" class="w-4 h-4 shrink-0"></i>
           <span class="hidden sm:inline">Reset</span>
         </button>
       </div>
     </div>
+    <div id="offlineStatusPill" class="hidden border-t border-amber-300/80 bg-amber-50 px-3 py-1.5 text-center text-[11px] font-bold text-amber-900">
+      📡 Mode Offline · Data tersimpan di HP, simulasi &amp; timer tetap berjalan normal
+    </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 sm:pt-5 space-y-4 sm:space-y-5">
 
     <!-- MODE CO-PILOT VIEW (Tampilan Besar di HP untuk di Mobil) -->
     <section id="copilotView" class="hidden max-w-2xl mx-auto space-y-4">
@@ -130,61 +269,75 @@
             <p id="copilotAlertSub" class="text-xs text-amber-50">Cari Rest Area terdekat, lalu tekan Mulai Istirahat saat parkir (atau +10 mnt jika masih di tengah tol).</p>
           </div>
         </div>
-        <div class="flex items-center gap-2 flex-wrap">
-          <button id="copilotAlertPrimaryBtn" type="button" data-timer-action="start-rest" class="px-3.5 py-2 rounded-xl bg-white text-amber-800 text-xs font-extrabold cursor-pointer">☕ Mulai Istirahat</button>
-          <button id="copilotAlertSnoozeBtn" type="button" data-timer-action="snooze" class="px-3 py-2 rounded-xl bg-amber-700/80 hover:bg-amber-800 text-white text-xs font-extrabold cursor-pointer">⏱ +10 mnt</button>
+        <div class="flex items-center gap-2 flex-wrap w-full sm:w-auto">
+          <button id="copilotAlertPrimaryBtn" type="button" data-timer-action="start-rest" class="flex-1 sm:flex-initial min-h-[44px] px-4 py-2.5 rounded-xl bg-white text-amber-900 text-xs font-extrabold cursor-pointer">☕ Mulai Istirahat</button>
+          <button id="copilotAlertSnoozeBtn" type="button" data-timer-action="snooze" class="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-amber-700/90 hover:bg-amber-800 text-white text-xs font-extrabold cursor-pointer">⏱ +10 mnt</button>
         </div>
       </div>
 
       <!-- Giant Countdown Timer Card (2-Phase: Menyetir <-> Istirahat) -->
-      <div class="panel rounded-3xl p-6 text-center space-y-3.5">
+      <div class="panel rounded-3xl p-5 sm:p-6 text-center space-y-3.5">
         <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div class="flex items-center gap-2">
-            <span id="copilotTimerPhaseBadge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#EBF2ED] text-[#43644F]">🚗 Fase Menyetir</span>
-            <span id="copilotTimerCountBadge" class="text-[11px] font-bold text-[#5F6B6E]">Istirahat: 0x</span>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="copilotTimerPhaseBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#EBF2ED] text-[#43644F]">🚗 Fase Menyetir</span>
+            <span id="copilotTimerCountBadge" class="text-xs font-bold text-[#5F6B6E]">Istirahat: 0x</span>
           </div>
-          <button type="button" data-timer-action="mute" class="timer-mute-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FAF6F0] border border-stone-200 text-xs font-bold text-[#2D3436] cursor-pointer">
-            🔔 Lonceng Aktif
-          </button>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-timer-action="test-chime" class="min-h-[40px] inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#2D3436] cursor-pointer" title="Tes Bunyi &amp; Getar Lonceng">
+              🔊 Tes
+            </button>
+            <button type="button" data-timer-action="mute" data-timer-variant="copilot" class="timer-mute-btn min-h-[40px] inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#2D3436] cursor-pointer">
+              🔔 Lonceng Aktif
+            </button>
+          </div>
         </div>
         <div>
-          <p class="text-[11px] font-semibold text-[#5F6B6E]">Durasi Duduk di Kabin · Pengingat Stretching &amp; Toilet</p>
+          <p class="text-xs font-semibold text-[#5F6B6E]">Durasi Duduk di Kabin · Pengingat Stretching &amp; Toilet</p>
           <p id="copilotTimerDisplay" class="text-6xl sm:text-7xl font-extrabold tracking-tight text-[#43644F] tabular-nums mt-1">30:00</p>
         </div>
         <p id="copilotTimerSub" class="text-xs text-[#5F6B6E]">Target jeda maksimal 30 menit menyetir · Akurat meski pindah ke Google Maps</p>
-        <div id="copilotRestTips" class="hidden rounded-2xl bg-[#FAF6F0] border border-amber-300/80 px-3.5 py-2.5 text-[11px] font-semibold text-[#2D3436]">
+        <div id="copilotRestTips" class="hidden rounded-2xl bg-[#FAF6F0] border border-amber-300/80 px-3.5 py-2.5 text-xs font-semibold text-[#2D3436]">
           ✅ Checklist Istirahat: Ke toilet · Minum air · Jalan santai 2–3 mnt · Cek balita
         </div>
         <div class="grid grid-cols-2 gap-2.5 pt-1">
-          <button type="button" data-timer-action="toggle" class="timer-toggle-btn py-3.5 px-4 rounded-2xl bg-[#5E836B] hover:bg-[#43644F] text-white text-sm sm:text-base font-extrabold transition cursor-pointer shadow-sm">
+          <button type="button" data-timer-action="toggle" data-timer-variant="copilot" class="timer-toggle-btn min-h-[52px] py-3.5 px-4 rounded-2xl bg-[#5E836B] hover:bg-[#43644F] text-white text-sm sm:text-base font-extrabold transition cursor-pointer shadow-sm">
             ▶ Mulai Jalan
           </button>
-          <button type="button" data-timer-action="start-rest" class="timer-phase-btn py-3.5 px-4 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-sm sm:text-base font-extrabold transition cursor-pointer">
+          <button type="button" data-timer-action="start-rest" data-timer-variant="copilot" class="timer-phase-btn min-h-[52px] py-3.5 px-4 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-sm sm:text-base font-extrabold transition cursor-pointer">
             ☕ Istirahat (10m)
           </button>
         </div>
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" data-timer-action="snooze" class="py-2 px-3 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer">
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" data-timer-action="snooze" class="min-h-[44px] py-2.5 px-3 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer">
             ⏱ Tunda +10 mnt
           </button>
-          <button type="button" data-timer-action="reset" class="py-2 px-3 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer">
+          <button type="button" data-timer-action="reset" class="min-h-[44px] py-2.5 px-3 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer">
             ↺ Reset Timer
           </button>
         </div>
       </div>
 
-      <!-- Live GPS & Phone Clock Status Strip in Co-Pilot -->
+      <!-- Live GPS, Phone Clock & Screen Wake Lock Status Strip in Co-Pilot -->
       <div class="panel rounded-3xl p-4 space-y-2.5 border border-[#5E836B]/30">
         <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div class="flex items-center gap-2 min-w-0">
+          <div class="flex items-center gap-2 min-w-0 flex-1">
             <span id="copilotGpsDot" class="w-2.5 h-2.5 rounded-full bg-stone-400 shrink-0"></span>
-            <p id="copilotGpsStatusText" class="text-xs font-extrabold text-[#2D3436] truncate">GPS Nonaktif · Jam HP 13:00 WIB</p>
+            <p id="copilotGpsStatusText" class="text-xs font-extrabold text-[#2D3436] leading-snug">GPS Nonaktif · Jam HP 13:00 WIB</p>
           </div>
-          <button type="button" data-gps-action="toggle" class="gps-toggle-btn px-3 py-1.5 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-[11px] font-bold transition cursor-pointer shrink-0">
+          <button type="button" data-gps-action="toggle" data-gps-variant="copilot" class="gps-toggle-btn min-h-[44px] px-3.5 py-2 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-xs font-bold transition cursor-pointer shrink-0">
             📍 Aktifkan GPS HP
           </button>
         </div>
-        <p id="copilotGpsHint" class="hidden text-[11px] text-[#5F6B6E] leading-snug"></p>
+        <p id="copilotGpsHint" class="hidden text-xs text-[#5F6B6E] leading-snug"></p>
+        <div id="wakeLockRow" class="pt-2 border-t border-stone-100 flex items-center justify-between gap-2 flex-wrap">
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-[#2D3436]">Layar Tetap Menyala (Holder Mobil)</p>
+            <p id="wakeLockStatusText" class="text-[11px] text-[#5F6B6E]">Mencegah layar HP padam otomatis saat Mode Co-Pilot</p>
+          </div>
+          <button id="btnWakeLock" type="button" class="min-h-[40px] px-3 py-1.5 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer shrink-0">
+            ☀️ Aktifkan
+          </button>
+        </div>
       </div>
 
       <!-- Next Rest Area, Radar Anti-Kebablasan, Clear ETA & Quick KM Stepper -->
@@ -192,118 +345,135 @@
         <div id="copilotRaRadarBanner" class="hidden rounded-2xl px-3.5 py-2.5 bg-amber-500 text-white text-xs font-extrabold flex items-center justify-between gap-2 shadow-sm">
           <span id="copilotRaRadarText">🔔 Siap masuk Rest Area!</span>
         </div>
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div>
+        <div class="flex items-start justify-between gap-2 flex-wrap">
+          <div class="min-w-0 flex-1">
             <p class="text-[11px] font-bold uppercase tracking-wider text-[#5F6B6E]">Radar Rest Area Berikutnya (Jalur A)</p>
-            <p id="copilotNextRaName" class="text-lg sm:text-xl font-extrabold text-[#2D3436] mt-0.5">Rest Area KM 166A · Majalengka</p>
+            <p id="copilotNextRaName" class="text-base sm:text-xl font-extrabold text-[#2D3436] mt-0.5 leading-snug">Rest Area KM 166A · Majalengka</p>
           </div>
-          <a id="copilotNextRaMaps" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-[#5E836B] text-white text-xs font-extrabold hover:bg-[#43644F] transition">
+          <a id="copilotNextRaMaps" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center px-4 py-2 rounded-xl bg-[#5E836B] text-white text-xs font-extrabold hover:bg-[#43644F] transition shrink-0">
             Navigasi ↗
           </a>
         </div>
         <p id="copilotNextRaNote" class="text-xs text-[#5F6B6E]"></p>
-        <p id="copilotNextSpbuNote" class="text-[11px] font-semibold text-[#43644F]"></p>
-        <div id="copilotEtaStrip" class="grid grid-cols-2 gap-2 pt-1">
+        <p id="copilotNextSpbuNote" class="text-xs font-semibold text-[#43644F]"></p>
+        <div id="copilotEtaStrip" class="grid grid-cols-2 gap-2.5 pt-1">
           <div class="rounded-2xl bg-[#EBF2ED] p-3">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-[#5F6B6E]">ETA Rest Area Berikutnya</p>
-            <p id="copilotEtaNextRa" class="text-base sm:text-lg font-extrabold text-[#43644F] mt-0.5">--:-- WIB</p>
-            <p id="copilotEtaNextRaSub" class="text-[10px] text-[#5F6B6E]">-- km</p>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-[#5F6B6E]">ETA Rest Area</p>
+            <p id="copilotEtaNextRa" class="text-lg sm:text-xl font-extrabold text-[#43644F] mt-0.5">--:-- WIB</p>
+            <p id="copilotEtaNextRaSub" class="text-[11px] text-[#5F6B6E]">-- km</p>
           </div>
           <div class="rounded-2xl bg-[#FAF6F0] border border-stone-200/80 p-3">
-            <p id="copilotEtaCityLabel" class="text-[10px] font-bold uppercase tracking-wider text-[#5F6B6E]">ETA Hotel Malam 1</p>
-            <p id="copilotEtaCityVal" class="text-base sm:text-lg font-extrabold text-[#C97B63] mt-0.5">--:-- WIB</p>
-            <p id="copilotEtaCitySub" class="text-[10px] text-[#5F6B6E]">-- km</p>
+            <p id="copilotEtaCityLabel" class="text-[11px] font-bold uppercase tracking-wider text-[#5F6B6E]">ETA Hotel Malam 1</p>
+            <p id="copilotEtaCityVal" class="text-lg sm:text-xl font-extrabold text-[#C97B63] mt-0.5">--:-- WIB</p>
+            <p id="copilotEtaCitySub" class="text-[11px] text-[#5F6B6E]">-- km</p>
           </div>
         </div>
-        <div class="pt-2 border-t border-stone-100 flex items-center justify-between gap-2 flex-wrap">
-          <span id="copilotKmLabel" class="text-xs font-bold text-[#43644F]">Posisi acuan: KM 166A</span>
-          <div class="flex items-center gap-1.5">
-            <button type="button" data-km-step="-20" class="px-2.5 py-1 rounded-lg bg-[#FAF6F0] border border-stone-200 text-xs font-bold text-[#2D3436] cursor-pointer">-20 KM</button>
-            <button type="button" data-km-step="20" class="px-2.5 py-1 rounded-lg bg-[#FAF6F0] border border-stone-200 text-xs font-bold text-[#2D3436] cursor-pointer">+20 KM</button>
-            <button type="button" data-km-step="50" class="px-2.5 py-1 rounded-lg bg-[#FAF6F0] border border-stone-200 text-xs font-bold text-[#2D3436] cursor-pointer">+50 KM</button>
+        <div class="pt-3 border-t border-stone-100 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span id="copilotKmLabel" class="text-xs font-extrabold text-[#43644F]">Posisi acuan: KM 166A</span>
+            <span class="text-[11px] text-[#5F6B6E]">Geser manual bila GPS mati</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-km-step="-20" class="min-h-[44px] py-2 px-2 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-extrabold text-[#2D3436] cursor-pointer">-20 KM</button>
+            <button type="button" data-km-step="20" class="min-h-[44px] py-2 px-2 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-extrabold text-[#2D3436] cursor-pointer">+20 KM</button>
+            <button type="button" data-km-step="50" class="min-h-[44px] py-2 px-2 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-extrabold text-[#2D3436] cursor-pointer">+50 KM</button>
           </div>
         </div>
       </div>
 
       <!-- 1-Tap Share Position & ETA to Family WhatsApp -->
-      <a id="copilotShareWaBtn" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm transition">
-        <span>💬 Kirim Posisi & ETA ke WA Keluarga</span>
+      <a id="copilotShareWaBtn" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="w-full min-h-[48px] py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold flex items-center justify-center gap-2 shadow-sm transition">
+        <span>💬 Kirim Posisi &amp; ETA ke WA Keluarga</span>
       </a>
 
       <!-- Quick Maps + Emergency 1-Tap in Co-Pilot -->
       <div class="grid grid-cols-2 gap-3">
-        <a id="copilotMapsDay1" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="panel rounded-2xl p-4 text-center hover:border-[#5E836B] transition">
-          <p class="text-xs font-extrabold text-[#43644F]">Rute Hari 1 ↗</p>
-          <p id="copilotCitySub" class="text-[11px] text-[#5F6B6E] mt-0.5">Menuju Salatiga</p>
+        <a id="copilotMapsDay1" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="panel rounded-2xl p-4 min-h-[64px] flex flex-col justify-center text-center hover:border-[#5E836B] transition">
+          <p class="text-sm font-extrabold text-[#43644F]">Rute Hari 1 ↗</p>
+          <p id="copilotCitySub" class="text-xs text-[#5F6B6E] mt-0.5">Menuju Salatiga</p>
         </a>
-        <a id="copilotMapsDay2" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="panel rounded-2xl p-4 text-center hover:border-[#C97B63] transition">
-          <p class="text-xs font-extrabold text-[#C97B63]">Rute Hari 2 ↗</p>
-          <p class="text-[11px] text-[#5F6B6E] mt-0.5">Menuju Gresik</p>
-        </a>
-      </div>
-
-      <div class="grid grid-cols-3 gap-2">
-        <a href="tel:14080" class="panel rounded-2xl py-3 px-2 text-center border-rose-200/70">
-          <p class="text-sm font-extrabold text-rose-700">14080</p>
-          <p class="text-[10px] font-semibold text-[#5F6B6E]">Jasa Marga</p>
-        </a>
-        <a href="tel:112" class="panel rounded-2xl py-3 px-2 text-center border-rose-200/70">
-          <p class="text-sm font-extrabold text-rose-700">112</p>
-          <p class="text-[10px] font-semibold text-[#5F6B6E]">Darurat</p>
-        </a>
-        <a id="copilotHospitalLink" href="https://www.google.com/maps/search/?api=1&query=Rumah+Sakit+IGD+terdekat" target="_blank" rel="noopener noreferrer" class="rounded-2xl py-3 px-2 text-center bg-rose-600 hover:bg-rose-700 text-white shadow-sm">
-          <p class="text-sm font-extrabold">RS / IGD ↗</p>
-          <p class="text-[10px] font-semibold text-rose-100">Terdekat</p>
+        <a id="copilotMapsDay2" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="panel rounded-2xl p-4 min-h-[64px] flex flex-col justify-center text-center hover:border-[#C97B63] transition">
+          <p class="text-sm font-extrabold text-[#C97B63]">Rute Hari 2 ↗</p>
+          <p class="text-xs text-[#5F6B6E] mt-0.5">Menuju Gresik</p>
         </a>
       </div>
 
-      <button id="btnExitCopilot" type="button" class="w-full py-3 rounded-2xl bg-[#FAF6F0] border border-stone-200 text-xs font-extrabold text-[#2D3436] hover:bg-stone-200/70 transition cursor-pointer">
+      <div class="grid grid-cols-3 gap-2.5">
+        <a href="tel:14080" class="panel rounded-2xl py-3.5 px-2 min-h-[60px] flex flex-col justify-center text-center border-rose-200/70">
+          <p class="text-base font-extrabold text-rose-700">14080</p>
+          <p class="text-[11px] font-semibold text-[#5F6B6E]">Jasa Marga</p>
+        </a>
+        <a href="tel:112" class="panel rounded-2xl py-3.5 px-2 min-h-[60px] flex flex-col justify-center text-center border-rose-200/70">
+          <p class="text-base font-extrabold text-rose-700">112</p>
+          <p class="text-[11px] font-semibold text-[#5F6B6E]">Darurat</p>
+        </a>
+        <a id="copilotHospitalLink" href="https://www.google.com/maps/search/?api=1&query=Rumah+Sakit+IGD+terdekat" target="_blank" rel="noopener noreferrer" class="rounded-2xl py-3.5 px-2 min-h-[60px] flex flex-col justify-center text-center bg-rose-600 hover:bg-rose-700 text-white shadow-sm">
+          <p class="text-base font-extrabold">RS / IGD ↗</p>
+          <p class="text-[11px] font-semibold text-rose-100">Terdekat</p>
+        </a>
+      </div>
+
+      <button id="btnExitCopilot" type="button" class="w-full min-h-[48px] py-3.5 rounded-2xl bg-[#FAF6F0] border border-stone-200 text-xs sm:text-sm font-extrabold text-[#2D3436] hover:bg-stone-200/70 transition cursor-pointer">
         ← Kembali ke Mode Perencanaan Lengkap
       </button>
     </section>
 
     <!-- MODE PERENCANAAN LENGKAP -->
-    <div id="planningView" class="space-y-5">
+    <div id="planningView" class="space-y-4 sm:space-y-5">
+
+    <!-- Mobile Sticky Live ETA & Quick Section Nav (khusus HP < lg) -->
+    <nav id="mobileQuickBar" aria-label="Navigasi Cepat" class="lg:hidden sticky top-[61px] z-20 -mx-3 px-3 py-1.5 bg-[#FAF6F0]/95 backdrop-blur-md border-b border-stone-200/80 space-y-1">
+      <div class="flex items-center justify-between gap-2 text-[11px]">
+        <span id="mobileMiniEtaNight" class="font-extrabold text-[#2D3436] truncate">Malam 1: 19:55 · Salatiga</span>
+        <span id="mobileMiniEtaGresik" class="font-extrabold text-[#43644F] shrink-0">Gresik: 14:15</span>
+      </div>
+      <div class="grid grid-cols-4 gap-1.5">
+        <a href="#secControls" class="min-h-[34px] inline-flex items-center justify-center px-1.5 py-1 rounded-lg bg-white border border-stone-200 text-[11px] font-bold text-[#2D3436] hover:bg-[#EBF2ED] transition">🎛 Atur</a>
+        <a href="#secSchedule" class="min-h-[34px] inline-flex items-center justify-center px-1.5 py-1 rounded-lg bg-white border border-stone-200 text-[11px] font-bold text-[#2D3436] hover:bg-[#EBF2ED] transition">🗓 Jadwal</a>
+        <a href="#secHotels" class="min-h-[34px] inline-flex items-center justify-center px-1.5 py-1 rounded-lg bg-white border border-stone-200 text-[11px] font-bold text-[#2D3436] hover:bg-[#EBF2ED] transition">🏨 Hotel</a>
+        <a href="#secRestAreas" class="min-h-[34px] inline-flex items-center justify-center px-1.5 py-1 rounded-lg bg-white border border-stone-200 text-[11px] font-bold text-[#2D3436] hover:bg-[#EBF2ED] transition">⛽ Tol/RA</a>
+      </div>
+    </nav>
 
     <!-- KPI Strip -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-      <div class="panel rounded-2xl p-4">
-        <div class="flex items-center justify-between text-xs text-[#5F6B6E] font-medium">
-          <span id="kpiBatangLabel">Tiba Batang (KM 379A)</span>
-          <i data-lucide="bed-double" class="w-4 h-4 text-[#5E836B]"></i>
+      <div class="panel rounded-2xl p-3.5 sm:p-4">
+        <div class="flex items-center justify-between gap-1 text-xs text-[#5F6B6E] font-medium">
+          <span id="kpiBatangLabel" class="truncate">Tiba Batang (KM 379A)</span>
+          <i data-lucide="bed-double" class="w-4 h-4 text-[#5E836B] shrink-0"></i>
         </div>
         <p id="kpiBatang" class="text-2xl sm:text-3xl font-extrabold text-[#2D3436] mt-1">14:30</p>
-        <p id="kpiBatangSub" class="text-[11px] text-[#5F6B6E] mt-0.5">Tidur siang s.d. 18:00 WIB</p>
+        <p id="kpiBatangSub" class="text-[11px] text-[#5F6B6E] mt-0.5 leading-snug">Tidur siang s.d. 18:00 WIB</p>
       </div>
 
-      <div class="panel rounded-2xl p-4">
-        <div class="flex items-center justify-between text-xs text-[#5F6B6E] font-medium">
-          <span>Tiba Hotel Malam 1</span>
-          <i data-lucide="moon" class="w-4 h-4 text-[#C97B63]"></i>
+      <div class="panel rounded-2xl p-3.5 sm:p-4">
+        <div class="flex items-center justify-between gap-1 text-xs text-[#5F6B6E] font-medium">
+          <span class="truncate">Tiba Hotel Malam 1</span>
+          <i data-lucide="moon" class="w-4 h-4 text-[#C97B63] shrink-0"></i>
         </div>
-        <div class="flex items-baseline gap-2 mt-1 flex-wrap">
+        <div class="flex items-baseline gap-1.5 mt-1 flex-wrap">
           <p id="kpiNight" class="text-2xl sm:text-3xl font-extrabold text-[#2D3436]">19:55</p>
-          <span id="kpiNightBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Nyaman</span>
+          <span id="kpiNightBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Nyaman</span>
         </div>
-        <p id="kpiNightSub" class="text-[11px] text-[#5F6B6E] mt-0.5">di Salatiga (93,1 km)</p>
+        <p id="kpiNightSub" class="text-[11px] text-[#5F6B6E] mt-0.5 leading-snug">di Salatiga (93,1 km)</p>
       </div>
 
-      <div class="panel rounded-2xl p-4">
-        <div class="flex items-center justify-between text-xs text-[#5F6B6E] font-medium">
-          <span>Tiba Gresik (25 Des)</span>
-          <i data-lucide="flag" class="w-4 h-4 text-[#5E836B]"></i>
+      <div class="panel rounded-2xl p-3.5 sm:p-4">
+        <div class="flex items-center justify-between gap-1 text-xs text-[#5F6B6E] font-medium">
+          <span class="truncate">Tiba Gresik (25 Des)</span>
+          <i data-lucide="flag" class="w-4 h-4 text-[#5E836B] shrink-0"></i>
         </div>
         <p id="kpiGresik" class="text-2xl sm:text-3xl font-extrabold text-[#2D3436] mt-1">14:15</p>
-        <p id="kpiGresikSub" class="text-[11px] text-[#5F6B6E] mt-0.5">Sisa 304 km dari Salatiga</p>
+        <p id="kpiGresikSub" class="text-[11px] text-[#5F6B6E] mt-0.5 leading-snug">Sisa 304 km dari Salatiga</p>
       </div>
 
-      <div class="panel rounded-2xl p-4">
-        <div class="flex items-center justify-between text-xs text-[#5F6B6E] font-medium">
-          <span>Status Contraflow Japek</span>
-          <i data-lucide="traffic-cone" class="w-4 h-4 text-amber-600"></i>
+      <div class="panel rounded-2xl p-3.5 sm:p-4">
+        <div class="flex items-center justify-between gap-1 text-xs text-[#5F6B6E] font-medium">
+          <span class="truncate">Status Contraflow Japek</span>
+          <i data-lucide="traffic-cone" class="w-4 h-4 text-amber-600 shrink-0"></i>
         </div>
-        <p id="kpiContraflow" class="text-base sm:text-lg font-extrabold text-amber-700 mt-1.5">Aktif (KM 47–70)</p>
-        <p id="kpiContraflowSub" class="text-[11px] text-[#5F6B6E] mt-0.5">Berlaku 06:00–16:00 WIB</p>
+        <p id="kpiContraflow" class="text-base sm:text-lg font-extrabold text-amber-700 mt-1.5 leading-tight">Aktif (KM 47–70)</p>
+        <p id="kpiContraflowSub" class="text-[11px] text-[#5F6B6E] mt-0.5 leading-snug">Berlaku 06:00–16:00 WIB</p>
       </div>
     </section>
 
@@ -313,22 +483,22 @@
       <div class="lg:col-span-7 panel rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-2.5">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg bg-[#EBF2ED] text-[#43644F] flex items-center justify-center">
+            <span class="w-6 h-6 rounded-lg bg-[#EBF2ED] text-[#43644F] flex items-center justify-center shrink-0">
               <i data-lucide="bookmark-check" class="w-3.5 h-3.5"></i>
             </span>
             <span class="text-xs font-extrabold text-[#2D3436]">Skenario Cepat (Sekali Klik di Jalan)</span>
           </div>
-          <button id="btnSaveCustomPlan" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-[11px] font-bold text-[#43644F] transition cursor-pointer">
-            <i data-lucide="save" class="w-3 h-3"></i>
+          <button id="btnSaveCustomPlan" type="button" class="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#43644F] transition cursor-pointer">
+            <i data-lucide="save" class="w-3.5 h-3.5"></i>
             <span id="saveCustomLabel">Simpan Skenario Saya</span>
           </button>
         </div>
-        <div class="flex flex-wrap gap-1.5">
-          <button type="button" data-plan="planA" class="plan-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold border border-stone-200 bg-white hover:bg-[#EBF2ED] text-[#2D3436] transition cursor-pointer">Plan A · Nap Batang → Salatiga</button>
-          <button type="button" data-plan="planB" class="plan-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold border border-stone-200 bg-white hover:bg-[#EBF2ED] text-[#2D3436] transition cursor-pointer">Plan B · Bablas → Semarang</button>
-          <button type="button" data-plan="planC" class="plan-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold border border-stone-200 bg-white hover:bg-[#F9ECE7] text-[#2D3436] transition cursor-pointer">Plan C · Macet → Pekalongan</button>
-          <button type="button" data-plan="planD" class="plan-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold border border-stone-200 bg-white hover:bg-[#F9ECE7] text-[#2D3436] transition cursor-pointer">Plan D · 50:50 KM 379A</button>
-          <button id="btnLoadCustomPlan" type="button" data-plan="custom" class="plan-btn hidden px-2.5 py-1.5 rounded-xl text-[11px] font-bold border border-[#5E836B] bg-[#EBF2ED] text-[#43644F] transition cursor-pointer">★ Skenario Saya</button>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-plan="planA" class="plan-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold border border-stone-200 bg-white hover:bg-[#EBF2ED] text-[#2D3436] transition cursor-pointer">Plan A · Nap Batang → Salatiga</button>
+          <button type="button" data-plan="planB" class="plan-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold border border-stone-200 bg-white hover:bg-[#EBF2ED] text-[#2D3436] transition cursor-pointer">Plan B · Bablas → Semarang</button>
+          <button type="button" data-plan="planC" class="plan-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold border border-stone-200 bg-white hover:bg-[#F9ECE7] text-[#2D3436] transition cursor-pointer">Plan C · Macet → Pekalongan</button>
+          <button type="button" data-plan="planD" class="plan-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold border border-stone-200 bg-white hover:bg-[#F9ECE7] text-[#2D3436] transition cursor-pointer">Plan D · 50:50 KM 379A</button>
+          <button id="btnLoadCustomPlan" type="button" data-plan="custom" class="plan-btn hidden min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold border border-[#5E836B] bg-[#EBF2ED] text-[#43644F] transition cursor-pointer">★ Skenario Saya</button>
         </div>
       </div>
 
@@ -336,25 +506,25 @@
       <div class="lg:col-span-5 panel rounded-2xl p-3.5 sm:p-4 bg-gradient-to-br from-rose-50/80 via-white to-[#FAF6F0] border border-rose-200/70 flex flex-col justify-between gap-2.5">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center">
+            <span class="w-6 h-6 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
               <i data-lucide="shield-plus" class="w-3.5 h-3.5"></i>
             </span>
             <span class="text-xs font-extrabold text-rose-900">Akses Darurat Bumil &amp; Tol (1-Tap)</span>
           </div>
-          <span class="text-[10px] font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full">24 Jam</span>
+          <span class="text-[11px] font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full">24 Jam</span>
         </div>
-        <div class="grid grid-cols-3 gap-1.5">
-          <a href="tel:14080" class="flex flex-col items-center justify-center py-1.5 px-2 rounded-xl bg-white hover:bg-rose-50 border border-rose-200 text-center transition">
-            <span class="text-[11px] font-extrabold text-rose-800">14080</span>
-            <span class="text-[9px] font-semibold text-[#5F6B6E]">Jasa Marga</span>
+        <div class="grid grid-cols-3 gap-2">
+          <a href="tel:14080" class="min-h-[48px] flex flex-col items-center justify-center py-2 px-2 rounded-xl bg-white hover:bg-rose-50 border border-rose-200 text-center transition">
+            <span class="text-xs font-extrabold text-rose-800">14080</span>
+            <span class="text-[11px] font-semibold text-[#5F6B6E]">Jasa Marga</span>
           </a>
-          <a href="tel:112" class="flex flex-col items-center justify-center py-1.5 px-2 rounded-xl bg-white hover:bg-rose-50 border border-rose-200 text-center transition">
-            <span class="text-[11px] font-extrabold text-rose-800">112</span>
-            <span class="text-[9px] font-semibold text-[#5F6B6E]">Darurat / IGD</span>
+          <a href="tel:112" class="min-h-[48px] flex flex-col items-center justify-center py-2 px-2 rounded-xl bg-white hover:bg-rose-50 border border-rose-200 text-center transition">
+            <span class="text-xs font-extrabold text-rose-800">112</span>
+            <span class="text-[11px] font-semibold text-[#5F6B6E]">Darurat</span>
           </a>
-          <a id="emergencyHospitalLink" href="https://www.google.com/maps/search/?api=1&query=Rumah+Sakit+IGD+terdekat" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center py-1.5 px-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-center transition shadow-sm">
-            <span class="text-[11px] font-extrabold">RS / IGD ↗</span>
-            <span id="emergencyHospitalSub" class="text-[9px] font-semibold text-rose-100">Cari di Maps</span>
+          <a id="emergencyHospitalLink" href="https://www.google.com/maps/search/?api=1&query=Rumah+Sakit+IGD+terdekat" target="_blank" rel="noopener noreferrer" class="min-h-[48px] flex flex-col items-center justify-center py-2 px-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-center transition shadow-sm">
+            <span class="text-xs font-extrabold">RS / IGD ↗</span>
+            <span id="emergencyHospitalSub" class="text-[11px] font-semibold text-rose-100 truncate max-w-full">Cari di Maps</span>
           </a>
         </div>
       </div>
@@ -369,20 +539,20 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
             <span class="text-xs font-extrabold text-[#2D3436]">Timer Duduk di Kabin (Pit-Stop Bumil)</span>
-            <span id="planningTimerPhaseBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#EBF2ED] text-[#43644F]">🚗 Menyetir</span>
-            <span id="planningTimerAlert" class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500 text-white">Waktunya Istirahat!</span>
-            <span id="planningTimerCountBadge" class="text-[10px] font-bold text-[#5F6B6E]">Istirahat: 0x</span>
+            <span id="planningTimerPhaseBadge" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-[#EBF2ED] text-[#43644F]">🚗 Menyetir</span>
+            <span id="planningTimerAlert" class="hidden text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500 text-white">Waktunya Istirahat!</span>
+            <span id="planningTimerCountBadge" class="text-[11px] font-bold text-[#5F6B6E]">Istirahat: 0x</span>
           </div>
-          <p id="planningTimerSub" class="text-[11px] text-[#5F6B6E]">Pengingat stretching &amp; toilet tiap 30 mnt menyetir · Akurat meski pindah ke Google Maps</p>
+          <p id="planningTimerSub" class="text-xs text-[#5F6B6E]">Pengingat stretching &amp; toilet tiap 30 mnt menyetir · Akurat meski pindah ke Google Maps</p>
         </div>
       </div>
-      <div class="flex items-center gap-1.5 flex-wrap">
-        <span id="planningTimerDisplay" class="text-xl sm:text-2xl font-extrabold text-[#43644F] tabular-nums px-1.5">30:00</span>
-        <button type="button" data-timer-action="toggle" class="timer-toggle-btn px-3 py-1.5 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-xs font-bold transition cursor-pointer">▶ Mulai Jalan</button>
-        <button type="button" data-timer-action="start-rest" class="timer-phase-btn px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-xs font-bold text-amber-900 transition cursor-pointer">☕ Istirahat</button>
-        <button type="button" data-timer-action="snooze" class="px-2 py-1.5 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer" title="Tunda 10 menit">+10m</button>
-        <button type="button" data-timer-action="reset" class="px-2 py-1.5 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer" title="Reset Timer">↺</button>
-        <button type="button" data-timer-action="mute" class="timer-mute-btn px-2 py-1.5 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer" title="Aktifkan/Matikan Lonceng">🔔</button>
+      <div class="flex items-center gap-2 flex-wrap w-full sm:w-auto">
+        <span id="planningTimerDisplay" class="text-2xl font-extrabold text-[#43644F] tabular-nums px-1">30:00</span>
+        <button type="button" data-timer-action="toggle" data-timer-variant="planning" class="timer-toggle-btn min-h-[42px] px-3.5 py-2 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-xs font-bold transition cursor-pointer">▶ Mulai Jalan</button>
+        <button type="button" data-timer-action="start-rest" data-timer-variant="planning" class="timer-phase-btn min-h-[42px] px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-xs font-bold text-amber-900 transition cursor-pointer">☕ Istirahat</button>
+        <button type="button" data-timer-action="snooze" class="min-h-[42px] px-3 py-2 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer" title="Tunda 10 menit">+10m</button>
+        <button type="button" data-timer-action="reset" class="min-h-[42px] min-w-[42px] px-2.5 py-2 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer" title="Reset Timer">↺</button>
+        <button type="button" data-timer-action="mute" data-timer-variant="planning" class="timer-mute-btn min-h-[42px] min-w-[42px] px-2.5 py-2 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer" title="Aktifkan/Matikan Lonceng">🔔</button>
       </div>
     </section>
 
@@ -390,60 +560,61 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
       <!-- LEFT COLUMN: Interactive Controls -->
-      <aside class="lg:col-span-5 space-y-4">
+      <aside id="secControls" class="lg:col-span-5 space-y-4 scroll-mt-36 lg:scroll-mt-24">
 
         <!-- Mode Di Jalan: Update Posisi Sekarang (Live Recalculate) -->
         <div class="panel rounded-3xl p-4 sm:p-5 border border-[#5E836B]/30 bg-gradient-to-br from-[#F4F8F5] to-white space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <label class="inline-flex items-center gap-2.5 cursor-pointer">
-              <input id="toggleLivePos" type="checkbox" class="w-4 h-4 accent-[#5E836B] rounded cursor-pointer" />
+            <label class="inline-flex items-center gap-3 min-h-[44px] cursor-pointer flex-1">
+              <input id="toggleLivePos" type="checkbox" class="w-5 h-5 accent-[#5E836B] rounded cursor-pointer shrink-0" />
               <div>
                 <span class="text-sm font-extrabold text-[#2D3436] block leading-tight">Mode Di Jalan (Update Posisi Live)</span>
                 <span class="text-[11px] text-[#5F6B6E]">Hitung ulang sisa waktu &amp; saran kota dari KM saat ini</span>
               </div>
             </label>
-            <span id="livePosBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-100 text-[#5F6B6E]">Nonaktif</span>
+            <span id="livePosBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-stone-100 text-[#5F6B6E] shrink-0">Nonaktif</span>
           </div>
 
           <div id="livePosPanel" class="hidden pt-2.5 border-t border-stone-200/70 space-y-3">
             <!-- GPS HP Controls & Status -->
-            <div class="rounded-2xl bg-white border border-[#5E836B]/25 p-2.5 space-y-2">
+            <div class="rounded-2xl bg-white border border-[#5E836B]/25 p-3 space-y-2">
               <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div class="flex items-center gap-2 min-w-0">
+                <div class="flex items-center gap-2 min-w-0 flex-1">
                   <span id="liveGpsDot" class="w-2.5 h-2.5 rounded-full bg-stone-400 shrink-0"></span>
-                  <span id="liveGpsStatusLabel" class="text-[11px] font-extrabold text-[#2D3436] truncate">GPS HP: Nonaktif (Mode Manual)</span>
+                  <span id="liveGpsStatusLabel" class="text-xs font-extrabold text-[#2D3436] truncate">GPS HP: Nonaktif (Mode Manual)</span>
                 </div>
-                <button type="button" data-gps-action="toggle" class="gps-toggle-btn px-2.5 py-1 rounded-lg bg-[#5E836B] hover:bg-[#43644F] text-white text-[10px] font-bold transition cursor-pointer shrink-0">
+                <button type="button" data-gps-action="toggle" data-gps-variant="live" class="gps-toggle-btn min-h-[40px] px-3 py-1.5 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-xs font-bold transition cursor-pointer shrink-0">
                   📍 Aktifkan GPS HP
                 </button>
               </div>
-              <p id="liveGpsMessage" class="hidden text-[11px] text-[#5F6B6E] leading-snug"></p>
+              <p id="liveGpsMessage" class="hidden text-xs text-[#5F6B6E] leading-snug"></p>
             </div>
 
             <div>
-              <div class="flex items-center justify-between text-xs mb-1">
+              <div class="flex items-center justify-between gap-2 text-xs mb-1">
                 <span class="text-[#5F6B6E] font-medium">Posisi Tol Saat Ini</span>
-                <span id="valLiveKm" class="font-extrabold text-[#43644F]">KM 166A · Majalengka (Cipali)</span>
+                <span id="valLiveKm" class="font-extrabold text-[#43644F] text-right">KM 166A · Majalengka (Cipali)</span>
               </div>
-              <input id="sliderLiveKm" type="range" min="0" max="725" step="5" value="165" class="w-full cursor-pointer" />
-              <div class="flex flex-wrap gap-1 mt-1.5">
-                <button type="button" data-live-km="57" class="live-km-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer">KM 57</button>
-                <button type="button" data-live-km="102" class="live-km-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer">KM 102</button>
-                <button type="button" data-live-km="166" class="live-km-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer">KM 166</button>
-                <button type="button" data-live-km="207" class="live-km-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer">KM 207</button>
-                <button type="button" data-live-km="287" class="live-km-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer">KM 287</button>
-                <button type="button" data-live-km="379" class="live-km-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer">KM 379</button>
-                <button type="button" data-live-km="456" class="live-km-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer">KM 456</button>
-                <button type="button" data-live-km="575" class="live-km-btn px-2 py-0.5 rounded-md text-[10px] font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer">KM 575</button>
+              <input id="sliderLiveKm" type="range" min="0" max="745" step="5" value="165" class="w-full cursor-pointer" />
+              <div class="grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5 mt-2">
+                <button type="button" data-live-km="57" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer">KM 57</button>
+                <button type="button" data-live-km="102" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer">KM 102</button>
+                <button type="button" data-live-km="166" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer">KM 166</button>
+                <button type="button" data-live-km="207" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer">KM 207</button>
+                <button type="button" data-live-km="287" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer">KM 287</button>
+                <button type="button" data-live-km="379" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer">KM 379</button>
+                <button type="button" data-live-km="456" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer">KM 456</button>
+                <button type="button" data-live-km="575" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer">KM 575</button>
+                <button type="button" data-live-km="725" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer">KM 725</button>
               </div>
             </div>
 
             <div>
-              <div class="flex items-center justify-between text-xs mb-1">
+              <div class="flex items-center justify-between gap-2 text-xs mb-1 flex-wrap">
                 <span class="text-[#5F6B6E] font-medium">Jam Sekarang (WIB)</span>
                 <div class="flex items-center gap-2">
                   <span id="valLiveTime" class="font-extrabold text-[#C97B63]">13:00 WIB</span>
-                  <button id="btnUseNowTime" type="button" class="px-2 py-0.5 rounded-md bg-[#5E836B] text-white text-[10px] font-bold transition cursor-pointer">Jam HP Auto: Aktif</button>
+                  <button id="btnUseNowTime" type="button" class="min-h-[36px] px-2.5 py-1 rounded-lg bg-[#5E836B] text-white text-[11px] font-bold transition cursor-pointer">Jam HP Auto: Aktif</button>
                 </div>
               </div>
               <input id="sliderLiveTime" type="range" min="300" max="1320" step="5" value="780" class="w-full cursor-pointer" />
@@ -451,57 +622,57 @@
 
             <div id="liveRadarBox" class="rounded-2xl bg-[#EBF2ED]/70 border border-[#5E836B]/30 p-3 text-xs space-y-1.5"></div>
             <div id="liveRecBox" class="rounded-2xl bg-white border border-[#5E836B]/25 p-3 text-xs space-y-2"></div>
-            <a id="liveShareWaBtn" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center justify-center gap-1.5 transition shadow-sm">
-              <span>💬 Kirim Posisi & ETA ke WA Keluarga</span>
+            <a id="liveShareWaBtn" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="w-full min-h-[44px] py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition shadow-sm">
+              <span>💬 Kirim Posisi &amp; ETA ke WA Keluarga</span>
             </a>
           </div>
         </div>
 
         <!-- Control 1: Hari 1 Departure & Traffic -->
-        <div class="panel rounded-3xl p-5 space-y-4">
+        <div class="panel rounded-3xl p-4 sm:p-5 space-y-4">
           <div class="flex items-center gap-2">
-            <span class="w-7 h-7 rounded-xl bg-[#EBF2ED] text-[#43644F] flex items-center justify-center">
+            <span class="w-7 h-7 rounded-xl bg-[#EBF2ED] text-[#43644F] flex items-center justify-center shrink-0">
               <i data-lucide="clock" class="w-4 h-4"></i>
             </span>
             <h2 class="text-sm font-bold text-[#2D3436]">1. Atur Jam Berangkat (Kam, 24 Des)</h2>
           </div>
 
           <div>
-            <div class="flex items-center justify-between mb-1.5">
+            <div class="flex items-center justify-between mb-1">
               <span class="text-xs text-[#5F6B6E]">Dari Woodland Park Residence</span>
               <span id="valDepart1" class="text-lg font-extrabold text-[#43644F]">08:00 WIB</span>
             </div>
             <input id="sliderDepart1" type="range" min="240" max="720" step="15" value="480" class="w-full cursor-pointer" />
-            <div class="flex justify-between text-[10px] text-[#5F6B6E] mt-0.5">
+            <div class="flex justify-between text-[11px] text-[#5F6B6E] mt-0.5">
               <span>04:00</span>
               <span>06:00</span>
               <span>08:00</span>
               <span>10:00</span>
               <span>12:00</span>
             </div>
-            <div class="flex flex-wrap gap-1.5 mt-3">
-              <button type="button" data-preset-d1="300" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 hover:bg-stone-200 transition cursor-pointer">05:00</button>
-              <button type="button" data-preset-d1="390" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 hover:bg-stone-200 transition cursor-pointer">06:30</button>
-              <button type="button" data-preset-d1="480" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#5E836B] text-white transition cursor-pointer">08:00</button>
-              <button type="button" data-preset-d1="540" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 hover:bg-stone-200 transition cursor-pointer">09:00</button>
-              <button type="button" data-preset-d1="600" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 hover:bg-stone-200 transition cursor-pointer">10:00</button>
+            <div class="grid grid-cols-5 gap-1.5 mt-3">
+              <button type="button" data-preset-d1="300" class="preset-btn min-h-[40px] px-2 py-2 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-stone-200 transition cursor-pointer">05:00</button>
+              <button type="button" data-preset-d1="390" class="preset-btn min-h-[40px] px-2 py-2 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-stone-200 transition cursor-pointer">06:30</button>
+              <button type="button" data-preset-d1="480" class="preset-btn min-h-[40px] px-2 py-2 rounded-xl text-xs font-semibold bg-[#5E836B] text-white transition cursor-pointer">08:00</button>
+              <button type="button" data-preset-d1="540" class="preset-btn min-h-[40px] px-2 py-2 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-stone-200 transition cursor-pointer">09:00</button>
+              <button type="button" data-preset-d1="600" class="preset-btn min-h-[40px] px-2 py-2 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-stone-200 transition cursor-pointer">10:00</button>
             </div>
           </div>
 
           <div class="pt-3 border-t border-stone-100">
             <p class="text-xs font-semibold text-[#5F6B6E] mb-2">Estimasi Kondisi Lalu Lintas Nataru</p>
             <div class="grid grid-cols-3 gap-2">
-              <button type="button" data-traffic="1.0" class="traffic-btn py-2 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white hover:bg-stone-50 transition cursor-pointer">Lancar (0%)</button>
-              <button type="button" data-traffic="1.2" class="traffic-btn py-2 px-2 rounded-xl text-xs font-semibold border border-[#5E836B] bg-[#EBF2ED] text-[#43644F] transition cursor-pointer">Padat (+20%)</button>
-              <button type="button" data-traffic="1.35" class="traffic-btn py-2 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white hover:bg-stone-50 transition cursor-pointer">Macet (+35%)</button>
+              <button type="button" data-traffic="1.0" class="traffic-btn min-h-[44px] py-2 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white hover:bg-stone-50 transition cursor-pointer">Lancar (0%)</button>
+              <button type="button" data-traffic="1.2" class="traffic-btn min-h-[44px] py-2 px-2 rounded-xl text-xs font-semibold border border-[#5E836B] bg-[#EBF2ED] text-[#43644F] transition cursor-pointer">Padat (+20%)</button>
+              <button type="button" data-traffic="1.35" class="traffic-btn min-h-[44px] py-2 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white hover:bg-stone-50 transition cursor-pointer">Macet (+35%)</button>
             </div>
           </div>
         </div>
 
         <!-- Control 2: Strategi Bungkus 10.30 & Tidur Siang Batang -->
-        <div class="panel rounded-3xl p-5 space-y-4">
+        <div class="panel rounded-3xl p-4 sm:p-5 space-y-4">
           <div class="flex items-center gap-2">
-            <span class="w-7 h-7 rounded-xl bg-[#F9ECE7] text-[#C97B63] flex items-center justify-center">
+            <span class="w-7 h-7 rounded-xl bg-[#F9ECE7] text-[#C97B63] flex items-center justify-center shrink-0">
               <i data-lucide="utensils" class="w-4 h-4"></i>
             </span>
             <h2 class="text-sm font-bold text-[#2D3436]">2. Strategi Bungkus &amp; Tidur Siang Batang</h2>
@@ -510,11 +681,11 @@
           <!-- Smart 10:30 Box -->
           <div class="rounded-2xl bg-[#FAF6F0] border border-stone-200/80 p-3.5 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <label class="inline-flex items-center gap-2 text-xs font-bold text-[#2D3436] cursor-pointer">
-                <input id="toggleBungkus" type="checkbox" checked class="w-4 h-4 accent-[#5E836B] rounded cursor-pointer" />
+              <label class="inline-flex items-center gap-2.5 min-h-[38px] text-xs font-bold text-[#2D3436] cursor-pointer">
+                <input id="toggleBungkus" type="checkbox" checked class="w-5 h-5 accent-[#5E836B] rounded cursor-pointer shrink-0" />
                 <span>Bungkus Makan Siang (~10:30 WIB)</span>
               </label>
-              <span id="valPit1" class="text-xs font-bold text-[#C97B63]">30 mnt</span>
+              <span id="valPit1" class="text-xs font-bold text-[#C97B63] shrink-0">30 mnt</span>
             </div>
             <input id="sliderPit1" type="range" min="15" max="60" step="5" value="30" class="w-full cursor-pointer" />
             <div id="smartBungkusHint" class="text-xs text-[#43644F] bg-[#EBF2ED] rounded-xl p-2.5 leading-relaxed"></div>
@@ -527,26 +698,26 @@
                 <i data-lucide="footprints" class="w-3.5 h-3.5 text-[#43644F]"></i>
                 Pit-stop Terjadwal Bumil (Peregangan &amp; Toilet)
               </span>
-              <span id="valBumilPitSummary" class="text-[11px] font-bold text-[#43644F]">Tiap 30 mnt · 10 mnt</span>
+              <span id="valBumilPitSummary" class="text-xs font-bold text-[#43644F]">Tiap 30 mnt · 10 mnt</span>
             </div>
             <div>
-              <div class="flex items-center justify-between text-[11px] text-[#5F6B6E] mb-1">
+              <div class="flex items-center justify-between text-xs text-[#5F6B6E] mb-1">
                 <span>Jeda maksimal menyetir (10–120 mnt):</span>
                 <span id="valIntervalSlider" class="font-bold text-[#43644F]">30 mnt</span>
               </div>
               <input id="sliderInterval" type="range" min="10" max="120" step="5" value="30" class="w-full cursor-pointer" />
-              <div class="grid grid-cols-3 gap-1.5 mt-1.5">
-                <button type="button" data-interval="10" class="interval-btn py-1 px-1.5 rounded-lg text-[11px] font-semibold border border-stone-200 bg-white transition cursor-pointer">10 mnt</button>
-                <button type="button" data-interval="20" class="interval-btn py-1 px-1.5 rounded-lg text-[11px] font-semibold border border-stone-200 bg-white transition cursor-pointer">20 mnt</button>
-                <button type="button" data-interval="30" class="interval-btn py-1 px-1.5 rounded-lg text-[11px] font-semibold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer">30 mnt</button>
-                <button type="button" data-interval="60" class="interval-btn py-1 px-1.5 rounded-lg text-[11px] font-semibold border border-stone-200 bg-white transition cursor-pointer">60 mnt</button>
-                <button type="button" data-interval="90" class="interval-btn py-1 px-1.5 rounded-lg text-[11px] font-semibold border border-stone-200 bg-white transition cursor-pointer">90 mnt (Ideal)</button>
-                <button type="button" data-interval="120" class="interval-btn py-1 px-1.5 rounded-lg text-[11px] font-semibold border border-stone-200 bg-white transition cursor-pointer">120 mnt</button>
+              <div class="grid grid-cols-3 gap-2 mt-2">
+                <button type="button" data-interval="10" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white transition cursor-pointer">10 mnt</button>
+                <button type="button" data-interval="20" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white transition cursor-pointer">20 mnt</button>
+                <button type="button" data-interval="30" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer">30 mnt</button>
+                <button type="button" data-interval="60" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white transition cursor-pointer">60 mnt</button>
+                <button type="button" data-interval="90" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white transition cursor-pointer">90 mnt (Ideal)</button>
+                <button type="button" data-interval="120" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white transition cursor-pointer">120 mnt</button>
               </div>
-              <p id="intervalNote" class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 mt-2 hidden"></p>
+              <p id="intervalNote" class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mt-2 hidden"></p>
             </div>
             <div>
-              <div class="flex items-center justify-between text-[11px] text-[#5F6B6E] mb-1">
+              <div class="flex items-center justify-between text-xs text-[#5F6B6E] mb-1">
                 <span>Durasi tiap pit-stop toilet &amp; peregangan</span>
                 <span id="valPitDur" class="font-bold text-[#43644F]">10 mnt</span>
               </div>
@@ -557,44 +728,49 @@
           <!-- Optional Nap at Swiss-Belexpress KM 379A (Bisa Iya / Bisa Bablas) -->
           <div class="rounded-2xl bg-[#FAF6F0] border border-stone-200/80 p-3.5 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <label class="inline-flex items-center gap-2 text-xs font-bold text-[#2D3436] cursor-pointer">
-                <input id="toggleNap" type="checkbox" checked class="w-4 h-4 accent-[#5E836B] rounded cursor-pointer" />
+              <label class="inline-flex items-center gap-2.5 min-h-[38px] text-xs font-bold text-[#2D3436] cursor-pointer">
+                <input id="toggleNap" type="checkbox" checked class="w-5 h-5 accent-[#5E836B] rounded cursor-pointer shrink-0" />
                 <span>Tidur Siang Swiss-Belexpress KM 379A</span>
               </label>
-              <span id="valNap" class="text-xs font-extrabold text-[#43644F]">3,5 jam</span>
+              <span id="valNap" class="text-xs font-extrabold text-[#43644F] shrink-0">3,5 jam</span>
             </div>
             <input id="sliderNap" type="range" min="120" max="300" step="30" value="210" class="w-full cursor-pointer" />
-            <p id="napBypassNote" class="hidden text-[11px] font-medium text-[#43644F] bg-[#EBF2ED] rounded-lg px-2.5 py-1.5 mt-1.5 leading-snug"></p>
-            <div class="flex justify-between text-[10px] text-[#5F6B6E]">
+            <p id="napBypassNote" class="hidden text-xs font-medium text-[#43644F] bg-[#EBF2ED] rounded-xl px-3 py-2 mt-1.5 leading-snug"></p>
+            <div class="flex justify-between text-[11px] text-[#5F6B6E]">
               <span>2 jam</span>
               <span>3 jam</span>
               <span>3,5 jam</span>
               <span>4 jam</span>
               <span>5 jam</span>
             </div>
-            <p id="napStatusHint" class="text-[11px] text-[#5F6B6E]">Opsional: matikan centang jika ingin <strong>bablas langsung</strong> ke kota menginap malam tanpa tidur siang di Batang.</p>
+            <p id="napStatusHint" class="text-xs text-[#5F6B6E]">Opsional: matikan centang jika ingin <strong>bablas langsung</strong> ke kota menginap malam tanpa tidur siang di Batang.</p>
           </div>
         </div>
 
         <!-- Control 3: Pilih Kota Menginap Malam 1 -->
-        <div class="panel rounded-3xl p-5 space-y-3">
-          <div class="flex items-center justify-between gap-2">
+        <div class="panel rounded-3xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-xl bg-[#EBF2ED] text-[#43644F] flex items-center justify-center">
+              <span class="w-7 h-7 rounded-xl bg-[#EBF2ED] text-[#43644F] flex items-center justify-center shrink-0">
                 <i data-lucide="map-pin" class="w-4 h-4"></i>
               </span>
               <h2 class="text-sm font-bold text-[#2D3436]">3. Pilih Kota Menginap Malam 1</h2>
             </div>
-            <span id="recCityTag" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F9ECE7] text-[#C97B63]">Saran: Salatiga</span>
+            <div class="flex items-center gap-1.5">
+              <span id="recCityTag" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#F9ECE7] text-[#C97B63]">Saran: Salatiga</span>
+              <button id="btnAutoCityMobile" type="button" class="md:hidden min-h-[34px] inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-[11px] font-bold cursor-pointer">
+                ✨ Auto
+              </button>
+            </div>
           </div>
 
           <div id="cityCards" class="grid grid-cols-2 gap-2.5"></div>
         </div>
 
         <!-- Control 4: Jam Check-out Hari 2 -->
-        <div class="panel rounded-3xl p-5 space-y-3">
+        <div class="panel rounded-3xl p-4 sm:p-5 space-y-3">
           <div class="flex items-center gap-2">
-            <span class="w-7 h-7 rounded-xl bg-[#EBF2ED] text-[#43644F] flex items-center justify-center">
+            <span class="w-7 h-7 rounded-xl bg-[#EBF2ED] text-[#43644F] flex items-center justify-center shrink-0">
               <i data-lucide="sunrise" class="w-4 h-4"></i>
             </span>
             <h2 class="text-sm font-bold text-[#2D3436]">4. Jam Check-out Hari 2 (Jum, 25 Des)</h2>
@@ -606,7 +782,7 @@
               <span id="valDepart2" class="text-base font-extrabold text-[#43644F]">09:30 WIB</span>
             </div>
             <input id="sliderDepart2" type="range" min="420" max="720" step="15" value="570" class="w-full cursor-pointer" />
-            <div class="flex justify-between text-[10px] text-[#5F6B6E] mt-0.5">
+            <div class="flex justify-between text-[11px] text-[#5F6B6E] mt-0.5">
               <span>07:00</span>
               <span>09:30</span>
               <span>12:00</span>
@@ -614,21 +790,21 @@
           </div>
 
           <div class="pt-2 border-t border-stone-100 space-y-2.5">
-            <div class="rounded-xl bg-[#EBF2ED]/60 border border-[#5E836B]/25 p-2.5 space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <label class="inline-flex items-center gap-2 text-xs font-bold text-[#2D3436] cursor-pointer">
-                  <input id="toggleSyncPit2" type="checkbox" checked class="w-4 h-4 accent-[#5E836B] rounded cursor-pointer" />
+            <div class="rounded-xl bg-[#EBF2ED]/60 border border-[#5E836B]/25 p-3 space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <label class="inline-flex items-center gap-2.5 min-h-[36px] text-xs font-bold text-[#2D3436] cursor-pointer">
+                  <input id="toggleSyncPit2" type="checkbox" checked class="w-5 h-5 accent-[#5E836B] rounded cursor-pointer shrink-0" />
                   <span>Pola Pit-stop Hari 2 sama dengan Hari 1</span>
                 </label>
-                <span id="valPit2Summary" class="text-[11px] font-bold text-[#43644F]"></span>
+                <span id="valPit2Summary" class="text-xs font-bold text-[#43644F]"></span>
               </div>
-              <label class="inline-flex items-center gap-2 text-[11px] font-semibold text-[#43644F] cursor-pointer">
-                <input id="toggleBungkus2" type="checkbox" checked class="w-3.5 h-3.5 accent-[#5E836B] rounded cursor-pointer" />
+              <label class="inline-flex items-center gap-2.5 min-h-[36px] text-xs font-semibold text-[#43644F] cursor-pointer">
+                <input id="toggleBungkus2" type="checkbox" checked class="w-5 h-5 accent-[#5E836B] rounded cursor-pointer shrink-0" />
                 <span>Ikut strategi bungkus makan siang Hari 2 (~10:30 WIB)</span>
               </label>
-              <div id="bungkus2ModeWrap" class="grid grid-cols-2 gap-1.5 pt-0.5">
-                <button type="button" data-bungkus2-mode="auto" class="bungkus2-mode-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer">Rest Area Tol (Auto)</button>
-                <button type="button" id="btnBungkus2City" data-bungkus2-mode="city" class="bungkus2-mode-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-stone-200 bg-white text-[#2D3436] transition cursor-pointer">Sejak di Kota Hotel</button>
+              <div id="bungkus2ModeWrap" class="grid grid-cols-2 gap-2 pt-0.5">
+                <button type="button" data-bungkus2-mode="auto" class="bungkus2-mode-btn min-h-[42px] py-2 px-2.5 rounded-xl text-xs font-semibold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer">Rest Area Tol (Auto)</button>
+                <button type="button" id="btnBungkus2City" data-bungkus2-mode="city" class="bungkus2-mode-btn min-h-[42px] py-2 px-2.5 rounded-xl text-xs font-semibold border border-stone-200 bg-white text-[#2D3436] transition cursor-pointer">Sejak di Kota Hotel</button>
               </div>
               <div id="smartBungkus2Hint" class="text-xs text-[#43644F] bg-white/90 border border-[#5E836B]/20 rounded-xl p-2.5 leading-relaxed mt-1"></div>
             </div>
@@ -656,48 +832,48 @@
               </span>
               <div>
                 <h2 class="text-sm font-extrabold text-[#2D3436]">Integrasi Google Maps (Rute Live)</h2>
-                <p id="mapsSummaryNote" class="text-[11px] text-[#5F6B6E]">Otomatis menyusun titik pit-stop, bungkus &amp; hotel sesuai pilihan dashboard</p>
+                <p id="mapsSummaryNote" class="text-xs text-[#5F6B6E]">Otomatis menyusun titik pit-stop, bungkus &amp; hotel sesuai pilihan dashboard</p>
               </div>
             </div>
-            <button id="btnCopyMaps" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-stone-50 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer">
+            <button id="btnCopyMaps" type="button" class="min-h-[42px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-stone-50 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer">
               <i data-lucide="copy" class="w-3.5 h-3.5 text-[#5E836B]"></i>
               <span id="copyMapsLabel">Salin Link ke WA</span>
             </button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <a id="mapsLinkDay1" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-xs font-bold transition shadow-sm">
-              <span class="inline-flex items-center gap-1.5"><i data-lucide="map" class="w-3.5 h-3.5 shrink-0"></i> Rute Hari 1</span>
-              <span id="mapsBadgeDay1" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-white/20">0 titik</span>
+            <a id="mapsLinkDay1" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="min-h-[44px] flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-xs font-bold transition shadow-sm">
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="map" class="w-4 h-4 shrink-0"></i> Rute Hari 1</span>
+              <span id="mapsBadgeDay1" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-white/20">0 titik</span>
             </a>
-            <a id="mapsLinkDay2" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-[#C97B63] hover:bg-[#B26750] text-white text-xs font-bold transition shadow-sm">
-              <span class="inline-flex items-center gap-1.5"><i data-lucide="map" class="w-3.5 h-3.5 shrink-0"></i> Rute Hari 2</span>
-              <span id="mapsBadgeDay2" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-white/20">0 titik</span>
+            <a id="mapsLinkDay2" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="min-h-[44px] flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#C97B63] hover:bg-[#B26750] text-white text-xs font-bold transition shadow-sm">
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="map" class="w-4 h-4 shrink-0"></i> Rute Hari 2</span>
+              <span id="mapsBadgeDay2" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-white/20">0 titik</span>
             </a>
-            <a id="mapsLinkFull" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-white hover:bg-stone-50 border border-stone-200 text-[#2D3436] text-xs font-bold transition">
-              <span class="inline-flex items-center gap-1.5"><i data-lucide="route" class="w-3.5 h-3.5 text-[#5E836B] shrink-0"></i> Rute Penuh</span>
-              <span class="text-[10px] font-semibold text-[#5F6B6E]">Jkt → Grs</span>
+            <a id="mapsLinkFull" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="min-h-[44px] flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-white hover:bg-stone-50 border border-stone-200 text-[#2D3436] text-xs font-bold transition">
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="route" class="w-4 h-4 text-[#5E836B] shrink-0"></i> Rute Penuh</span>
+              <span class="text-[11px] font-semibold text-[#5F6B6E]">Jkt → Grs</span>
             </a>
           </div>
-          <p id="mapsWaypointPreview" class="text-[11px] text-[#5F6B6E] mt-2.5 leading-relaxed"></p>
+          <p id="mapsWaypointPreview" class="text-xs text-[#5F6B6E] mt-2.5 leading-relaxed"></p>
         </div>
 
         <!-- Live Schedule Tabs -->
-        <div class="panel rounded-3xl p-5 sm:p-6">
+        <div id="secSchedule" class="panel rounded-3xl p-4 sm:p-6 scroll-mt-36 lg:scroll-mt-24">
           <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
             <div>
               <h2 class="text-base sm:text-lg font-extrabold text-[#2D3436]">Simulasi Jadwal Real-Time</h2>
               <p class="text-xs text-[#5F6B6E]">Otomatis menghitung ulang saat jam berangkat atau kota diubah</p>
             </div>
             <div class="inline-flex bg-stone-100 p-1 rounded-xl">
-              <button type="button" data-daytab="both" class="daytab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-[#2D3436] shadow-sm transition cursor-pointer">Semua</button>
-              <button type="button" data-daytab="day1" class="daytab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-[#5F6B6E] transition cursor-pointer">Hari 1</button>
-              <button type="button" data-daytab="day2" class="daytab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-[#5F6B6E] transition cursor-pointer">Hari 2</button>
+              <button type="button" data-daytab="both" class="daytab-btn min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-[#2D3436] shadow-sm transition cursor-pointer">Semua</button>
+              <button type="button" data-daytab="day1" class="daytab-btn min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-bold text-[#5F6B6E] transition cursor-pointer">Hari 1</button>
+              <button type="button" data-daytab="day2" class="daytab-btn min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-bold text-[#5F6B6E] transition cursor-pointer">Hari 2</button>
             </div>
           </div>
 
           <!-- Proportion Bar -->
           <div class="mb-5 rounded-2xl bg-[#FAF6F0] p-3.5 border border-stone-200/70">
-            <div class="flex items-center justify-between text-[11px] font-semibold text-[#5F6B6E] mb-1.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap text-xs font-semibold text-[#5F6B6E] mb-1.5">
               <span>Proporsi Waktu Hari 1 (Menyetir vs Istirahat/Tidur Siang)</span>
               <span id="ratioLabel" class="text-[#43644F] font-bold"></span>
             </div>
@@ -706,10 +882,10 @@
               <div id="barPit" class="bg-amber-400 h-full transition-all duration-300" style="width: 10%"></div>
               <div id="barNap" class="bg-[#5E836B] h-full transition-all duration-300" style="width: 30%"></div>
             </div>
-            <div class="flex flex-wrap gap-3 mt-2 text-[11px] text-[#5F6B6E]">
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#C97B63]"></span> Menyetir</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Pit-stop Bungkus</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#5E836B]"></span> Tidur Siang KM 379A</span>
+            <div class="flex flex-wrap gap-3 mt-2 text-xs text-[#5F6B6E]">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#C97B63]"></span> Menyetir</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Pit-stop Bungkus</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#5E836B]"></span> Tidur Siang KM 379A</span>
             </div>
           </div>
 
@@ -718,7 +894,7 @@
         </div>
 
         <!-- Dynamic Hotel Recommendations for Selected Night City -->
-        <div class="panel rounded-3xl p-5 sm:p-6">
+        <div id="secHotels" class="panel rounded-3xl p-4 sm:p-6 scroll-mt-36 lg:scroll-mt-24">
           <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
             <div>
               <span class="text-[11px] font-bold uppercase tracking-wider text-[#5E836B]">Rekomendasi Hotel Terverifikasi</span>
@@ -727,42 +903,51 @@
             <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#FAF6F0] text-[#5F6B6E] border border-stone-200">Peak Natal · Reservasi Awal</span>
           </div>
           <div id="hotelList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-          <div class="mt-3 rounded-2xl bg-[#EBF2ED]/70 p-3 flex items-start gap-2.5">
-            <i data-lucide="phone-call" class="w-4 h-4 text-[#43644F] shrink-0 mt-0.5"></i>
-            <p class="text-xs text-[#2D3436]">
-              <strong>Wajib reservasi transit tidur siang:</strong> Hubungi <strong>Swiss-Belexpress Rest Area KM 379A Batang</strong> di <strong>0813-6777-7379</strong> sebelum 24 Desember agar kamar <em>short-stay</em> aman saat puncak Nataru.
-            </p>
+          <div class="mt-3 rounded-2xl bg-[#EBF2ED]/70 p-3.5 space-y-2.5">
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="phone-call" class="w-4 h-4 text-[#43644F] shrink-0 mt-0.5"></i>
+              <p class="text-xs text-[#2D3436] leading-relaxed">
+                <strong>Wajib reservasi transit tidur siang:</strong> Hubungi <strong>Swiss-Belexpress Rest Area KM 379A Batang</strong> di <strong>0813-6777-7379</strong> sebelum 24 Desember agar kamar <em>short-stay</em> aman saat puncak Nataru.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pl-6">
+              <a href="tel:081367777379" class="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-[#5E836B]/30 text-xs font-bold text-[#43644F] hover:bg-[#5E836B] hover:text-white transition">📞 Telepon KM 379A</a>
+              <a href="https://wa.me/6281367777379?text=Halo%20Swiss-Belexpress%20Rest%20Area%20KM%20379A%20Batang%2C%20saya%20ingin%20tanya%20ketersediaan%20kamar%20transit%2024%20Desember%202026" target="_blank" rel="noopener noreferrer" class="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm">💬 WhatsApp KM 379A</a>
+            </div>
           </div>
         </div>
 
         <!-- Verified Trans-Java Rest Area Directory (Jalur A: Jakarta -> Gresik) -->
-        <div class="panel rounded-3xl p-5 sm:p-6">
+        <div id="secRestAreas" class="panel rounded-3xl p-4 sm:p-6 scroll-mt-36 lg:scroll-mt-24">
           <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
             <div>
               <span class="text-[11px] font-bold uppercase tracking-wider text-[#5E836B]">Panduan Darurat &amp; Terjadwal · Jalur A (Arah Timur)</span>
               <h2 class="text-base sm:text-lg font-extrabold text-[#2D3436]">Daftar Lengkap Rest Area Jakarta → Gresik</h2>
             </div>
-            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2D3436] bg-[#FAF6F0] px-3 py-1.5 rounded-xl border border-stone-200 cursor-pointer">
-              <input id="filterTypeA" type="checkbox" class="w-3.5 h-3.5 accent-[#5E836B] rounded cursor-pointer" />
+            <label class="min-h-[40px] inline-flex items-center gap-2 text-xs font-semibold text-[#2D3436] bg-[#FAF6F0] px-3 py-1.5 rounded-xl border border-stone-200 cursor-pointer">
+              <input id="filterTypeA" type="checkbox" class="w-4 h-4 accent-[#5E836B] rounded cursor-pointer" />
               <span>Hanya Tipe A (Ada SPBU)</span>
             </label>
           </div>
 
-          <div class="flex flex-wrap gap-1.5 mb-3">
-            <button type="button" data-ra-seg="all" class="ra-seg-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-[#5E836B] text-white transition cursor-pointer">Semua (27)</button>
-            <button type="button" data-ra-seg="d1a" class="ra-seg-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-100 text-[#5F6B6E] transition cursor-pointer">JKT – Batang (KM 19–379)</button>
-            <button type="button" data-ra-seg="d1b" class="ra-seg-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-100 text-[#5F6B6E] transition cursor-pointer">Batang – Solo (KM 391–487)</button>
-            <button type="button" data-ra-seg="d2" class="ra-seg-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-100 text-[#5F6B6E] transition cursor-pointer">Solo – Gresik (KM 519–725)</button>
+          <div class="flex flex-wrap gap-2 mb-3">
+            <button type="button" data-ra-seg="all" class="ra-seg-btn min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold bg-[#5E836B] text-white transition cursor-pointer">Semua (27)</button>
+            <button type="button" data-ra-seg="d1a" class="ra-seg-btn min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-[#5F6B6E] transition cursor-pointer">JKT – Batang (KM 19–379)</button>
+            <button type="button" data-ra-seg="d1b" class="ra-seg-btn min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-[#5F6B6E] transition cursor-pointer">Batang – Solo (KM 391–487)</button>
+            <button type="button" data-ra-seg="d2" class="ra-seg-btn min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-[#5F6B6E] transition cursor-pointer">Solo – Gresik (KM 519–725)</button>
           </div>
 
-          <div id="restAreaGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-72 overflow-y-auto pr-1"></div>
-          <p class="text-[11px] text-[#5F6B6E] mt-2.5">
+          <div id="restAreaGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          <button id="btnToggleAllRa" type="button" class="hidden mt-3 w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-extrabold text-[#43644F] transition cursor-pointer">
+            Tampilkan Semua Rest Area
+          </button>
+          <p class="text-xs text-[#5F6B6E] mt-3 leading-relaxed">
             <strong>Keterangan:</strong> <strong>Tipe A</strong> = lengkap (SPBU, toilet banyak, masjid, restoran, parkir luas); <strong>Tipe B</strong> = menengah (toilet, mushola, pujasera, tanpa SPBU); <strong>Tipe C</strong> = kecil/fungsional. Tag hijau menandakan rest area yang masuk jadwal pit-stop aktif Anda.
           </p>
         </div>
 
         <!-- Estimasi Biaya, Rincian E-Toll & Pengingat SPBU -->
-        <div class="panel rounded-3xl p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+        <div class="panel rounded-3xl p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
           <div class="space-y-2.5">
             <h3 class="text-sm font-extrabold text-[#2D3436] flex items-center gap-2">
               <i data-lucide="wallet" class="w-4 h-4 text-[#5E836B]"></i> Estimasi Biaya &amp; Saldo E-Toll (Gol. I)
@@ -782,15 +967,15 @@
               </div>
             </div>
             <div class="pt-2 border-t border-stone-100 space-y-1.5">
-              <p class="text-[11px] font-extrabold text-[#2D3436]">Rincian Saldo E-Toll per Segmen (Gol. I):</p>
-              <div class="text-[11px] text-[#5F6B6E] space-y-1">
-                <div class="flex justify-between"><span>Dalam Kota + Japek/MBZ</span><span class="font-semibold text-[#2D3436]">Rp38.000</span></div>
-                <div class="flex justify-between"><span>Cikopo – Palimanan – Pejagan</span><span class="font-semibold text-[#2D3436]">Rp177.000</span></div>
-                <div class="flex justify-between"><span>Pejagan – Batang – Kalikangkung</span><span class="font-semibold text-[#2D3436]">Rp263.500</span></div>
-                <div class="flex justify-between"><span>Semarang ABC – Solo – Ngawi</span><span class="font-semibold text-[#2D3436]">Rp261.500</span></div>
-                <div class="flex justify-between"><span>Ngawi – Surabaya – Gresik</span><span class="font-semibold text-[#2D3436]">Rp228.000</span></div>
+              <p class="text-xs font-extrabold text-[#2D3436]">Rincian Saldo E-Toll per Segmen (Gol. I):</p>
+              <div class="text-xs text-[#5F6B6E] space-y-1">
+                <div class="flex justify-between gap-2"><span>Dalam Kota + Japek/MBZ</span><span class="font-semibold text-[#2D3436] shrink-0">Rp38.000</span></div>
+                <div class="flex justify-between gap-2"><span>Cikopo – Palimanan – Pejagan</span><span class="font-semibold text-[#2D3436] shrink-0">Rp177.000</span></div>
+                <div class="flex justify-between gap-2"><span>Pejagan – Batang – Kalikangkung</span><span class="font-semibold text-[#2D3436] shrink-0">Rp263.500</span></div>
+                <div class="flex justify-between gap-2"><span>Semarang ABC – Solo – Ngawi</span><span class="font-semibold text-[#2D3436] shrink-0">Rp261.500</span></div>
+                <div class="flex justify-between gap-2"><span>Ngawi – Surabaya – Gresik</span><span class="font-semibold text-[#2D3436] shrink-0">Rp228.000</span></div>
               </div>
-              <p class="text-[10px] text-[#5F6B6E] leading-relaxed pt-0.5">
+              <p class="text-[11px] text-[#5F6B6E] leading-relaxed pt-0.5">
                 Siapkan saldo e-toll min. <strong>Rp1.100.000</strong> (termasuk cadangan keluar-masuk gerbang tol hotel).
               </p>
             </div>
@@ -919,10 +1104,19 @@
       activePlan: "",
       darkMode: false,
       copilotMode: false,
-      autoClock: true
+      autoClock: true,
+      wakeLockPreferred: false
     };
 
     const state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    const uiRuntime = {
+      showAllRa: false,
+      lastCalc: null,
+      lastMapsBundle: null,
+      lastRaRenderKey: "",
+      saveTimer: null,
+      renderRaf: null
+    };
 
     try {
       const saved = localStorage.getItem("roadtrip_dashboard_v1");
@@ -934,6 +1128,8 @@
         if (typeof p.pit1Min === "number") state.pit1Min = p.pit1Min;
         if (typeof p.pitInterval === "number") state.pitInterval = p.pitInterval;
         if (typeof p.pitDur === "number") state.pitDur = p.pitDur;
+        if (p.raSeg === "all" || p.raSeg === "d1a" || p.raSeg === "d1b" || p.raSeg === "d2") state.raSeg = p.raSeg;
+        if (typeof p.onlyTypeA === "boolean") state.onlyTypeA = p.onlyTypeA;
         if (typeof p.napEnabled === "boolean") state.napEnabled = p.napEnabled;
         if (typeof p.napMin === "number") state.napMin = p.napMin;
         if (typeof p.syncPit2 === "boolean") state.syncPit2 = p.syncPit2;
@@ -942,19 +1138,36 @@
         if (p.selectedCity && CITIES[p.selectedCity]) state.selectedCity = p.selectedCity;
         if (typeof p.depart2 === "number") state.depart2 = p.depart2;
         if (typeof p.pit2Min === "number") state.pit2Min = p.pit2Min;
+        if (p.dayTab === "both" || p.dayTab === "day1" || p.dayTab === "day2") state.dayTab = p.dayTab;
         if (typeof p.liveEnabled === "boolean") state.liveEnabled = p.liveEnabled;
-        if (typeof p.liveKm === "number") state.liveKm = p.liveKm;
+        if (typeof p.liveKm === "number") state.liveKm = Math.max(0, Math.min(745, p.liveKm));
         if (typeof p.liveTime === "number") state.liveTime = p.liveTime;
+        if (typeof p.activePlan === "string") state.activePlan = p.activePlan;
         if (typeof p.darkMode === "boolean") state.darkMode = p.darkMode;
         if (typeof p.copilotMode === "boolean") state.copilotMode = p.copilotMode;
         if (typeof p.autoClock === "boolean") state.autoClock = p.autoClock;
+        if (typeof p.wakeLockPreferred === "boolean") state.wakeLockPreferred = p.wakeLockPreferred;
       }
     } catch (e) {}
 
     function saveState() {
+      if (uiRuntime.saveTimer) {
+        clearTimeout(uiRuntime.saveTimer);
+        uiRuntime.saveTimer = null;
+      }
       try {
         localStorage.setItem("roadtrip_dashboard_v1", JSON.stringify(state));
       } catch (e) {}
+    }
+
+    function scheduleSaveState() {
+      if (uiRuntime.saveTimer) clearTimeout(uiRuntime.saveTimer);
+      uiRuntime.saveTimer = setTimeout(() => {
+        uiRuntime.saveTimer = null;
+        try {
+          localStorage.setItem("roadtrip_dashboard_v1", JSON.stringify(state));
+        } catch (e) {}
+      }, 220);
     }
 
     function fmtTime(totalMins) {
@@ -964,6 +1177,12 @@
       return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
     }
 
+    function fmtTimeWithDay(totalMins) {
+      const rounded = Math.round(totalMins);
+      const base = fmtTime(rounded);
+      return rounded >= 1440 ? `${base} (+1 hr)` : base;
+    }
+
     function fmtDuration(mins) {
       const m = Math.round(mins);
       const h = Math.floor(m / 60);
@@ -971,6 +1190,34 @@
       if (h === 0) return `${rem} mnt`;
       if (rem === 0) return `${h} jam`;
       return `${h} jam ${rem} mnt`;
+    }
+
+    function renderHotelContactPills(detailText) {
+      if (!detailText) return "";
+      const pills = [];
+      const seen = new Set();
+      // Match Indonesian mobile/WA numbers (08xx-xxxx-xxxx) and landline numbers ((024) 8414141)
+      const waMatches = detailText.match(/(?:WA[:\s\/]*)?(08\d{2}[-\s]?\d{3,4}[-\s]?\d{3,5})/gi) || [];
+      waMatches.forEach((raw) => {
+        const digits = raw.replace(/\D/g, "");
+        if (!digits || seen.has("m:" + digits)) return;
+        seen.add("m:" + digits);
+        const intl = digits.startsWith("0") ? "62" + digits.slice(1) : digits;
+        const isExplicitWa = /WA/i.test(raw);
+        if (!isExplicitWa) {
+          pills.push(`<a href="tel:${digits}" class="min-h-[36px] inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-[11px] font-bold text-[#43644F] hover:bg-[#5E836B] hover:text-white transition">📞 Telepon</a>`);
+        }
+        pills.push(`<a href="https://wa.me/${intl}" target="_blank" rel="noopener noreferrer" class="min-h-[36px] inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">💬 WA</a>`);
+      });
+      const landMatches = detailText.match(/\(\d{3,4}\)\s*\d{3,4}[-\s]?\d{3,4}/g) || [];
+      landMatches.forEach((raw) => {
+        const digits = raw.replace(/\D/g, "");
+        if (!digits || seen.has("t:" + digits)) return;
+        seen.add("t:" + digits);
+        pills.push(`<a href="tel:${digits}" class="min-h-[36px] inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-[11px] font-bold text-[#43644F] hover:bg-[#5E836B] hover:text-white transition">📞 ${raw.trim()}</a>`);
+      });
+      if (pills.length === 0) return "";
+      return `<div class="flex flex-wrap gap-1.5 mt-2.5">${pills.join("")}</div>`;
     }
 
     // Complete verified Trans-Java Jalur A (Arah Timur: Jakarta -> Gresik) Rest Areas
@@ -1016,7 +1263,6 @@
       if (candidates.length === 0) return { stops, totalStopMins: 0 };
 
       let lastDriveAtStop = 0;
-      let currTime = startTime;
       let totalStopMins = 0;
       let bungkusMerged = false;
 
@@ -1049,29 +1295,46 @@
         }
       });
 
-      // If bungkus was enabled on d1a and no stop matched yet, attach it to the closest RA to bungkusTargetTime
+      // If bungkus was enabled on d1a/d2 and no stop matched yet, attach/merge it cleanly on the closest RA without duplicating a KM
       if ((mode === "d1a" || mode === "d2") && bungkusTargetTime !== null && !bungkusMerged && candidates.length > 0) {
         let bestRa = candidates[0];
         let bestDiff = Infinity;
         candidates.forEach((ra) => {
-          const est = startTime + ((ra.km - legStartKm) / kmSpan) * totalDriveMins;
+          const raDrive = ((ra.km - legStartKm) / kmSpan) * totalDriveMins;
+          const priorStopMins = stops.filter(s => s.km < ra.km).reduce((sum, s) => sum + s.dur, 0);
+          const est = startTime + raDrive + priorStopMins;
           const diff = Math.abs(est - bungkusTargetTime);
           if (diff < bestDiff) { bestDiff = diff; bestRa = ra; }
         });
-        const est = startTime + ((bestRa.km - legStartKm) / kmSpan) * totalDriveMins;
-        stops.push({
-          km: bestRa.km,
-          tipe: bestRa.tipe,
-          ruas: bestRa.ruas,
-          area: bestRa.area,
-          start: est,
-          end: est + bungkusDur,
-          dur: bungkusDur,
-          name: `Rest Area KM ${bestRa.km}A (${bestRa.area} · Tipe ${bestRa.tipe})`,
-          isBungkus: true
+
+        const existingStop = stops.find(s => s.km === bestRa.km);
+        if (existingStop) {
+          existingStop.isBungkus = true;
+          existingStop.dur = bungkusDur;
+        } else {
+          stops.push({
+            km: bestRa.km,
+            tipe: bestRa.tipe,
+            ruas: bestRa.ruas,
+            area: bestRa.area,
+            start: 0,
+            end: 0,
+            dur: bungkusDur,
+            name: `Rest Area KM ${bestRa.km}A (${bestRa.area} · Tipe ${bestRa.tipe})`,
+            isBungkus: true
+          });
+          stops.sort((a, b) => a.km - b.km);
+        }
+
+        // Recompute sequential start/end timestamps & totalStopMins after inserting/upgrading bungkus stop
+        let runningStopMins = 0;
+        stops.forEach((s) => {
+          const raDrive = ((s.km - legStartKm) / kmSpan) * totalDriveMins;
+          s.start = startTime + raDrive + runningStopMins;
+          s.end = s.start + s.dur;
+          runningStopMins += s.dur;
         });
-        stops.sort((a, b) => a.km - b.km);
-        totalStopMins += bungkusDur;
+        totalStopMins = runningStopMins;
       }
 
       return { stops, totalStopMins };
@@ -1473,7 +1736,9 @@
       const nowMins = getCurrentPhoneMins();
       if (state.liveTime !== nowMins) {
         state.liveTime = nowMins;
-        render();
+        if (state.liveEnabled || state.copilotMode) {
+          renderLiveAndCopilot();
+        }
       }
     }
 
@@ -1524,13 +1789,13 @@
       if (typeof window !== "undefined" && window.isSecureContext === false) {
         gpsRuntime.status = "error";
         gpsRuntime.message = "GPS diblokir browser karena file dibuka lokal (bukan HTTPS). Upload sebagai index.html ke GitHub Pages (https://) agar GPS aktif — Jam HP Auto & slider KM tetap bisa dipakai sekarang.";
-        render();
+        renderLiveAndCopilot();
         return;
       }
       if (!navigator.geolocation) {
         gpsRuntime.status = "error";
         gpsRuntime.message = "Browser ini tidak mendukung GPS. Gunakan tombol KM cepat atau buka file di Chrome/Safari HP.";
-        render();
+        renderLiveAndCopilot();
         return;
       }
       gpsRuntime.active = true;
@@ -1538,7 +1803,7 @@
       gpsRuntime.message = "Mencari sinyal GPS HP...";
       state.liveEnabled = true;
       if (state.autoClock) state.liveTime = getCurrentPhoneMins();
-      render();
+      renderLiveAndCopilot();
 
       try {
         gpsRuntime.watchId = navigator.geolocation.watchPosition(
@@ -1551,15 +1816,15 @@
             gpsRuntime.distKm = proj.distKm;
             gpsRuntime.displayKmh = spd.displayKmh;
             if (spd.source === "gps") gpsRuntime.smoothedKmh = spd.etaSpeedKmh;
-            state.liveKm = Math.min(725, proj.km);
+            state.liveKm = Math.max(0, Math.min(745, proj.km));
             if (state.autoClock) state.liveTime = getCurrentPhoneMins();
             const now = new Date();
             gpsRuntime.lastUpdateText = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
             gpsRuntime.message = proj.offCorridor
               ? `GPS terbaca (${proj.distKm} km dari koridor Tol Trans-Jawa — dipetakan ke KM ${state.liveKm}A). Akurasi ±${Math.round(accuracy || 0)} m.`
               : `GPS terkunci di sekitar ${proj.nearestLabel} (akurasi ±${Math.round(accuracy || 0)} m, update ${gpsRuntime.lastUpdateText} WIB).`;
-            saveState();
-            render();
+            scheduleSaveState();
+            renderLiveAndCopilot();
           },
           (err) => {
             stopGpsTracking(true);
@@ -1571,7 +1836,7 @@
             } else {
               gpsRuntime.message = "Lokasi GPS belum tersedia saat ini. Kontrol KM manual dan pintasan Google Maps tetap bisa dipakai normal.";
             }
-            render();
+            renderLiveAndCopilot();
           },
           { enableHighAccuracy: true, maximumAge: 10000, timeout: 15000 }
         );
@@ -1579,14 +1844,23 @@
         stopGpsTracking(true);
         gpsRuntime.status = "error";
         gpsRuntime.message = "GPS diblokir oleh jendela pratinjau. Buka file di browser HP (HTTPS) untuk GPS aktif, atau gunakan kontrol KM manual.";
-        render();
+        renderLiveAndCopilot();
       }
+    }
+
+    function scheduleRender() {
+      if (uiRuntime.renderRaf) return;
+      uiRuntime.renderRaf = requestAnimationFrame(() => {
+        uiRuntime.renderRaf = null;
+        render();
+      });
     }
 
     function render() {
       const calc = computeSchedule();
       const c = calc.activeCity;
       const ac = calc.activeCalc;
+      uiRuntime.lastCalc = calc;
 
       // Sync control labels
       document.getElementById("valDepart1").textContent = `${fmtTime(state.depart1)} WIB`;
@@ -1619,8 +1893,8 @@
       document.querySelectorAll(".bungkus2-mode-btn").forEach((btn) => {
         const mode = btn.getAttribute("data-bungkus2-mode");
         btn.className = mode === state.bungkus2Mode
-          ? "bungkus2-mode-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer"
-          : "bungkus2-mode-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-stone-200 bg-white hover:bg-stone-50 text-[#2D3436] transition cursor-pointer";
+          ? "bungkus2-mode-btn min-h-[42px] py-2 px-2.5 rounded-xl text-xs font-semibold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer"
+          : "bungkus2-mode-btn min-h-[42px] py-2 px-2.5 rounded-xl text-xs font-semibold border border-stone-200 bg-white hover:bg-stone-50 text-[#2D3436] transition cursor-pointer";
       });
       document.getElementById("manualPit2Wrap").classList.toggle("hidden", state.syncPit2);
       document.getElementById("valPit2Summary").textContent = state.syncPit2
@@ -1644,8 +1918,8 @@
       document.querySelectorAll(".interval-btn").forEach((btn) => {
         const iv = Number(btn.getAttribute("data-interval"));
         btn.className = iv === state.pitInterval
-          ? "interval-btn py-1 px-1 rounded-lg text-[11px] font-semibold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer"
-          : "interval-btn py-1 px-1 rounded-lg text-[11px] font-semibold border border-stone-200 bg-white hover:bg-stone-50 text-[#2D3436] transition cursor-pointer";
+          ? "interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer"
+          : "interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white hover:bg-stone-50 text-[#2D3436] transition cursor-pointer";
       });
       document.getElementById("sliderPit2").value = state.pit2Min;
 
@@ -1653,16 +1927,16 @@
       document.querySelectorAll(".preset-btn").forEach((btn) => {
         const v = Number(btn.getAttribute("data-preset-d1"));
         btn.className = v === state.depart1
-          ? "preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#5E836B] text-white transition cursor-pointer"
-          : "preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-[#2D3436] transition cursor-pointer";
+          ? "preset-btn min-h-[40px] px-2 py-2 rounded-xl text-xs font-semibold bg-[#5E836B] text-white transition cursor-pointer"
+          : "preset-btn min-h-[40px] px-2 py-2 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-[#2D3436] transition cursor-pointer";
       });
 
       // Traffic button styling
       document.querySelectorAll(".traffic-btn").forEach((btn) => {
         const v = Number(btn.getAttribute("data-traffic"));
         btn.className = v === state.trafficMult
-          ? "traffic-btn py-2 px-2 rounded-xl text-xs font-semibold border border-[#5E836B] bg-[#EBF2ED] text-[#43644F] transition cursor-pointer"
-          : "traffic-btn py-2 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white hover:bg-stone-50 text-[#2D3436] transition cursor-pointer";
+          ? "traffic-btn min-h-[44px] py-2 px-2 rounded-xl text-xs font-semibold border border-[#5E836B] bg-[#EBF2ED] text-[#43644F] transition cursor-pointer"
+          : "traffic-btn min-h-[44px] py-2 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white hover:bg-stone-50 text-[#2D3436] transition cursor-pointer";
       });
 
       // Smart Bungkus Box
@@ -1674,11 +1948,7 @@
       }
 
       const hint2El = document.getElementById("smartBungkus2Hint");
-      if (state.bungkus2Enabled && ac.bungkus2InCity) {
-        hint2El.innerHTML = `<strong>Target ~${fmtTime(ac.bungkus2Time)} WIB · ${ac.bungkus2Place}</strong><br/>${ac.bungkus2Note}`;
-      } else if (state.bungkus2Enabled && state.syncPit2) {
-        hint2El.innerHTML = `<strong>Target ~${fmtTime(ac.bungkus2Time)} WIB · ${ac.bungkus2Place}</strong><br/>${ac.bungkus2Note}`;
-      } else if (state.bungkus2Enabled && !state.syncPit2) {
+      if (state.bungkus2Enabled) {
         hint2El.innerHTML = `<strong>Target ~${fmtTime(ac.bungkus2Time)} WIB · ${ac.bungkus2Place}</strong><br/>${ac.bungkus2Note}`;
       } else {
         hint2El.innerHTML = `Strategi bungkus Hari 2 nonaktif; pit-stop tetap berjalan untuk peregangan &amp; toilet Bunda.`;
@@ -1686,6 +1956,7 @@
 
       // Google Maps Integration Panel Update
       const mapsBundle = buildGoogleMapsBundle(calc);
+      uiRuntime.lastMapsBundle = mapsBundle;
       document.getElementById("mapsLinkDay1").href = mapsBundle.urlDay1;
       document.getElementById("mapsLinkDay2").href = mapsBundle.urlDay2;
       document.getElementById("mapsLinkFull").href = mapsBundle.urlFull;
@@ -1699,7 +1970,7 @@
       document.getElementById("mapsWaypointPreview").innerHTML =
         `<strong>H1:</strong> Jakarta → ${d1ListStr} → ${c.name} · <strong>H2:</strong> ${c.name} → ${d2ListStr} → Gresik${truncNote}`;
 
-      // KPI Strip
+      // KPI Strip & Mobile Sticky Summary
       if (c.beforeSemarang) {
         document.getElementById("kpiBatangLabel").textContent = c.id === "batang379" ? "Inap Penuh di KM 379A" : "Mode Berhenti Awal";
         document.getElementById("kpiBatang").textContent = fmtDuration(ac.d1DriveTotal);
@@ -1708,13 +1979,13 @@
           : `Langsung ke ${c.name} (tanpa nap Batang)`;
       } else {
         document.getElementById("kpiBatangLabel").textContent = state.napEnabled ? "Tiba Batang (KM 379A)" : "Lewat Batang (Bablas)";
-        document.getElementById("kpiBatang").textContent = fmtTime(calc.arriveBatang);
+        document.getElementById("kpiBatang").textContent = fmtTimeWithDay(calc.arriveBatang);
         document.getElementById("kpiBatangSub").textContent = state.napEnabled
-          ? `Tidur siang s.d. ${fmtTime(calc.departBatang)} WIB`
+          ? `Tidur siang s.d. ${fmtTimeWithDay(calc.departBatang)} WIB`
           : `Bablas langsung ke ${c.name}`;
       }
 
-      document.getElementById("kpiNight").textContent = fmtTime(ac.arriveNight);
+      document.getElementById("kpiNight").textContent = fmtTimeWithDay(ac.arriveNight);
       document.getElementById("kpiNightSub").textContent = c.beforeSemarang
         ? `di ${c.name} (${c.directFromJktKm} km dari Jakarta)`
         : `di ${c.name} (${c.fromBatangKm} km dari Batang)`;
@@ -1722,31 +1993,36 @@
       const nightBadge = document.getElementById("kpiNightBadge");
       if (ac.arriveNight <= 1230) {
         nightBadge.textContent = "Nyaman";
-        nightBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
+        nightBadge.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
       } else if (ac.arriveNight <= 1290) {
         nightBadge.textContent = "Agak Malam";
-        nightBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800";
+        nightBadge.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800";
       } else {
         nightBadge.textContent = "Terlalu Malam";
-        nightBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800";
+        nightBadge.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800";
       }
 
-      document.getElementById("kpiGresik").textContent = fmtTime(ac.arriveGresik);
+      document.getElementById("kpiGresik").textContent = fmtTimeWithDay(ac.arriveGresik);
       document.getElementById("kpiGresikSub").textContent = `Sisa ${c.toGresikKm} km (${fmtDuration(ac.day2Drive)})`;
+
+      const mobNight = document.getElementById("mobileMiniEtaNight");
+      const mobGresik = document.getElementById("mobileMiniEtaGresik");
+      if (mobNight) mobNight.textContent = `Malam 1: ${fmtTimeWithDay(ac.arriveNight)} · ${c.name}`;
+      if (mobGresik) mobGresik.textContent = `Gresik: ${fmtTimeWithDay(ac.arriveGresik)}`;
 
       const cfEl = document.getElementById("kpiContraflow");
       const cfSub = document.getElementById("kpiContraflowSub");
       if (calc.hitsContraflow) {
         cfEl.textContent = "Aktif (KM 47–70)";
-        cfEl.className = "text-base sm:text-lg font-extrabold text-amber-700 mt-1.5";
+        cfEl.className = "text-base sm:text-lg font-extrabold text-amber-700 mt-1.5 leading-tight";
         cfSub.textContent = `Lewat ~${fmtTime(calc.km47Time)} WIB (jadwal 06:00–16:00)`;
       } else {
         cfEl.textContent = "Di Luar Jadwal";
-        cfEl.className = "text-base sm:text-lg font-extrabold text-emerald-700 mt-1.5";
+        cfEl.className = "text-base sm:text-lg font-extrabold text-emerald-700 mt-1.5 leading-tight";
         cfSub.textContent = `Lewat ~${fmtTime(calc.km47Time)} WIB (lebih lengang)`;
       }
 
-      // City Cards
+      // City Cards (clean wrapping badges on narrow 360px screens)
       document.getElementById("recCityTag").textContent = `Saran: ${CITIES[calc.bestCity].name}`;
       const cityCardsEl = document.getElementById("cityCards");
       cityCardsEl.innerHTML = Object.values(CITIES).map((city) => {
@@ -1754,17 +2030,22 @@
         const isSel = state.selectedCity === city.id;
         const isRec = calc.bestCity === city.id;
         const lateFlag = res.arriveNight > 1290;
+        const hasBadges = city.beforeSemarang || isRec;
         return `
-          <button type="button" data-city="${city.id}" class="text-left p-3 rounded-2xl border-2 transition cursor-pointer ${isSel ? "city-active" : "border-stone-200 bg-white hover:border-[#5E836B]/50"}">
-            <div class="flex items-center justify-between gap-1">
-              <span class="font-bold text-sm text-[#2D3436]">${city.name}</span>
-              <div class="flex items-center gap-1 shrink-0">
-                ${city.beforeSemarang ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-[#F9ECE7] text-[#C97B63]">Tanpa Nap</span>` : ""}
-                ${isRec ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[#5E836B] text-white">Pas</span>` : ""}
-              </div>
+          <button type="button" data-city="${city.id}" class="text-left p-3 min-h-[92px] rounded-2xl border-2 transition cursor-pointer flex flex-col justify-between ${isSel ? "city-active" : "border-stone-200 bg-white hover:border-[#5E836B]/50"}">
+            <div>
+              <span class="font-bold text-sm text-[#2D3436] leading-snug block">${city.name}</span>
+              ${hasBadges ? `
+                <div class="flex items-center flex-wrap gap-1 mt-1">
+                  ${city.beforeSemarang ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[#F9ECE7] text-[#C97B63]">Tanpa Nap</span>` : ""}
+                  ${isRec ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[#5E836B] text-white">Pas</span>` : ""}
+                </div>
+              ` : ""}
             </div>
-            <p class="text-xs font-extrabold mt-1 ${lateFlag ? "text-rose-600" : "text-[#43644F]"}">Tiba ~${fmtTime(res.arriveNight)} WIB</p>
-            <p class="text-[11px] text-[#5F6B6E] mt-0.5">H2 ke Gresik: ${city.toGresikKm} km</p>
+            <div class="mt-2">
+              <p class="text-xs font-extrabold ${lateFlag ? "text-rose-600" : "text-[#43644F]"}">Tiba ~${fmtTimeWithDay(res.arriveNight)} WIB</p>
+              <p class="text-[11px] text-[#5F6B6E] mt-0.5">H2 ke Gresik: ${city.toGresikKm} km</p>
+            </div>
           </button>
         `;
       }).join("");
@@ -1781,8 +2062,8 @@
       document.querySelectorAll(".daytab-btn").forEach((btn) => {
         const t = btn.getAttribute("data-daytab");
         btn.className = t === state.dayTab
-          ? "daytab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-[#2D3436] shadow-sm transition cursor-pointer"
-          : "daytab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-[#5F6B6E] transition cursor-pointer";
+          ? "daytab-btn min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-[#2D3436] shadow-sm transition cursor-pointer"
+          : "daytab-btn min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-bold text-[#5F6B6E] transition cursor-pointer";
       });
 
       // Timelines (with scheduled bumil stretch & toilet pit-stops)
@@ -1956,19 +2237,19 @@
 
       const renderList = (label, badge, items) => `
         <div>
-          <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap mb-3">
             <h3 class="text-sm font-extrabold text-[#2D3436]">${label}</h3>
             <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FAF6F0] text-[#5F6B6E] border border-stone-200">${badge}</span>
           </div>
-          <div class="space-y-3 border-l-2 border-stone-200 ml-2 pl-4">
+          <div class="space-y-3.5 border-l-2 border-stone-200 ml-2 pl-4">
             ${items.map(it => `
               <div class="relative">
                 <span class="w-3 h-3 rounded-full ${it.color} absolute -left-[23px] top-1 ring-4 ring-white"></span>
                 <div class="flex items-center justify-between gap-2 flex-wrap">
                   <p class="text-xs font-bold text-[#43644F]">${it.time}</p>
-                  ${it.mapsUrl ? `<a href="${it.mapsUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EBF2ED] hover:bg-[#5E836B] text-[#43644F] hover:text-white transition">Maps ↗</a>` : ""}
+                  ${it.mapsUrl ? `<a href="${it.mapsUrl}" target="_blank" rel="noopener noreferrer" class="min-h-[32px] inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#EBF2ED] hover:bg-[#5E836B] text-[#43644F] hover:text-white transition">Maps ↗</a>` : ""}
                 </div>
-                <p class="text-sm font-bold text-[#2D3436]">${it.title}</p>
+                <p class="text-sm font-bold text-[#2D3436] mt-0.5">${it.title}</p>
                 <p class="text-xs text-[#5F6B6E] mt-0.5 leading-relaxed">${it.desc}</p>
               </div>
             `).join("")}
@@ -1986,59 +2267,24 @@
       }
       document.getElementById("timelineOutput").innerHTML = htmlOut;
 
-      // Dynamic Hotel Recommendations
+      // Dynamic Hotel Recommendations with 1-tap clickable Telp / WA pills
       document.getElementById("hotelHeader").textContent = `Pilihan Menginap di ${c.name} (24–25 Des)`;
       document.getElementById("hotelList").innerHTML = c.hotels.map(h => `
-        <div class="rounded-2xl bg-[#FAF6F0] p-4 border border-stone-200/80">
-          <div class="flex items-start justify-between gap-2">
-            <p class="font-bold text-sm text-[#2D3436]">${h.name}</p>
-            <a href="${mapsSearchUrl(`${h.name} ${c.name}`)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white border border-[#5E836B]/30 text-[#43644F] hover:bg-[#5E836B] hover:text-white transition">Maps ↗</a>
+        <div class="rounded-2xl bg-[#FAF6F0] p-4 border border-stone-200/80 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <p class="font-bold text-sm text-[#2D3436] leading-snug">${h.name}</p>
+              <a href="${mapsSearchUrl(`${h.name} ${c.name}`)}" target="_blank" rel="noopener noreferrer" class="shrink-0 min-h-[34px] inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-white border border-[#5E836B]/30 text-[#43644F] hover:bg-[#5E836B] hover:text-white transition">Maps ↗</a>
+            </div>
+            <p class="text-xs font-semibold text-[#5E836B] mt-0.5">${h.area}</p>
+            <p class="text-xs text-[#5F6B6E] mt-1.5 leading-relaxed">${h.detail}</p>
           </div>
-          <p class="text-[11px] font-semibold text-[#5E836B] mt-0.5">${h.area}</p>
-          <p class="text-xs text-[#5F6B6E] mt-1.5 leading-relaxed">${h.detail}</p>
+          ${renderHotelContactPills(h.detail)}
         </div>
       `).join("");
 
-
-
-      // Render Rest Area Directory Grid with active scheduled badges
-      const scheduledKms = new Set([
-        ...((state.napEnabled && !c.beforeSemarang) || c.id === "batang379" ? [379] : []),
-        ...calc.d1aStops.map(s => s.km),
-        ...ac.d1bStops.map(s => s.km),
-        ...ac.d2Stops.map(s => s.km)
-      ]);
-      document.querySelectorAll(".ra-seg-btn").forEach((btn) => {
-        const seg = btn.getAttribute("data-ra-seg");
-        btn.className = seg === state.raSeg
-          ? "ra-seg-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-[#5E836B] text-white transition cursor-pointer"
-          : "ra-seg-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-100 text-[#5F6B6E] hover:bg-stone-200 transition cursor-pointer";
-      });
-      document.getElementById("filterTypeA").checked = state.onlyTypeA;
-
-      const filteredRas = ALL_REST_AREAS.filter((ra) => {
-        if (state.raSeg !== "all" && ra.seg !== state.raSeg) return false;
-        if (state.onlyTypeA && ra.tipe !== "A") return false;
-        return true;
-      });
-
-      document.getElementById("restAreaGrid").innerHTML = filteredRas.map((ra) => {
-        const isSched = scheduledKms.has(ra.km);
-        const tipeColor = ra.tipe === "A" ? "bg-emerald-100 text-emerald-800" : (ra.tipe === "B" ? "bg-amber-100 text-amber-800" : "bg-stone-200 text-stone-700");
-        return `
-          <div class="rounded-xl p-2.5 border text-xs ${isSched ? "bg-[#F2F7F4] border-[#5E836B]/50" : "bg-[#FAF6F0] border-stone-200/70"}">
-            <div class="flex items-center justify-between gap-1">
-              <span class="font-extrabold text-[#2D3436]">KM ${ra.km}A · ${ra.area}</span>
-              <div class="flex items-center gap-1 shrink-0">
-                ${isSched ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#5E836B] text-white">${ra.km === 379 ? (c.id === "batang379" ? "Inap Penuh" : "Tidur Siang") : "Terjadwal"}</span>` : ""}
-                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${tipeColor}">Tipe ${ra.tipe}${ra.tipe === "A" ? " · ⛽" : ""}</span>
-                <a href="${mapsSearchUrl(raMapsQuery(ra.km, ra.area))}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-white border border-stone-200 text-[#43644F] hover:bg-[#5E836B] hover:text-white transition">Maps ↗</a>
-              </div>
-            </div>
-            <p class="text-[11px] text-[#5F6B6E] mt-0.5">${ra.ruas} — ${ra.note}</p>
-          </div>
-        `;
-      }).join("");
+      // Rest Area Directory (memoized, no scroll-trap)
+      renderRestAreaDirectory(calc);
 
       // Quick Scenario active styling & custom plan visibility
       let hasCustomPlan = false;
@@ -2050,9 +2296,135 @@
         if (pid === "custom" && !hasCustomPlan) return;
         const active = state.activePlan === pid;
         btn.className = active
-          ? "plan-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer shadow-sm"
-          : "plan-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold border border-stone-200 bg-white hover:bg-[#EBF2ED] text-[#2D3436] transition cursor-pointer";
+          ? "plan-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer shadow-sm"
+          : "plan-btn min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold border border-stone-200 bg-white hover:bg-[#EBF2ED] text-[#2D3436] transition cursor-pointer";
       });
+
+      // Pengingat SPBU Strategis (Khusus Tipe A — Tipe B tidak ada SPBU)
+      const spbu1 = c.id === "pekalongan"
+        ? { km: 207, label: "KM 207A Palikanci atau KM 228A Kanci" }
+        : { km: 228, label: "KM 228A Kanci atau KM 379A Batang" };
+      const spbu2 = (c.id === "pekalongan" || c.id === "batang379" || c.id === "semarang")
+        ? { km: 519, label: "KM 519A Sragen atau KM 575A Ngawi" }
+        : { km: 575, label: "KM 575A Ngawi atau KM 626A Madiun" };
+      document.getElementById("spbuReminderBox").innerHTML = `
+        <p class="font-extrabold text-amber-900 flex items-center gap-1">⛽ Pengingat SPBU (Hanya Rest Area Tipe A)</p>
+        <p class="text-[#5F6B6E] leading-relaxed">Rest Area Tipe B <strong>tidak ada SPBU</strong>. Berangkat tangki penuh dari Jakarta, lalu jadwalkan isi ulang aman di:</p>
+        <div class="space-y-1.5 pt-1">
+          <div class="flex items-center justify-between gap-2">
+            <span>• <strong>Hari 1:</strong> ${spbu1.label}</span>
+            <a href="${mapsSearchUrl(raMapsQuery(spbu1.km))}" target="_blank" rel="noopener noreferrer" class="shrink-0 min-h-[34px] inline-flex items-center px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-[11px] font-bold text-[#43644F] hover:bg-[#5E836B] hover:text-white transition">Maps ↗</a>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span>• <strong>Hari 2:</strong> ${spbu2.label}</span>
+            <a href="${mapsSearchUrl(raMapsQuery(spbu2.km))}" target="_blank" rel="noopener noreferrer" class="shrink-0 min-h-[34px] inline-flex items-center px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-[11px] font-bold text-[#43644F] hover:bg-[#5E836B] hover:text-white transition">Maps ↗</a>
+          </div>
+        </div>
+      `;
+
+      renderThemeAndMode();
+      renderLiveAndCopilot();
+
+      if (!timerState.running && !timerState.alerted && !timerState.startedOnce) {
+        timerState.remainingSec = (timerState.phase === "rest" ? state.pitDur : state.pitInterval) * 60;
+      }
+      renderTimerUI();
+    }
+
+    function renderRestAreaDirectory(calcArg) {
+      const calc = calcArg || uiRuntime.lastCalc || computeSchedule();
+      const c = calc.activeCity;
+      const ac = calc.activeCalc;
+      const scheduledKms = new Set([
+        ...((state.napEnabled && !c.beforeSemarang) || c.id === "batang379" ? [379] : []),
+        ...calc.d1aStops.map(s => s.km),
+        ...ac.d1bStops.map(s => s.km),
+        ...ac.d2Stops.map(s => s.km)
+      ]);
+
+      document.querySelectorAll(".ra-seg-btn").forEach((btn) => {
+        const seg = btn.getAttribute("data-ra-seg");
+        btn.className = seg === state.raSeg
+          ? "ra-seg-btn min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold bg-[#5E836B] text-white transition cursor-pointer"
+          : "ra-seg-btn min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-[#5F6B6E] hover:bg-stone-200 transition cursor-pointer";
+      });
+      document.getElementById("filterTypeA").checked = state.onlyTypeA;
+
+      const filteredRas = ALL_REST_AREAS.filter((ra) => {
+        if (state.raSeg !== "all" && ra.seg !== state.raSeg) return false;
+        if (state.onlyTypeA && ra.tipe !== "A") return false;
+        return true;
+      });
+
+      const INITIAL_RA_LIMIT = 6;
+      const needsToggle = filteredRas.length > INITIAL_RA_LIMIT;
+      const visibleRas = (!needsToggle || uiRuntime.showAllRa) ? filteredRas : filteredRas.slice(0, INITIAL_RA_LIMIT);
+
+      const renderKey = `${state.raSeg}|${state.onlyTypeA}|${uiRuntime.showAllRa}|${c.id}|${[...scheduledKms].sort((a, b) => a - b).join(",")}`;
+      const toggleBtn = document.getElementById("btnToggleAllRa");
+      if (toggleBtn) {
+        toggleBtn.classList.toggle("hidden", !needsToggle);
+        if (needsToggle) {
+          toggleBtn.textContent = uiRuntime.showAllRa
+            ? `Ringkas Daftar Rest Area (Tampilkan ${INITIAL_RA_LIMIT})`
+            : `Tampilkan Semua (${filteredRas.length} Rest Area)`;
+        }
+      }
+
+      if (uiRuntime.lastRaRenderKey === renderKey) return;
+      uiRuntime.lastRaRenderKey = renderKey;
+
+      document.getElementById("restAreaGrid").innerHTML = visibleRas.map((ra) => {
+        const isSched = scheduledKms.has(ra.km);
+        const tipeColor = ra.tipe === "A" ? "bg-emerald-100 text-emerald-800" : (ra.tipe === "B" ? "bg-amber-100 text-amber-800" : "bg-stone-200 text-stone-700");
+        return `
+          <div class="rounded-xl p-3 border text-xs ${isSched ? "bg-[#F2F7F4] border-[#5E836B]/50" : "bg-[#FAF6F0] border-stone-200/70"}">
+            <div class="flex items-start justify-between gap-2 flex-wrap">
+              <span class="font-extrabold text-[#2D3436] leading-snug">KM ${ra.km}A · ${ra.area}</span>
+              <div class="flex items-center flex-wrap gap-1.5 shrink-0">
+                ${isSched ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#5E836B] text-white">${ra.km === 379 ? (c.id === "batang379" ? "Inap Penuh" : "Tidur Siang") : "Terjadwal"}</span>` : ""}
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${tipeColor}">Tipe ${ra.tipe}${ra.tipe === "A" ? " · ⛽" : ""}</span>
+                <a href="${mapsSearchUrl(raMapsQuery(ra.km, ra.area))}" target="_blank" rel="noopener noreferrer" class="min-h-[30px] inline-flex items-center text-[11px] font-bold px-2 py-0.5 rounded-md bg-white border border-stone-200 text-[#43644F] hover:bg-[#5E836B] hover:text-white transition">Maps ↗</a>
+              </div>
+            </div>
+            <p class="text-[11px] text-[#5F6B6E] mt-1 leading-snug">${ra.ruas} — ${ra.note}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderThemeAndMode() {
+      document.body.classList.toggle("dark-mode", state.darkMode);
+      const themeMeta = document.getElementById("metaThemeColor");
+      if (themeMeta) themeMeta.setAttribute("content", state.darkMode ? "#111614" : "#5E836B");
+      const moonEl = document.getElementById("iconDarkMoon");
+      const sunEl = document.getElementById("iconDarkSun");
+      if (moonEl) moonEl.classList.toggle("hidden", state.darkMode);
+      if (sunEl) sunEl.classList.toggle("hidden", !state.darkMode);
+      document.getElementById("darkBtnLabel").textContent = state.darkMode ? "Mode Siang" : "Mode Malam";
+
+      document.getElementById("copilotView").classList.toggle("hidden", !state.copilotMode);
+      document.getElementById("planningView").classList.toggle("hidden", state.copilotMode);
+      document.getElementById("copilotBtnLabel").textContent = state.copilotMode ? "Lengkap" : "Co-Pilot";
+
+      // Hide planning-only header actions while in Co-Pilot mode to avoid clutter & accidental reset taps
+      document.querySelectorAll(".planning-only-header").forEach((el) => {
+        if (el.id === "btnAutoCity") {
+          el.classList.toggle("md:inline-flex", !state.copilotMode);
+          el.classList.add("hidden");
+        } else {
+          el.classList.toggle("hidden", state.copilotMode);
+          el.classList.toggle("inline-flex", !state.copilotMode);
+        }
+      });
+
+      syncWakeLockForMode();
+    }
+
+    function renderLiveAndCopilot() {
+      const calc = uiRuntime.lastCalc || computeSchedule();
+      const c = calc.activeCity;
+      const mapsBundle = uiRuntime.lastMapsBundle || buildGoogleMapsBundle(calc);
 
       // Live Position Recalculator & Dynamic Emergency Hospital Link
       const liveToggle = document.getElementById("toggleLivePos");
@@ -2062,8 +2434,8 @@
       livePanel.classList.toggle("hidden", !state.liveEnabled);
       liveBadge.textContent = state.liveEnabled ? `Aktif · KM ${state.liveKm}` : "Nonaktif";
       liveBadge.className = state.liveEnabled
-        ? "text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#5E836B] text-white"
-        : "text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-100 text-[#5F6B6E]";
+        ? "text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#5E836B] text-white shrink-0"
+        : "text-[11px] font-bold px-2.5 py-1 rounded-full bg-stone-100 text-[#5F6B6E] shrink-0";
 
       const nearestRa = ALL_REST_AREAS.reduce((best, r) => Math.abs(r.km - state.liveKm) < Math.abs(best.km - state.liveKm) ? r : best, ALL_REST_AREAS[0]);
       document.getElementById("valLiveKm").textContent = `KM ${state.liveKm}A · Dekat ${nearestRa.area}`;
@@ -2073,8 +2445,8 @@
       const autoClkBtn = document.getElementById("btnUseNowTime");
       autoClkBtn.textContent = state.autoClock ? "Jam HP Auto: Aktif" : "Aktifkan Jam HP Auto";
       autoClkBtn.className = state.autoClock
-        ? "px-2 py-0.5 rounded-md bg-[#5E836B] text-white text-[10px] font-bold transition cursor-pointer"
-        : "px-2 py-0.5 rounded-md bg-[#EBF2ED] hover:bg-[#5E836B] text-[#43644F] hover:text-white text-[10px] font-bold transition cursor-pointer";
+        ? "min-h-[36px] px-2.5 py-1 rounded-lg bg-[#5E836B] text-white text-[11px] font-bold transition cursor-pointer"
+        : "min-h-[36px] px-2.5 py-1 rounded-lg bg-[#EBF2ED] hover:bg-[#5E836B] text-[#43644F] hover:text-white text-[11px] font-bold transition cursor-pointer";
 
       // Compute active ETA speed (GPS smoothed speed when moving, else traffic fallback)
       const speedEval = (gpsRuntime.status === "active" && gpsRuntime.smoothedKmh !== null)
@@ -2113,10 +2485,12 @@
       }
 
       document.querySelectorAll(".gps-toggle-btn").forEach((btn) => {
+        const isCop = btn.getAttribute("data-gps-variant") === "copilot";
+        const sizeCls = isCop ? "min-h-[44px] px-3.5 py-2" : "min-h-[40px] px-3 py-1.5";
         btn.textContent = gpsRuntime.active ? "⏹ Matikan GPS" : "📍 Aktifkan GPS HP";
         btn.className = gpsRuntime.active
-          ? "gps-toggle-btn px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold transition cursor-pointer shrink-0"
-          : "gps-toggle-btn px-2.5 py-1 rounded-lg bg-[#5E836B] hover:bg-[#43644F] text-white text-[10px] font-bold transition cursor-pointer shrink-0";
+          ? `gps-toggle-btn ${sizeCls} rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition cursor-pointer shrink-0`
+          : `gps-toggle-btn ${sizeCls} rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-xs font-bold transition cursor-pointer shrink-0`;
       });
 
       const hospLink = document.getElementById("emergencyHospitalLink");
@@ -2157,57 +2531,30 @@
         let recHtml = "";
         if (safeCity) {
           const statusMsg = safeCity.eta <= 1230
-            ? `Dari <strong>KM ${state.liveKm}A pukul ${fmtTime(state.liveTime)} WIB</strong>, pilihan paling nyaman tiba ≤20:30 adalah <strong>${safeCity.name}</strong> (estimasi tiba <strong>${fmtTime(safeCity.eta)} WIB</strong>, sisa ${safeCity.remKm} km).`
-            : `Dari <strong>KM ${state.liveKm}A pukul ${fmtTime(state.liveTime)} WIB</strong>, perjalanan sudah cukup sore/malam — disarankan berhenti secepatnya di <strong>${safeCity.name}</strong> (estimasi tiba <strong>${fmtTime(safeCity.eta)} WIB</strong>).`;
+            ? `Dari <strong>KM ${state.liveKm}A pukul ${fmtTime(state.liveTime)} WIB</strong>, pilihan paling nyaman tiba ≤20:30 adalah <strong>${safeCity.name}</strong> (estimasi tiba <strong>${fmtTimeWithDay(safeCity.eta)} WIB</strong>, sisa ${safeCity.remKm} km).`
+            : `Dari <strong>KM ${state.liveKm}A pukul ${fmtTime(state.liveTime)} WIB</strong>, perjalanan sudah cukup sore/malam — disarankan berhenti secepatnya di <strong>${safeCity.name}</strong> (estimasi tiba <strong>${fmtTimeWithDay(safeCity.eta)} WIB</strong>).`;
           recHtml = `
             <p class="text-[#2D3436] leading-relaxed">${statusMsg}</p>
             <div class="flex flex-wrap gap-1.5">
               ${rows.slice(0, 5).map(r => `
-                <span class="px-2 py-1 rounded-lg text-[10px] font-bold ${r.eta <= 1230 ? "bg-[#EBF2ED] text-[#43644F]" : (r.eta <= 1290 ? "bg-amber-100 text-amber-800" : "bg-rose-100 text-rose-800")}">
-                  ${r.name}: ~${fmtTime(r.eta)}
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${r.eta <= 1230 ? "bg-[#EBF2ED] text-[#43644F]" : (r.eta <= 1290 ? "bg-amber-100 text-amber-800" : "bg-rose-100 text-rose-800")}">
+                  ${r.name}: ~${fmtTimeWithDay(r.eta)}
                 </span>
               `).join("")}
             </div>
-            <button type="button" data-apply-live-city="${safeCity.id}" class="w-full py-1.5 px-3 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-[11px] font-bold transition cursor-pointer">
+            <button type="button" data-apply-live-city="${safeCity.id}" class="w-full min-h-[42px] py-2 px-3 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-xs font-bold transition cursor-pointer">
               Terapkan Saran: Menginap di ${safeCity.name}
             </button>
           `;
         } else if (gresikRow) {
           recHtml = `
-            <p class="text-[#2D3436] leading-relaxed">Kamu sudah di etape akhir menuju <strong>Gresik</strong>! Dari KM ${state.liveKm}A pukul ${fmtTime(state.liveTime)} WIB, sisa <strong>${gresikRow.remKm} km</strong> (estimasi tiba <strong>${fmtTime(gresikRow.eta)} WIB</strong>).</p>
+            <p class="text-[#2D3436] leading-relaxed">Kamu sudah di etape akhir menuju <strong>Gresik</strong>! Dari KM ${state.liveKm}A pukul ${fmtTime(state.liveTime)} WIB, sisa <strong>${gresikRow.remKm} km</strong> (estimasi tiba <strong>${fmtTimeWithDay(gresikRow.eta)} WIB</strong>).</p>
           `;
+        } else {
+          recHtml = `<p class="text-[#2D3436] leading-relaxed font-semibold">🎉 Kamu sudah sangat dekat / tiba di tujuan akhir <strong>Gresik</strong>!</p>`;
         }
         document.getElementById("liveRecBox").innerHTML = recHtml;
       }
-
-      // Pengingat SPBU Strategis (Khusus Tipe A — Tipe B tidak ada SPBU)
-      const spbu1 = c.id === "pekalongan"
-        ? { km: 207, label: "KM 207A Palikanci atau KM 228A Kanci" }
-        : { km: 228, label: "KM 228A Kanci atau KM 379A Batang" };
-      const spbu2 = (c.id === "pekalongan" || c.id === "batang379" || c.id === "semarang")
-        ? { km: 519, label: "KM 519A Sragen atau KM 575A Ngawi" }
-        : { km: 575, label: "KM 575A Ngawi atau KM 626A Madiun" };
-      document.getElementById("spbuReminderBox").innerHTML = `
-        <p class="font-extrabold text-amber-900 flex items-center gap-1">⛽ Pengingat SPBU (Hanya Rest Area Tipe A)</p>
-        <p class="text-[#5F6B6E] leading-relaxed">Rest Area Tipe B <strong>tidak ada SPBU</strong>. Berangkat tangki penuh dari Jakarta, lalu jadwalkan isi ulang aman di:</p>
-        <div class="space-y-1 pt-0.5">
-          <div class="flex items-center justify-between gap-2">
-            <span>• <strong>Hari 1:</strong> ${spbu1.label}</span>
-            <a href="${mapsSearchUrl(raMapsQuery(spbu1.km))}" target="_blank" rel="noopener noreferrer" class="shrink-0 text-[10px] font-bold text-[#43644F] hover:underline">Maps ↗</a>
-          </div>
-          <div class="flex items-center justify-between gap-2">
-            <span>• <strong>Hari 2:</strong> ${spbu2.label}</span>
-            <a href="${mapsSearchUrl(raMapsQuery(spbu2.km))}" target="_blank" rel="noopener noreferrer" class="shrink-0 text-[10px] font-bold text-[#43644F] hover:underline">Maps ↗</a>
-          </div>
-        </div>
-      `;
-
-      // Dark Mode & Co-Pilot View sync
-      document.body.classList.toggle("dark-mode", state.darkMode);
-      document.getElementById("darkBtnLabel").textContent = state.darkMode ? "Mode Siang" : "Mode Malam";
-      document.getElementById("copilotView").classList.toggle("hidden", !state.copilotMode);
-      document.getElementById("planningView").classList.toggle("hidden", state.copilotMode);
-      document.getElementById("copilotBtnLabel").textContent = state.copilotMode ? "Mode Lengkap" : "Mode Co-Pilot";
 
       // Update Radar Rest Area & Co-Pilot View dynamic content
       const radar = computeRestAreaRadar(state.liveKm, speedEval.etaSpeedKmh, ALL_REST_AREAS);
@@ -2216,11 +2563,11 @@
       const minsToNextRa = radar.nextAny ? radar.etaMins : 0;
       const etaNextRa = state.liveTime + minsToNextRa;
 
-      // Trigger gentle chime once when entering <= 8 km alert zone for a Rest Area while GPS is active
+      // Trigger gentle chime + light vibration once when entering <= 8 km alert zone for a Rest Area while GPS is active
       if (radar.approaching && radar.nextAny) {
         if (gpsRuntime.status === "active" && gpsRuntime.lastRadarAlertKm !== radar.nextAny.km) {
           gpsRuntime.lastRadarAlertKm = radar.nextAny.km;
-          playGentleChime();
+          playGentleChime("radar");
         }
       } else if (radar.nextAny && gpsRuntime.lastRadarAlertKm !== null && state.liveKm >= gpsRuntime.lastRadarAlertKm) {
         gpsRuntime.lastRadarAlertKm = null;
@@ -2241,11 +2588,15 @@
             : `⛽ SPBU terdekat berikutnya: KM ${radar.nextSpbu.km}A · ${radar.nextSpbu.area} (${radar.spbuDistKm} km lagi)`)
         : "Sudah melewati seluruh Rest Area Jalur A menuju keluar Gresik.";
 
-      document.getElementById("copilotNextRaName").textContent = `Rest Area KM ${nextRaAhead.km}A · ${nextRaAhead.area} (Tipe ${nextRaAhead.tipe}${nextRaAhead.tipe === "A" ? " · ⛽" : ""})`;
+      document.getElementById("copilotNextRaName").textContent = radar.nextAny
+        ? `Rest Area KM ${nextRaAhead.km}A · ${nextRaAhead.area} (Tipe ${nextRaAhead.tipe}${nextRaAhead.tipe === "A" ? " · ⛽" : ""})`
+        : "Menuju Pintu Keluar Gresik (Lewat KM 725A)";
       document.getElementById("copilotNextRaNote").textContent = `${nextRaAhead.ruas} — ${nextRaAhead.note}`;
       document.getElementById("copilotNextSpbuNote").textContent = spbuNoteText;
-      document.getElementById("copilotEtaNextRa").textContent = `${fmtTime(etaNextRa)} WIB`;
-      document.getElementById("copilotEtaNextRaSub").textContent = `${distToNextRa} km · ~${fmtDuration(minsToNextRa)} (${speedEval.source === "gps" ? `GPS ${Math.round(speedEval.etaSpeedKmh)} km/jam` : "est. tol"})`;
+      document.getElementById("copilotEtaNextRa").textContent = radar.nextAny ? `${fmtTimeWithDay(etaNextRa)} WIB` : "Selesai";
+      document.getElementById("copilotEtaNextRaSub").textContent = radar.nextAny
+        ? `${distToNextRa} km · ~${fmtDuration(minsToNextRa)} (${speedEval.source === "gps" ? `GPS ${Math.round(speedEval.etaSpeedKmh)} km/jam` : "est. tol"})`
+        : "Tidak ada rest area lagi di depan";
 
       // Update Mode Di Jalan Radar Box
       const liveRadarBox = document.getElementById("liveRadarBox");
@@ -2258,7 +2609,7 @@
             <span class="font-extrabold ${radar.approaching ? "text-amber-900" : "text-[#43644F]"}">
               ${radar.approaching ? "🔔 SIAP MASUK REST AREA" : "📡 Radar Rest Area Berikutnya"}
             </span>
-            <a href="${mapsSearchUrl(raMapsQuery(radar.nextAny.km, radar.nextAny.area))}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-[#43644F] hover:underline shrink-0">Maps ↗</a>
+            <a href="${mapsSearchUrl(raMapsQuery(radar.nextAny.km, radar.nextAny.area))}" target="_blank" rel="noopener noreferrer" class="min-h-[30px] inline-flex items-center px-2 py-0.5 rounded-md bg-white border border-stone-200 text-[11px] font-bold text-[#43644F] hover:bg-[#5E836B] hover:text-white transition shrink-0">Maps ↗</a>
           </div>
           <p class="font-bold text-[#2D3436]">KM ${radar.nextAny.km}A · ${radar.nextAny.area} (Tipe ${radar.nextAny.tipe}${radar.nextAny.tipe === "A" ? " ⛽" : ""}) — <span class="${radar.approaching ? "text-amber-700" : "text-[#43644F]"}">${radar.distKm} km lagi (~${radar.etaMins} mnt)</span></p>
           <p class="text-[11px] text-[#5F6B6E]">${spbuNoteText}</p>
@@ -2273,7 +2624,7 @@
       const pitCountCopilot = Math.max(0, Math.floor(driveMinCopilot / Math.max(15, state.pitInterval)));
       const etaTargetCopilot = state.liveTime + driveMinCopilot + pitCountCopilot * state.pitDur;
       document.getElementById("copilotEtaCityLabel").textContent = `ETA ${targetNameCopilot}`;
-      document.getElementById("copilotEtaCityVal").textContent = `${fmtTime(etaTargetCopilot)} WIB`;
+      document.getElementById("copilotEtaCityVal").textContent = `${fmtTimeWithDay(etaTargetCopilot)} WIB`;
       document.getElementById("copilotEtaCitySub").textContent = `Sisa ${remKmCopilot} km · ~${fmtDuration(driveMinCopilot + pitCountCopilot * state.pitDur)}`;
       document.getElementById("copilotNextRaMaps").href = mapsSearchUrl(raMapsQuery(nextRaAhead.km, nextRaAhead.area));
 
@@ -2285,7 +2636,7 @@
         speedText,
         targetName: targetNameCopilot,
         remKm: remKmCopilot,
-        etaStr: fmtTime(etaTargetCopilot),
+        etaStr: fmtTimeWithDay(etaTargetCopilot),
         nextRaLabel: radar.nextAny ? `KM ${radar.nextAny.km}A ${radar.nextAny.area} (${radar.distKm} km lagi)` : ""
       });
       const copWaBtn = document.getElementById("copilotShareWaBtn");
@@ -2297,111 +2648,116 @@
       document.getElementById("copilotMapsDay2").href = mapsBundle.urlDay2;
       document.getElementById("copilotCitySub").textContent = `Menuju ${c.name}`;
       document.getElementById("copilotHospitalLink").href = hospLink.href;
+    }
 
-      if (!timerState.running && !timerState.alerted && !timerState.startedOnce) {
-        timerState.remainingSec = (timerState.phase === "rest" ? state.pitDur : state.pitInterval) * 60;
+    // Helper: mark manual parameter edit so active preset highlight clears cleanly
+    function onManualParamChange(isContinuous = false) {
+      state.activePlan = "";
+      if (isContinuous) {
+        scheduleSaveState();
+        scheduleRender();
+      } else {
+        saveState();
+        render();
       }
-      renderTimerUI();
-
-      if (window.lucide) window.lucide.createIcons();
     }
 
     // Event Listeners
     document.getElementById("sliderDepart1").addEventListener("input", (e) => {
       state.depart1 = Number(e.target.value);
-      saveState();
-      render();
+      onManualParamChange(true);
     });
 
     document.querySelectorAll(".preset-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.depart1 = Number(btn.getAttribute("data-preset-d1"));
-        saveState();
-        render();
+        onManualParamChange(false);
       });
     });
 
     document.querySelectorAll(".traffic-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.trafficMult = Number(btn.getAttribute("data-traffic"));
-        saveState();
-        render();
+        onManualParamChange(false);
       });
     });
 
     document.getElementById("toggleBungkus").addEventListener("change", (e) => {
       state.bungkusEnabled = e.target.checked;
-      saveState();
-      render();
+      onManualParamChange(false);
     });
 
     document.getElementById("sliderPit1").addEventListener("input", (e) => {
       state.pit1Min = Number(e.target.value);
-      saveState();
-      render();
+      onManualParamChange(true);
     });
 
     document.querySelectorAll(".interval-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.pitInterval = Number(btn.getAttribute("data-interval"));
-        saveState();
-        render();
+        onManualParamChange(false);
       });
     });
 
     document.getElementById("sliderInterval").addEventListener("input", (e) => {
       state.pitInterval = Number(e.target.value);
-      saveState();
-      render();
+      onManualParamChange(true);
     });
 
     document.querySelectorAll(".ra-seg-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.raSeg = btn.getAttribute("data-ra-seg");
-        render();
+        uiRuntime.showAllRa = false;
+        saveState();
+        renderRestAreaDirectory();
       });
     });
 
     document.getElementById("filterTypeA").addEventListener("change", (e) => {
       state.onlyTypeA = e.target.checked;
-      render();
+      uiRuntime.showAllRa = false;
+      saveState();
+      renderRestAreaDirectory();
     });
+
+    const btnToggleAllRa = document.getElementById("btnToggleAllRa");
+    if (btnToggleAllRa) {
+      btnToggleAllRa.addEventListener("click", () => {
+        uiRuntime.showAllRa = !uiRuntime.showAllRa;
+        renderRestAreaDirectory();
+      });
+    }
 
     document.getElementById("sliderPitDur").addEventListener("input", (e) => {
       state.pitDur = Number(e.target.value);
-      saveState();
-      render();
+      onManualParamChange(true);
     });
 
     document.getElementById("toggleNap").addEventListener("change", (e) => {
       state.napEnabled = e.target.checked;
-      saveState();
-      render();
+      onManualParamChange(false);
     });
 
     document.getElementById("toggleSyncPit2").addEventListener("change", (e) => {
       state.syncPit2 = e.target.checked;
-      saveState();
-      render();
+      onManualParamChange(false);
     });
 
     document.getElementById("toggleBungkus2").addEventListener("change", (e) => {
       state.bungkus2Enabled = e.target.checked;
-      saveState();
-      render();
+      onManualParamChange(false);
     });
 
     document.querySelectorAll(".bungkus2-mode-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.bungkus2Mode = btn.getAttribute("data-bungkus2-mode");
-        saveState();
-        render();
+        onManualParamChange(false);
       });
     });
 
     document.getElementById("btnCopyMaps").addEventListener("click", () => {
-      const calc = computeSchedule();
-      const mb = buildGoogleMapsBundle(calc);
+      const calc = uiRuntime.lastCalc || computeSchedule();
+      const mb = uiRuntime.lastMapsBundle || buildGoogleMapsBundle(calc);
       const txt = [
         `Rute Google Maps Road Trip Jakarta -> ${mb.cityName} -> Gresik (24-25 Des 2026)`,
         `Hari 1 (Berangkat ${fmtTime(state.depart1)} WIB${calc.activeCity.beforeSemarang ? `, inap penuh di ${mb.cityName} tanpa nap Batang` : (state.napEnabled ? ", tidur siang KM 379A" : ", bablas")}):`,
@@ -2439,45 +2795,45 @@
 
     document.getElementById("sliderNap").addEventListener("input", (e) => {
       state.napMin = Number(e.target.value);
-      saveState();
-      render();
+      onManualParamChange(true);
     });
 
     document.getElementById("sliderDepart2").addEventListener("input", (e) => {
       state.depart2 = Number(e.target.value);
-      saveState();
-      render();
+      onManualParamChange(true);
     });
 
     document.getElementById("sliderPit2").addEventListener("input", (e) => {
       state.pit2Min = Number(e.target.value);
-      saveState();
-      render();
+      onManualParamChange(true);
     });
 
     document.getElementById("cityCards").addEventListener("click", (e) => {
       const card = e.target.closest("[data-city]");
       if (!card) return;
       state.selectedCity = card.getAttribute("data-city");
-      saveState();
-      render();
+      onManualParamChange(false);
     });
 
     document.querySelectorAll(".daytab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.dayTab = btn.getAttribute("data-daytab");
+        saveState();
         render();
       });
     });
 
-
-
-    document.getElementById("btnAutoCity").addEventListener("click", () => {
-      const calc = computeSchedule();
+    function applyAutoBestCity() {
+      const calc = uiRuntime.lastCalc || computeSchedule();
       state.selectedCity = calc.bestCity;
+      state.activePlan = "";
       saveState();
       render();
-    });
+    }
+
+    document.getElementById("btnAutoCity").addEventListener("click", applyAutoBestCity);
+    const btnAutoCityMobile = document.getElementById("btnAutoCityMobile");
+    if (btnAutoCityMobile) btnAutoCityMobile.addEventListener("click", applyAutoBestCity);
 
     const QUICK_PLANS = {
       planA: { depart1: 480, trafficMult: 1.2, bungkusEnabled: true, pitInterval: 30, pitDur: 10, napEnabled: true, napMin: 210, selectedCity: "salatiga", depart2: 570, syncPit2: true, bungkus2Enabled: true, bungkus2Mode: "auto" },
@@ -2529,28 +2885,28 @@
     document.getElementById("toggleLivePos").addEventListener("change", (e) => {
       state.liveEnabled = e.target.checked;
       saveState();
-      render();
+      renderLiveAndCopilot();
     });
 
     document.getElementById("sliderLiveKm").addEventListener("input", (e) => {
       state.liveKm = Number(e.target.value);
-      saveState();
-      render();
+      scheduleSaveState();
+      renderLiveAndCopilot();
     });
 
     document.querySelectorAll(".live-km-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.liveKm = Number(btn.getAttribute("data-live-km"));
         saveState();
-        render();
+        renderLiveAndCopilot();
       });
     });
 
     document.getElementById("sliderLiveTime").addEventListener("input", (e) => {
       state.autoClock = false;
       state.liveTime = Number(e.target.value);
-      saveState();
-      render();
+      scheduleSaveState();
+      renderLiveAndCopilot();
     });
 
     document.getElementById("btnUseNowTime").addEventListener("click", () => {
@@ -2559,7 +2915,7 @@
         state.liveTime = getCurrentPhoneMins();
       }
       saveState();
-      render();
+      renderLiveAndCopilot();
     });
 
     document.getElementById("liveRecBox").addEventListener("click", (e) => {
@@ -2575,14 +2931,108 @@
     });
 
     document.getElementById("btnReset").addEventListener("click", () => {
+      if (!window.confirm("Reset semua pengaturan simulasi ke default? (Skenario tersimpan & riwayat timer tetap aman)")) {
+        return;
+      }
       stopGpsTracking(false);
+      const keepDark = state.darkMode;
       Object.assign(state, JSON.parse(JSON.stringify(DEFAULT_STATE)));
+      state.darkMode = keepDark;
+      uiRuntime.showAllRa = false;
+      uiRuntime.lastRaRenderKey = "";
       if (state.autoClock) state.liveTime = getCurrentPhoneMins();
       saveState();
       render();
     });
 
-    // Live 2-Phase Pit-Stop Timer (Timestamp-Based + Persistent + Web Audio Chime)
+    // Screen Wake Lock API (menjaga layar HP tetap menyala saat Mode Co-Pilot)
+    const wakeLockRuntime = {
+      sentinel: null,
+      supported: typeof navigator !== "undefined" && "wakeLock" in navigator
+    };
+
+    function renderWakeLockUI() {
+      const row = document.getElementById("wakeLockRow");
+      const btn = document.getElementById("btnWakeLock");
+      const statusTxt = document.getElementById("wakeLockStatusText");
+      if (!row || !btn || !statusTxt) return;
+      if (!wakeLockRuntime.supported) {
+        statusTxt.textContent = "Browser ini belum mendukung kunci layar otomatis";
+        btn.textContent = "Tidak Didukung";
+        btn.disabled = true;
+        btn.className = "min-h-[40px] px-3 py-1.5 rounded-xl bg-stone-100 border border-stone-200 text-xs font-bold text-[#5F6B6E] opacity-70 cursor-not-allowed shrink-0";
+        return;
+      }
+      const active = Boolean(wakeLockRuntime.sentinel);
+      if (active) {
+        statusTxt.textContent = "Aktif · Layar HP tidak akan padam selama Mode Co-Pilot terbuka";
+        btn.textContent = "☀️ Menyala Aktif";
+        btn.className = "min-h-[40px] px-3 py-1.5 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-xs font-bold transition cursor-pointer shrink-0";
+      } else if (state.wakeLockPreferred) {
+        statusTxt.textContent = "Siaga · Akan aktif otomatis saat Mode Co-Pilot tampil di layar";
+        btn.textContent = "☀️ Nonaktifkan";
+        btn.className = "min-h-[40px] px-3 py-1.5 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold transition cursor-pointer shrink-0";
+      } else {
+        statusTxt.textContent = "Mencegah layar HP padam otomatis saat ditaruh di holder mobil";
+        btn.textContent = "☀️ Aktifkan";
+        btn.className = "min-h-[40px] px-3 py-1.5 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer shrink-0";
+      }
+    }
+
+    async function acquireWakeLock() {
+      if (!wakeLockRuntime.supported || document.hidden) {
+        renderWakeLockUI();
+        return;
+      }
+      if (wakeLockRuntime.sentinel) {
+        renderWakeLockUI();
+        return;
+      }
+      try {
+        const sentinel = await navigator.wakeLock.request("screen");
+        wakeLockRuntime.sentinel = sentinel;
+        sentinel.addEventListener("release", () => {
+          if (wakeLockRuntime.sentinel === sentinel) {
+            wakeLockRuntime.sentinel = null;
+          }
+          renderWakeLockUI();
+        });
+      } catch (e) {
+        wakeLockRuntime.sentinel = null;
+      }
+      renderWakeLockUI();
+    }
+
+    async function releaseWakeLock() {
+      if (!wakeLockRuntime.sentinel) {
+        renderWakeLockUI();
+        return;
+      }
+      const s = wakeLockRuntime.sentinel;
+      wakeLockRuntime.sentinel = null;
+      try { await s.release(); } catch (e) {}
+      renderWakeLockUI();
+    }
+
+    function syncWakeLockForMode() {
+      if (state.copilotMode && state.wakeLockPreferred) {
+        acquireWakeLock();
+      } else {
+        releaseWakeLock();
+      }
+    }
+
+    const btnWakeLock = document.getElementById("btnWakeLock");
+    if (btnWakeLock) {
+      btnWakeLock.addEventListener("click", () => {
+        if (!wakeLockRuntime.supported) return;
+        state.wakeLockPreferred = !state.wakeLockPreferred;
+        saveState();
+        syncWakeLockForMode();
+      });
+    }
+
+    // Live 2-Phase Pit-Stop Timer (Timestamp-Based + Persistent + Android-safe Web Audio & Vibrate)
     const TIMER_STORAGE_KEY = "roadtrip_pitstop_timer_v2";
     const timerState = {
       phase: "drive", // "drive" | "rest"
@@ -2596,6 +3046,24 @@
       lastStopTime: "",
       intervalId: null
     };
+
+    let sharedAudioCtx = null;
+
+    function unlockAudioContext() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!sharedAudioCtx) {
+          sharedAudioCtx = new AudioCtx();
+        }
+        if (sharedAudioCtx.state === "suspended") {
+          sharedAudioCtx.resume().catch(() => {});
+        }
+        return sharedAudioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
 
     function computeRemainingFromTarget(targetEndMs, nowMs) {
       if (!targetEndMs || typeof targetEndMs !== "number") return 0;
@@ -2641,26 +3109,40 @@
       return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
     }
 
-    function playGentleChime() {
-      if (timerState.muted) return;
+    function playGentleChime(kind = "timer", ignoreMute = false) {
+      if (timerState.muted && !ignoreMute) return;
+      // Haptic feedback on Android devices
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const notes = [523.25, 659.25, 783.99];
-        notes.forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.22);
-          gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + i * 0.22 + 0.04);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.22 + 0.45);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + i * 0.22);
-          osc.stop(ctx.currentTime + i * 0.22 + 0.48);
-        });
+        if (navigator.vibrate) {
+          navigator.vibrate(kind === "radar" ? [180, 90, 180] : [220, 110, 220, 110, 320]);
+        }
+      } catch (e) {}
+
+      try {
+        const ctx = unlockAudioContext();
+        if (!ctx) return;
+        const scheduleNotes = () => {
+          const baseTime = ctx.currentTime + 0.02;
+          const notes = kind === "radar" ? [587.33, 880.0] : [523.25, 659.25, 783.99];
+          notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.001, baseTime + i * 0.22);
+            gain.gain.exponentialRampToValueAtTime(0.18, baseTime + i * 0.22 + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.001, baseTime + i * 0.22 + 0.45);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(baseTime + i * 0.22);
+            osc.stop(baseTime + i * 0.22 + 0.48);
+          });
+        };
+        if (ctx.state === "suspended") {
+          ctx.resume().then(scheduleNotes).catch(() => {});
+        } else {
+          scheduleNotes();
+        }
       } catch (e) {}
     }
 
@@ -2684,7 +3166,7 @@
           timerState.intervalId = null;
         }
         saveTimerState();
-        playGentleChime();
+        playGentleChime("timer");
       }
       renderTimerUI();
     }
@@ -2697,7 +3179,7 @@
       const dispColor = isRest ? "text-[#C97B63]" : "text-[#43644F]";
       if (pDisp) {
         pDisp.textContent = txt;
-        pDisp.className = `text-xl sm:text-2xl font-extrabold ${dispColor} tabular-nums px-1.5`;
+        pDisp.className = `text-2xl font-extrabold ${dispColor} tabular-nums px-1`;
       }
       if (cDisp) {
         cDisp.textContent = txt;
@@ -2709,14 +3191,14 @@
       if (pPhase) {
         pPhase.textContent = isRest ? "☕ Istirahat" : "🚗 Menyetir";
         pPhase.className = isRest
-          ? "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900"
-          : "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#EBF2ED] text-[#43644F]";
+          ? "text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900"
+          : "text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-[#EBF2ED] text-[#43644F]";
       }
       if (cPhase) {
         cPhase.textContent = isRest ? "☕ Fase Istirahat Rest Area" : "🚗 Fase Menyetir";
         cPhase.className = isRest
-          ? "text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900"
-          : "text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#EBF2ED] text-[#43644F]";
+          ? "text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-900"
+          : "text-xs font-extrabold px-3 py-1 rounded-full bg-[#EBF2ED] text-[#43644F]";
       }
 
       const countText = timerState.completedStops > 0
@@ -2785,7 +3267,7 @@
       });
 
       document.querySelectorAll(".timer-phase-btn").forEach((btn) => {
-        const isCopilotBtn = btn.className.includes("py-3.5");
+        const isCopilotBtn = btn.getAttribute("data-timer-variant") === "copilot";
         if (isRest) {
           btn.textContent = isCopilotBtn ? "🚗 Selesai · Lanjut Jalan" : "🚗 Lanjut Jalan";
           btn.setAttribute("data-timer-action", "finish-rest");
@@ -2796,7 +3278,7 @@
       });
 
       document.querySelectorAll(".timer-mute-btn").forEach((btn) => {
-        const isCopilot = btn.textContent.includes("Lonceng");
+        const isCopilot = btn.getAttribute("data-timer-variant") === "copilot";
         btn.textContent = isCopilot
           ? (timerState.muted ? "🔕 Lonceng Mati" : "🔔 Lonceng Aktif")
           : (timerState.muted ? "🔕" : "🔔");
@@ -2809,6 +3291,7 @@
     }
 
     function startTimer() {
+      unlockAudioContext();
       if (timerState.alerted) {
         if (timerState.phase === "drive") {
           startRestPhase();
@@ -2845,6 +3328,7 @@
     }
 
     function startRestPhase() {
+      unlockAudioContext();
       if (timerState.intervalId) clearInterval(timerState.intervalId);
       timerState.phase = "rest";
       timerState.startedOnce = true;
@@ -2858,6 +3342,7 @@
     }
 
     function finishRestAndDrive() {
+      unlockAudioContext();
       if (timerState.intervalId) clearInterval(timerState.intervalId);
       timerState.completedStops += 1;
       timerState.lastStopTime = nowClockHHMM();
@@ -2873,6 +3358,7 @@
     }
 
     function snoozeTimer(extraMins = 10) {
+      unlockAudioContext();
       const addSec = extraMins * 60;
       if (timerState.running && timerState.targetEndMs) {
         timerState.remainingSec = computeRemainingFromTarget(timerState.targetEndMs, Date.now()) + addSec;
@@ -2903,8 +3389,10 @@
       ensureTimerInterval();
     }
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && timerState.running) {
-        tickTimerFromClock();
+      if (!document.hidden) {
+        if (timerState.running) tickTimerFromClock();
+        if (state.autoClock) syncPhoneClockIfAuto();
+        syncWakeLockForMode();
       }
     });
 
@@ -2922,7 +3410,10 @@
           snoozeTimer(10);
         } else if (act === "reset") {
           resetTimer();
+        } else if (act === "test-chime") {
+          playGentleChime("timer", true);
         } else if (act === "mute") {
+          unlockAudioContext();
           timerState.muted = !timerState.muted;
           saveTimerState();
           renderTimerUI();
@@ -2931,36 +3422,57 @@
       }
       const gpsBtn = e.target.closest("[data-gps-action]");
       if (gpsBtn) {
-        gpsRuntime.active ? (stopGpsTracking(false), render()) : startGpsTracking();
+        unlockAudioContext();
+        gpsRuntime.active ? (stopGpsTracking(false), renderLiveAndCopilot()) : startGpsTracking();
         return;
       }
       const kmBtn = e.target.closest("[data-km-step]");
       if (kmBtn) {
         const delta = Number(kmBtn.getAttribute("data-km-step"));
-        state.liveKm = Math.min(725, Math.max(0, state.liveKm + delta));
+        state.liveKm = Math.min(745, Math.max(0, state.liveKm + delta));
         saveState();
-        render();
+        renderLiveAndCopilot();
       }
     });
 
     document.getElementById("btnDarkMode").addEventListener("click", () => {
       state.darkMode = !state.darkMode;
       saveState();
-      render();
+      renderThemeAndMode();
     });
 
     document.getElementById("btnCopilotMode").addEventListener("click", () => {
       state.copilotMode = !state.copilotMode;
       saveState();
-      render();
+      renderThemeAndMode();
+      renderLiveAndCopilot();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
     document.getElementById("btnExitCopilot").addEventListener("click", () => {
       state.copilotMode = false;
       saveState();
-      render();
+      renderThemeAndMode();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
+    // Offline indicator + Service Worker registration (relative path for GitHub Pages /roadtrip-rumah/)
+    function syncOfflineIndicator() {
+      const pill = document.getElementById("offlineStatusPill");
+      if (!pill) return;
+      pill.classList.toggle("hidden", navigator.onLine !== false);
+    }
+    window.addEventListener("online", syncOfflineIndicator);
+    window.addEventListener("offline", syncOfflineIndicator);
+    syncOfflineIndicator();
+
+    if ("serviceWorker" in navigator && window.isSecureContext) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    if (window.lucide) window.lucide.createIcons();
     if (state.autoClock) state.liveTime = getCurrentPhoneMins();
     setInterval(syncPhoneClockIfAuto, 15000);
     render();
