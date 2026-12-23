@@ -283,7 +283,7 @@
           <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
           <span>Auto-Pilih Kota Malam</span>
         </button>
-        <button id="btnReset" type="button" class="planning-only-header inline-flex items-center justify-center gap-1.5 min-h-[42px] min-w-[42px] px-2.5 py-2 rounded-xl text-xs font-semibold bg-white border border-stone-200 text-[#2D3436] hover:bg-stone-100 transition cursor-pointer" title="Reset Simulasi" aria-label="Reset Simulasi">
+        <button id="btnReset" type="button" class="planning-only-header inline-flex items-center justify-center gap-1.5 min-h-[42px] min-w-[42px] px-2.5 py-2 rounded-xl text-xs font-semibold bg-white border border-stone-200 text-[#2D3436] hover:bg-stone-100 transition cursor-pointer" title="Reset Pengaturan" aria-label="Reset Pengaturan">
           <i data-lucide="rotate-ccw" class="w-4 h-4 shrink-0"></i>
           <span class="hidden sm:inline">Reset</span>
         </button>
@@ -462,22 +462,20 @@
 
       <!-- TOP DASHBOARD (Pertanyaan Pertama: Belum Jalan vs Sudah Di Jalan + KPI + Timer/Darurat) -->
       <section id="topDashboard" class="space-y-2.5 sm:space-y-4">
-        <!-- STATUS PERJALANAN (Gate Utama: Belum Jalan vs Sudah Di Jalan) -->
-        <div id="tripStatusGate" class="panel rounded-2xl p-3 sm:p-3.5 bg-gradient-to-br from-[#F4F8F5] via-white to-[#FAF6F0] border border-[#5E836B]/30 space-y-2">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="text-xs font-extrabold text-[#2D3436]">🚦 Status Perjalanan Sekarang: Sudah di jalan atau belum?</span>
-            <span id="tripStatusSub" class="text-[11px] font-semibold text-[#5F6B6E]">Mode Rencana · Atur jadwal sebelum berangkat</span>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="btnPhasePreTrip" data-trip-phase="pretrip" aria-pressed="true" class="trip-phase-btn min-h-[46px] px-3 py-2 rounded-xl border border-[#5E836B] bg-[#5E836B] text-white text-left transition cursor-pointer shadow-sm">
-              <span class="block text-xs font-extrabold leading-tight">🏠 Belum Jalan</span>
-              <span class="block text-[10px] sm:text-[11px] opacity-90 leading-tight mt-0.5 truncate">Rencanakan jam, nap &amp; hotel</span>
-            </button>
-            <button type="button" id="btnPhaseOnRoad" data-trip-phase="onroad" aria-pressed="false" class="trip-phase-btn min-h-[46px] px-3 py-2 rounded-xl border border-stone-200 bg-white hover:bg-[#EBF2ED] text-[#2D3436] text-left transition cursor-pointer">
-              <span class="block text-xs font-extrabold leading-tight">🚗 Sudah Di Jalan</span>
-              <span class="block text-[10px] sm:text-[11px] text-[#5F6B6E] leading-tight mt-0.5 truncate">Pantau KM, GPS HP &amp; ETA live</span>
-            </button>
-          </div>
+        <!-- STATUS PERJALANAN (1 Baris Ringkas Anti-Terklik · Ketuk untuk buka Pop-up Setup) -->
+        <div id="tripStatusGate" class="panel rounded-2xl px-3 py-2.5 sm:px-4 sm:py-3 bg-gradient-to-r from-[#F4F8F5] via-white to-[#FAF6F0] border border-[#5E836B]/30">
+          <button type="button" id="btnOpenSetupModal" aria-haspopup="dialog" aria-controls="setupModal" class="w-full flex items-center justify-between gap-2.5 text-left cursor-pointer group">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span id="tripStatusPill" class="text-xs sm:text-sm font-extrabold text-[#2D3436] leading-tight">🏠 Mode Rencana (Belum Jalan)</span>
+                <span id="tripStatusAutoTag" class="hidden text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0">Auto</span>
+              </div>
+              <p id="tripStatusSub" class="text-[11px] font-medium text-[#5F6B6E] truncate mt-0.5">Berangkat 08:00 · Salatiga · Ketuk untuk ubah status atau rencana</p>
+            </div>
+            <span class="min-h-[34px] inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#EBF2ED] group-hover:bg-[#5E836B] text-[#43644F] group-hover:text-white text-[11px] font-extrabold transition shrink-0">
+              <span>⚙ Ubah ▾</span>
+            </span>
+          </button>
         </div>
 
         <!-- KPI Strip -->
@@ -601,21 +599,17 @@
         </div>
       </section>
 
-      <!-- STICKY ADAPTIVE 4-TAB BAR (Belum Jalan: Atur·Jadwal·Hotel·Tol/RA | Sudah Di Jalan: Di Jalan·Jadwal·Hotel·Tol/RA) -->
+      <!-- STICKY 4-TAB BAR TERPADU (Pantau · Jadwal · Hotel · Tol/RA) -->
       <nav id="mainTabBar" aria-label="Menu Utama Perencanaan" class="sticky top-[61px] z-20 -mx-3 sm:-mx-6 px-3 sm:px-6 py-2 bg-[#FAF6F0]/95 backdrop-blur-md border-y border-stone-200/80">
         <div class="max-w-7xl mx-auto space-y-1.5">
           <div class="flex items-center justify-between gap-2 text-[11px] lg:hidden">
             <span id="mobileMiniEtaNight" class="font-extrabold text-[#2D3436] truncate">Malam 1: 19:55 · Salatiga</span>
             <span id="mobileMiniEtaGresik" class="font-extrabold text-[#43644F] shrink-0">Gresik: 14:15</span>
           </div>
-          <div id="mainTabList" role="tablist" aria-label="Halaman Perencanaan" class="grid grid-cols-4 gap-1 sm:gap-2">
-            <button type="button" role="tab" data-main-tab="live" aria-selected="false" aria-controls="tabPanelLive" class="main-tab-btn hidden min-h-[44px] inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-2.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-white border border-stone-200 text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer leading-tight">
-              <span class="text-sm sm:text-xs leading-none">🚗</span>
-              <span class="inline-flex items-center gap-1"><span>Di Jalan</span><span id="tabLiveActiveDot" class="hidden w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span></span>
-            </button>
-            <button type="button" role="tab" data-main-tab="atur" aria-selected="true" aria-controls="tabPanelAtur" class="main-tab-btn min-h-[44px] inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-2.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-extrabold bg-[#5E836B] text-white shadow-sm transition cursor-pointer leading-tight">
-              <span class="text-sm sm:text-xs leading-none">🎛</span>
-              <span>Atur</span>
+          <div id="mainTabList" role="tablist" aria-label="Halaman Utama" class="grid grid-cols-4 gap-1 sm:gap-2">
+            <button type="button" role="tab" data-main-tab="live" aria-selected="true" aria-controls="tabPanelLive" class="main-tab-btn min-h-[44px] inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-2.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-extrabold bg-[#5E836B] text-white shadow-sm transition cursor-pointer leading-tight">
+              <span class="text-sm sm:text-xs leading-none">📍</span>
+              <span class="inline-flex items-center gap-1"><span id="tabPantauLabel">Pantau</span><span id="tabLiveActiveDot" class="hidden w-1.5 h-1.5 rounded-full bg-emerald-300 shrink-0"></span></span>
             </button>
             <button type="button" role="tab" data-main-tab="jadwal" aria-selected="false" aria-controls="tabPanelJadwal" class="main-tab-btn min-h-[44px] inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-2.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-white border border-stone-200 text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer leading-tight">
               <span class="text-sm sm:text-xs leading-none">🗓</span>
@@ -633,174 +627,83 @@
         </div>
       </nav>
 
-      <!-- TAB 1: ATUR (4-Step Guided Wizard — Parameter Utama Terpisah Jelas dari Opsi Lanjutan) -->
-      <section id="tabPanelAtur" role="tabpanel" data-tab-panel="atur" class="space-y-3.5 sm:space-y-4">
-        <!-- Shortcut Skenario Cepat (Opsional, ringkas di atas Wizard) -->
-        <div class="panel rounded-2xl p-3 sm:p-3.5 space-y-2">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="w-6 h-6 rounded-lg bg-[#EBF2ED] text-[#43644F] flex items-center justify-center shrink-0">
-                <i data-lucide="bookmark-check" class="w-3.5 h-3.5"></i>
-              </span>
-              <span class="text-xs font-extrabold text-[#2D3436]">Jalan Pintas Skenario <span class="font-medium text-[#5F6B6E]">(opsional · isi otomatis)</span></span>
+      <!-- POP-UP SETUP 1x (Status Perjalanan + Wizard 4 Langkah — tampil 1x di awal atau saat ketuk baris status) -->
+      <div id="setupModal" role="dialog" aria-modal="true" aria-labelledby="setupModalTitle" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm p-2.5 sm:p-5 overflow-y-auto">
+        <div class="max-w-3xl mx-auto my-2 sm:my-6 panel rounded-3xl p-4 sm:p-5 border border-[#5E836B]/30 shadow-2xl space-y-3.5 sm:space-y-4">
+          <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-stone-200/80">
+            <div class="min-w-0">
+              <h2 id="setupModalTitle" class="text-sm sm:text-base font-extrabold text-[#2D3436]">🧭 Setup Perjalanan (Isi 1x)</h2>
+              <p class="text-[11px] text-[#5F6B6E]">Atur sekali di awal — halaman utama tetap bersih dan aman dari salah klik</p>
             </div>
-            <button type="button" id="btnQuickJumpJadwal" class="hidden min-h-[32px] px-2.5 py-1 rounded-lg bg-[#EBF2ED] hover:bg-[#5E836B] text-[#43644F] hover:text-white text-[11px] font-bold transition cursor-pointer">
-              🗓 Lihat Jadwal →
+            <button type="button" id="btnCloseSetupModal" class="min-h-[36px] px-3 py-1.5 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer shrink-0">
+              ✕ Tutup
             </button>
           </div>
-          <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5 sm:gap-2">
-            <button type="button" data-plan="planA" class="plan-btn min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold border border-stone-200 bg-white hover:bg-[#EBF2ED] text-[#2D3436] transition cursor-pointer text-left sm:text-center truncate">Plan A · Salatiga</button>
-            <button type="button" data-plan="planB" class="plan-btn min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold border border-stone-200 bg-white hover:bg-[#EBF2ED] text-[#2D3436] transition cursor-pointer text-left sm:text-center truncate">Plan B · Semarang</button>
-            <button type="button" data-plan="planC" class="plan-btn min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold border border-stone-200 bg-white hover:bg-[#F9ECE7] text-[#2D3436] transition cursor-pointer text-left sm:text-center truncate">Plan C · Pekalongan</button>
-            <button type="button" data-plan="planD" class="plan-btn min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold border border-stone-200 bg-white hover:bg-[#F9ECE7] text-[#2D3436] transition cursor-pointer text-left sm:text-center truncate">Plan D · KM 379A</button>
-            <button id="btnLoadCustomPlan" type="button" data-plan="custom" class="plan-btn hidden col-span-2 sm:col-span-1 min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold border border-[#5E836B] bg-[#EBF2ED] text-[#43644F] transition cursor-pointer">★ Skenario Saya</button>
-          </div>
-        </div>
 
-        <!-- WIZARD CONTAINER -->
-        <div id="aturWizardCard" class="panel rounded-3xl p-4 sm:p-6 space-y-4">
-          <!-- Stepper Header -->
-          <div class="space-y-2.5 pb-3 border-b border-stone-200/70">
+          <!-- Pilihan Status Perjalanan (Aman di dalam Pop-up) -->
+          <div class="rounded-2xl bg-[#FAF6F0] border border-stone-200/80 p-3 space-y-2">
+            <span class="block text-xs font-extrabold text-[#2D3436]">🚦 Status Sekarang: Sudah di jalan atau masih persiapan?</span>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="btnPhasePreTrip" data-trip-phase="pretrip" aria-pressed="true" class="trip-phase-btn min-h-[46px] px-3 py-2 rounded-xl border border-[#5E836B] bg-[#5E836B] text-white text-left transition cursor-pointer shadow-sm">
+                <span class="block text-xs font-extrabold leading-tight">🏠 Belum Jalan</span>
+                <span class="block text-[10px] sm:text-[11px] opacity-90 leading-tight mt-0.5 truncate">Rencanakan jam, nap &amp; hotel</span>
+              </button>
+              <button type="button" id="btnPhaseOnRoad" data-trip-phase="onroad" aria-pressed="false" class="trip-phase-btn min-h-[46px] px-3 py-2 rounded-xl border border-stone-200 bg-white hover:bg-[#EBF2ED] text-[#2D3436] text-left transition cursor-pointer">
+                <span class="block text-xs font-extrabold leading-tight">🚗 Sudah Di Jalan</span>
+                <span class="block text-[10px] sm:text-[11px] text-[#5F6B6E] leading-tight mt-0.5 truncate">Langsung pantau GPS &amp; ETA live</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- WIZARD 4 LANGKAH (Langsung Fokus ke Parameter Utama) -->
+          <div id="setupWizardBody" class="space-y-3.5">
+        <!-- WIZARD CONTAINER (2 Langkah Ringkas — Hanya Preferensi Pribadi; Jam/Tanggal/Lokasi Otomatis) -->
+        <div id="aturWizardCard" class="panel rounded-3xl p-4 sm:p-5 space-y-4">
+          <!-- Info Auto-Deteksi Kondisi (Read-Only) -->
+          <div class="rounded-2xl bg-[#EBF2ED]/65 border border-[#5E836B]/25 px-3 py-2 flex items-center justify-between gap-2 flex-wrap text-[11px]">
+            <span class="font-bold text-[#43644F]">✨ Deteksi Otomatis Aktif</span>
+            <span id="wizardAutoContext" class="font-extrabold text-[#2D3436] tabular-nums">⏱ <span id="valDepart1">08:00 WIB</span> · <span id="valWizardDate">Otomatis HP</span></span>
+          </div>
+
+          <!-- Stepper Header (2 Langkah) -->
+          <div class="space-y-2 pb-3 border-b border-stone-200/70">
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <div class="flex items-center gap-2">
-                <span id="wizardStepPill" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#EBF2ED] text-[#43644F]">Langkah 1 dari 4</span>
-                <span class="text-[11px] font-semibold text-[#5F6B6E]">Atur parameter utama bertahap</span>
+                <span id="wizardStepPill" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#EBF2ED] text-[#43644F]">Langkah 1 dari 2</span>
+                <span class="text-[11px] font-semibold text-[#5F6B6E]">Atur preferensi keluarga</span>
               </div>
-              <span id="wizardStepTitleMini" class="text-xs font-extrabold text-[#2D3436]">Berangkat &amp; Macet</span>
+              <span id="wizardStepTitleMini" class="text-xs font-extrabold text-[#2D3436]">Istirahat &amp; Nap</span>
             </div>
 
-            <div id="wizardStepper" role="tablist" aria-label="Langkah Wizard Pengaturan" class="grid grid-cols-4 gap-1.5 sm:gap-2">
-              <button type="button" role="tab" data-wizard-step="1" aria-selected="true" class="wizard-step-btn min-h-[42px] px-2 py-1.5 rounded-xl text-left border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer">
-                <span class="block text-[10px] font-bold opacity-85">1. Hari 1</span>
-                <span class="block text-[11px] sm:text-xs font-extrabold truncate">Berangkat</span>
+            <div id="wizardStepper" role="tablist" aria-label="Langkah Wizard Pengaturan" class="grid grid-cols-2 gap-2">
+              <button type="button" role="tab" data-wizard-step="1" aria-selected="true" class="wizard-step-btn min-h-[42px] px-3 py-1.5 rounded-xl text-left border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer">
+                <span class="block text-[10px] font-bold opacity-90">1. Bumil &amp; Balita</span>
+                <span class="block text-xs font-extrabold truncate">Istirahat &amp; Nap KM 379A</span>
               </button>
-              <button type="button" role="tab" data-wizard-step="2" aria-selected="false" class="wizard-step-btn min-h-[42px] px-2 py-1.5 rounded-xl text-left border border-stone-200 bg-[#FAF6F0] text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer">
-                <span class="block text-[10px] font-bold text-[#5F6B6E]">2. Bumil</span>
-                <span class="block text-[11px] sm:text-xs font-extrabold truncate">Istirahat</span>
-              </button>
-              <button type="button" role="tab" data-wizard-step="3" aria-selected="false" class="wizard-step-btn min-h-[42px] px-2 py-1.5 rounded-xl text-left border border-stone-200 bg-[#FAF6F0] text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer">
-                <span class="block text-[10px] font-bold text-[#5F6B6E]">3. Malam 1</span>
-                <span class="block text-[11px] sm:text-xs font-extrabold truncate">Kota Inap</span>
-              </button>
-              <button type="button" role="tab" data-wizard-step="4" aria-selected="false" class="wizard-step-btn min-h-[42px] px-2 py-1.5 rounded-xl text-left border border-stone-200 bg-[#FAF6F0] text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer">
-                <span class="block text-[10px] font-bold text-[#5F6B6E]">4. Selesai</span>
-                <span class="block text-[11px] sm:text-xs font-extrabold truncate">Hari 2</span>
+              <button type="button" role="tab" data-wizard-step="2" aria-selected="false" class="wizard-step-btn min-h-[42px] px-3 py-1.5 rounded-xl text-left border border-stone-200 bg-[#FAF6F0] text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer">
+                <span class="block text-[10px] font-bold text-[#5F6B6E]">2. Tujuan Malam 1</span>
+                <span class="block text-xs font-extrabold truncate">Kota Hotel &amp; Selesai</span>
               </button>
             </div>
 
             <div class="h-1.5 w-full rounded-full bg-stone-200/80 overflow-hidden">
-              <div id="wizardProgressBar" class="h-full bg-[#5E836B] rounded-full transition-all duration-200" style="width: 25%"></div>
+              <div id="wizardProgressBar" class="h-full bg-[#5E836B] rounded-full transition-all duration-200" style="width: 50%"></div>
             </div>
           </div>
 
-          <!-- WIZARD STEP 1: Berangkat & Lalu Lintas -->
+          <!-- WIZARD STEP 1: Istirahat Bumil & Tidur Siang Batang -->
           <div data-wizard-panel="1" class="space-y-4">
-            <div class="flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-xl bg-[#EBF2ED] text-[#43644F] flex items-center justify-center shrink-0">
-                <i data-lucide="clock" class="w-4 h-4"></i>
-              </span>
-              <div>
-                <h2 class="text-sm sm:text-base font-extrabold text-[#2D3436]">Langkah 1 · Jam Berangkat &amp; Lalu Lintas (Kam, 24 Des)</h2>
-                <p class="text-xs text-[#5F6B6E]">Parameter utama: tentukan jam keluar dari Woodland Park Residence &amp; perkiraan padatnya tol</p>
-              </div>
-            </div>
-
-            <!-- Slot Smart Detect saat Belum Jalan (dipindah otomatis ke tab Di Jalan saat Sudah Di Jalan) -->
-            <div id="smartDetectSlotPreTrip">
-              <div id="smartDetectPanel" class="panel rounded-2xl p-3 sm:p-3.5 bg-[#EBF2ED]/55 border border-[#5E836B]/30 space-y-2.5">
-                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-                  <div class="flex items-start sm:items-center gap-2 min-w-0 flex-1">
-                    <span class="w-7 h-7 rounded-xl bg-[#EBF2ED] text-[#43644F] flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
-                      <i data-lucide="sparkles" class="w-4 h-4"></i>
-                    </span>
-                    <div class="min-w-0 flex-1">
-                      <div class="flex items-center gap-1.5 flex-wrap">
-                        <span id="smartDetectTitle" class="text-xs font-extrabold text-[#2D3436] leading-snug">Bantuan Cepat · Deteksi Jam &amp; GPS</span>
-                        <span id="smartDetectAppliedBadge" class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">✓ Diterapkan</span>
-                      </div>
-                      <p id="smartDetectSummary" class="text-[11px] text-[#5F6B6E] leading-snug line-clamp-2 sm:truncate">Cek jam aktual &amp; lokasi HP untuk usulan pengaturan otomatis</p>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-1.5 shrink-0 w-full sm:w-auto">
-                    <button id="btnRunSmartDetect" type="button" class="flex-1 sm:flex-none min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-xs font-bold transition cursor-pointer">
-                      📍 Deteksi Jam &amp; GPS
-                    </button>
-                    <button id="btnToggleSmartCard" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-white hover:bg-stone-100 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer shrink-0">
-                      Lihat Usulan
-                    </button>
-                  </div>
-                </div>
-                <div id="smartDetectBody" class="hidden pt-2.5 border-t border-stone-200/80 space-y-2.5">
-                  <p id="smartDetectContext" class="text-xs font-semibold text-[#2D3436] leading-snug"></p>
-                  <div id="smartDetectChips" class="flex flex-wrap gap-1.5"></div>
-                  <p id="smartDetectReason" class="text-[11px] text-[#5F6B6E] leading-relaxed"></p>
-                  <div class="flex items-center gap-2 flex-wrap pt-0.5">
-                    <button id="btnApplySmartDetect" type="button" class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-xs font-extrabold transition cursor-pointer shadow-sm">
-                      ✨ Terapkan Usulan Pengaturan
-                    </button>
-                    <button id="btnDismissSmartDetect" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-white hover:bg-stone-100 border border-stone-200 text-xs font-bold text-[#5F6B6E] transition cursor-pointer">
-                      Nanti Saja
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="rounded-2xl bg-[#FAF6F0] border border-stone-200/80 p-3.5 sm:p-4 space-y-2.5">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span class="text-xs font-bold text-[#2D3436]">Jam Berangkat Hari 1</span>
-                <span id="valDepart1" class="text-lg font-extrabold text-[#43644F] tabular-nums">08:00 WIB</span>
-              </div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#5F6B6E]">
-                  <span>Jam tepat:</span>
-                  <input id="inputDepart1Time" type="time" value="08:00" aria-label="Pilih jam berangkat tepat Hari 1" class="min-h-[38px] px-2.5 py-1 rounded-xl bg-white border border-stone-200 text-xs font-bold text-[#2D3436] tabular-nums" />
-                </label>
-                <button id="btnDepart1Now" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#EBF2ED] hover:bg-[#5E836B] text-[#43644F] hover:text-white text-xs font-bold transition cursor-pointer">
-                  ⏱ Jam Sekarang
-                </button>
-              </div>
-              <p id="depart1ExactNote" class="hidden text-[11px] font-semibold text-[#43644F] bg-[#EBF2ED]/70 rounded-lg px-2.5 py-1"></p>
-              <input id="sliderDepart1" type="range" min="240" max="900" step="15" value="480" class="w-full cursor-pointer" />
-              <div class="flex justify-between text-[11px] text-[#5F6B6E]">
-                <span>04:00</span>
-                <span>07:00</span>
-                <span>10:00</span>
-                <span>12:00</span>
-                <span>15:00</span>
-              </div>
-              <div class="grid grid-cols-5 gap-1.5 pt-1">
-                <button type="button" data-preset-d1="300" class="preset-btn min-h-[40px] px-2 py-2 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-stone-200 transition cursor-pointer">05:00</button>
-                <button type="button" data-preset-d1="390" class="preset-btn min-h-[40px] px-2 py-2 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-stone-200 transition cursor-pointer">06:30</button>
-                <button type="button" data-preset-d1="480" class="preset-btn min-h-[40px] px-2 py-2 rounded-xl text-xs font-semibold bg-[#5E836B] text-white transition cursor-pointer">08:00</button>
-                <button type="button" data-preset-d1="540" class="preset-btn min-h-[40px] px-2 py-2 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-stone-200 transition cursor-pointer">09:00</button>
-                <button type="button" data-preset-d1="600" class="preset-btn min-h-[40px] px-2 py-2 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-stone-200 transition cursor-pointer">10:00</button>
-              </div>
-            </div>
-
-            <div class="rounded-2xl bg-[#FAF6F0] border border-stone-200/80 p-3.5 sm:p-4 space-y-2.5">
-              <p class="text-xs font-bold text-[#2D3436]">Estimasi Kondisi Lalu Lintas Nataru</p>
-              <div class="grid grid-cols-3 gap-2">
-                <button type="button" data-traffic="1.0" class="traffic-btn min-h-[44px] py-2 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white hover:bg-stone-50 transition cursor-pointer">Lancar (0%)</button>
-                <button type="button" data-traffic="1.2" class="traffic-btn min-h-[44px] py-2 px-2 rounded-xl text-xs font-semibold border border-[#5E836B] bg-[#EBF2ED] text-[#43644F] transition cursor-pointer">Padat (+20%)</button>
-                <button type="button" data-traffic="1.35" class="traffic-btn min-h-[44px] py-2 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white hover:bg-stone-50 transition cursor-pointer">Macet (+35%)</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- WIZARD STEP 2: Istirahat Bumil & Tidur Siang Batang -->
-          <div data-wizard-panel="2" class="hidden space-y-4">
             <div class="flex items-center gap-2.5">
               <span class="w-8 h-8 rounded-xl bg-[#F9ECE7] text-[#C97B63] flex items-center justify-center shrink-0">
                 <i data-lucide="footprints" class="w-4 h-4"></i>
               </span>
               <div>
-                <h2 class="text-sm sm:text-base font-extrabold text-[#2D3436]">Langkah 2 · Istirahat Bumil &amp; Tidur Siang Batang</h2>
-                <p class="text-xs text-[#5F6B6E]">Parameter utama: atur seberapa sering berhenti peregangan &amp; apakah tidur siang di KM 379A</p>
+                <h2 class="text-sm sm:text-base font-extrabold text-[#2D3436]">Langkah 1 · Istirahat Bumil &amp; Tidur Siang Batang</h2>
+                <p class="text-xs text-[#5F6B6E]">Pilih jeda berhenti peregangan &amp; apakah tidur siang di Swiss-Belexpress KM 379A</p>
               </div>
             </div>
 
-            <!-- Primary: Jeda Pit-Stop Bumil -->
+            <!-- Primary: Jeda Pit-Stop Bumil (Tombol Cepat, Tanpa Slider) -->
             <div class="rounded-2xl bg-[#EBF2ED]/60 border border-[#5E836B]/25 p-3.5 sm:p-4 space-y-2.5">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <span class="text-xs font-bold text-[#2D3436] flex items-center gap-1.5">
@@ -809,26 +712,19 @@
                 </span>
                 <span id="valBumilPitSummary" class="text-xs font-bold text-[#43644F]">Tiap 30 mnt · 10 mnt</span>
               </div>
-              <div>
-                <div class="flex items-center justify-between text-xs text-[#5F6B6E] mb-1">
-                  <span>Berhenti peregangan &amp; toilet tiap:</span>
-                  <span id="valIntervalSlider" class="font-bold text-[#43644F]">30 mnt</span>
-                </div>
-                <input id="sliderInterval" type="range" min="10" max="120" step="5" value="30" class="w-full cursor-pointer" />
-                <div class="grid grid-cols-3 gap-2 mt-2">
-                  <button type="button" data-interval="10" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white transition cursor-pointer">10 mnt</button>
-                  <button type="button" data-interval="20" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white transition cursor-pointer">20 mnt</button>
-                  <button type="button" data-interval="30" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer">30 mnt</button>
-                  <button type="button" data-interval="60" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white transition cursor-pointer">60 mnt</button>
-                  <button type="button" data-interval="90" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white transition cursor-pointer">90 mnt (Ideal)</button>
-                  <button type="button" data-interval="120" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white transition cursor-pointer">120 mnt</button>
-                </div>
-                <p id="intervalNote" class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mt-2 hidden"></p>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-interval="10" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white transition cursor-pointer">10 mnt</button>
+                <button type="button" data-interval="20" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white transition cursor-pointer">20 mnt</button>
+                <button type="button" data-interval="30" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer">30 mnt</button>
+                <button type="button" data-interval="60" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white transition cursor-pointer">60 mnt</button>
+                <button type="button" data-interval="90" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white transition cursor-pointer">90 mnt (Ideal)</button>
+                <button type="button" data-interval="120" class="interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white transition cursor-pointer">120 mnt</button>
               </div>
+              <p id="intervalNote" class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 hidden"></p>
             </div>
 
-            <!-- Primary: Tidur Siang Swiss-Belexpress KM 379A -->
-            <div class="rounded-2xl bg-[#FAF6F0] border border-stone-200/80 p-3.5 sm:p-4 space-y-2">
+            <!-- Primary: Tidur Siang Swiss-Belexpress KM 379A (Tombol Durasi Cepat, Tanpa Slider) -->
+            <div class="rounded-2xl bg-[#FAF6F0] border border-stone-200/80 p-3.5 sm:p-4 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <label class="inline-flex items-center gap-2.5 min-h-[38px] text-xs font-bold text-[#2D3436] cursor-pointer">
                   <input id="toggleNap" type="checkbox" checked class="w-5 h-5 accent-[#5E836B] rounded cursor-pointer shrink-0" />
@@ -836,61 +732,54 @@
                 </label>
                 <span id="valNap" class="text-xs font-extrabold text-[#43644F] shrink-0">3,5 jam</span>
               </div>
-              <input id="sliderNap" type="range" min="120" max="300" step="30" value="210" class="w-full cursor-pointer" />
-              <p id="napBypassNote" class="hidden text-xs font-medium text-[#43644F] bg-[#EBF2ED] rounded-xl px-3 py-2 mt-1.5 leading-snug"></p>
-              <div class="flex justify-between text-[11px] text-[#5F6B6E]">
-                <span>2 jam</span>
-                <span>3 jam</span>
-                <span>3,5 jam</span>
-                <span>4 jam</span>
-                <span>5 jam</span>
+              <div id="wizardNapDurRow" class="grid grid-cols-4 gap-1.5">
+                <button type="button" data-wizard-nap="120" class="wizard-nap-btn min-h-[38px] px-2 py-1.5 rounded-xl text-xs font-bold border border-stone-200 bg-white text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer">2 jam</button>
+                <button type="button" data-wizard-nap="180" class="wizard-nap-btn min-h-[38px] px-2 py-1.5 rounded-xl text-xs font-bold border border-stone-200 bg-white text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer">3 jam</button>
+                <button type="button" data-wizard-nap="210" class="wizard-nap-btn min-h-[38px] px-2 py-1.5 rounded-xl text-xs font-bold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer">3,5 jam</button>
+                <button type="button" data-wizard-nap="240" class="wizard-nap-btn min-h-[38px] px-2 py-1.5 rounded-xl text-xs font-bold border border-stone-200 bg-white text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer">4 jam</button>
               </div>
-              <p id="napStatusHint" class="text-xs text-[#5F6B6E]">Opsional: matikan centang jika ingin <strong>bablas langsung</strong> ke kota menginap malam tanpa tidur siang di Batang.</p>
+              <p id="napBypassNote" class="hidden text-xs font-medium text-[#43644F] bg-[#EBF2ED] rounded-xl px-3 py-2 leading-snug"></p>
+              <p id="napStatusHint" class="text-xs text-[#5F6B6E]">Matikan centang jika ingin <strong>bablas langsung</strong> ke kota menginap malam tanpa tidur siang di Batang.</p>
             </div>
 
-            <!-- Collapsible Advanced Options for Step 2 -->
+            <!-- Collapsible Advanced Options (Bungkus Makan Siang) -->
             <details id="wizardStep2Advanced" class="rounded-2xl bg-white border border-stone-200/90 p-3.5">
               <summary class="flex items-center justify-between gap-2 text-xs font-extrabold text-[#5F6B6E] cursor-pointer list-none select-none min-h-[32px]">
                 <span class="inline-flex items-center gap-1.5">
                   <i data-lucide="utensils" class="w-3.5 h-3.5 text-[#C97B63]"></i>
-                  <span>Opsi Lanjutan · Durasi Pit-Stop &amp; Bungkus Makan Siang (~10:30)</span>
+                  <span>Opsi Tambahan · Bungkus Makan Siang (~10:30)</span>
                 </span>
                 <span class="text-[11px] font-bold text-[#43644F] shrink-0">Buka / Tutup ▾</span>
               </summary>
-              <div class="pt-3 mt-3 border-t border-stone-200/70 space-y-3">
-                <div class="rounded-xl bg-[#FAF6F0] border border-stone-200/80 p-3">
-                  <div class="flex items-center justify-between text-xs text-[#5F6B6E] mb-1">
-                    <span>Durasi tiap pit-stop toilet &amp; peregangan</span>
-                    <span id="valPitDur" class="font-bold text-[#43644F]">10 mnt</span>
-                  </div>
-                  <input id="sliderPitDur" type="range" min="5" max="25" step="5" value="10" class="w-full cursor-pointer" />
+              <div class="pt-3 mt-3 border-t border-stone-200/70 space-y-2.5">
+                <label class="inline-flex items-center gap-2.5 min-h-[36px] text-xs font-bold text-[#2D3436] cursor-pointer">
+                  <input id="toggleBungkus" type="checkbox" checked class="w-5 h-5 accent-[#5E836B] rounded cursor-pointer shrink-0" />
+                  <span>Bungkus Makan Siang Hari 1 (~10:30 WIB)</span>
+                </label>
+                <div id="smartBungkusHint" class="text-xs text-[#43644F] bg-[#EBF2ED] rounded-xl p-2.5 leading-relaxed"></div>
+                <label class="inline-flex items-center gap-2.5 min-h-[36px] text-xs font-semibold text-[#43644F] cursor-pointer">
+                  <input id="toggleBungkus2" type="checkbox" checked class="w-5 h-5 accent-[#5E836B] rounded cursor-pointer shrink-0" />
+                  <span>Bungkus Makan Siang Hari 2 (~10:30 WIB)</span>
+                </label>
+                <div id="bungkus2ModeWrap" class="grid grid-cols-2 gap-2">
+                  <button type="button" data-bungkus2-mode="auto" class="bungkus2-mode-btn min-h-[38px] py-1.5 px-2.5 rounded-xl text-xs font-semibold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer">Rest Area Tol (Auto)</button>
+                  <button type="button" id="btnBungkus2City" data-bungkus2-mode="city" class="bungkus2-mode-btn min-h-[38px] py-1.5 px-2.5 rounded-xl text-xs font-semibold border border-stone-200 bg-white text-[#2D3436] transition cursor-pointer">Sejak di Kota Hotel</button>
                 </div>
-
-                <div class="rounded-xl bg-[#FAF6F0] border border-stone-200/80 p-3 space-y-2">
-                  <div class="flex items-center justify-between gap-2">
-                    <label class="inline-flex items-center gap-2.5 min-h-[38px] text-xs font-bold text-[#2D3436] cursor-pointer">
-                      <input id="toggleBungkus" type="checkbox" checked class="w-5 h-5 accent-[#5E836B] rounded cursor-pointer shrink-0" />
-                      <span>Bungkus Makan Siang (~10:30 WIB)</span>
-                    </label>
-                    <span id="valPit1" class="text-xs font-bold text-[#C97B63] shrink-0">30 mnt</span>
-                  </div>
-                  <input id="sliderPit1" type="range" min="15" max="60" step="5" value="30" class="w-full cursor-pointer" />
-                  <div id="smartBungkusHint" class="text-xs text-[#43644F] bg-[#EBF2ED] rounded-xl p-2.5 leading-relaxed"></div>
-                </div>
+                <div id="smartBungkus2Hint" class="text-xs text-[#43644F] bg-[#FAF6F0] border border-[#5E836B]/20 rounded-xl p-2.5 leading-relaxed"></div>
               </div>
             </details>
           </div>
 
-          <!-- WIZARD STEP 3: Pilih Kota Menginap Malam 1 -->
-          <div data-wizard-panel="3" class="hidden space-y-3.5">
+          <!-- WIZARD STEP 2: Pilih Kota Menginap Malam 1 & Ringkasan -->
+          <div data-wizard-panel="2" class="hidden space-y-3.5">
             <div class="flex items-start justify-between gap-2 flex-wrap">
               <div class="flex items-center gap-2.5">
                 <span class="w-8 h-8 rounded-xl bg-[#EBF2ED] text-[#43644F] flex items-center justify-center shrink-0">
                   <i data-lucide="map-pin" class="w-4 h-4"></i>
                 </span>
                 <div>
-                  <h2 class="text-sm sm:text-base font-extrabold text-[#2D3436]">Langkah 3 · Pilih Kota Menginap Malam 1</h2>
-                  <p class="text-xs text-[#5F6B6E]">Parameter utama: bandingkan estimasi tiba tiap kota agar tiba nyaman ≤20:30 WIB</p>
+                  <h2 class="text-sm sm:text-base font-extrabold text-[#2D3436]">Langkah 2 · Pilih Kota Menginap Malam 1</h2>
+                  <p class="text-xs text-[#5F6B6E]">Bandingkan estimasi tiba tiap kota berdasarkan jam HP sekarang</p>
                 </div>
               </div>
               <div class="flex items-center gap-1.5">
@@ -902,88 +791,12 @@
             </div>
 
             <div id="cityCards" class="grid grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
-          </div>
 
-          <!-- WIZARD STEP 4: Check-out Hari 2 & Ringkasan Pengaturan -->
-          <div data-wizard-panel="4" class="hidden space-y-4">
-            <div class="flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-xl bg-[#EBF2ED] text-[#43644F] flex items-center justify-center shrink-0">
-                <i data-lucide="sunrise" class="w-4 h-4"></i>
-              </span>
-              <div>
-                <h2 class="text-sm sm:text-base font-extrabold text-[#2D3436]">Langkah 4 · Jam Check-out Hari 2 &amp; Ringkasan (Jum, 25 Des)</h2>
-                <p class="text-xs text-[#5F6B6E]">Parameter utama: atur jam berangkat dari hotel menuju Gresik, lalu cek ringkasan akhir</p>
-              </div>
-            </div>
-
-            <!-- Primary: Jam Check-out Hari 2 -->
-            <div class="rounded-2xl bg-[#FAF6F0] border border-stone-200/80 p-3.5 sm:p-4 space-y-2.5">
+            <!-- Ringkasan Hasil Pengaturan -->
+            <div class="rounded-2xl bg-[#EBF2ED]/60 border border-[#5E836B]/30 p-3.5 space-y-2.5">
               <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span class="text-xs font-bold text-[#2D3436]">Berangkat dari Hotel Malam 1</span>
-                <span id="valDepart2" class="text-lg font-extrabold text-[#43644F] tabular-nums">09:30 WIB</span>
-              </div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#5F6B6E]">
-                  <span>Jam tepat:</span>
-                  <input id="inputDepart2Time" type="time" value="09:30" aria-label="Pilih jam check-out tepat Hari 2" class="min-h-[38px] px-2.5 py-1 rounded-xl bg-white border border-stone-200 text-xs font-bold text-[#2D3436] tabular-nums" />
-                </label>
-                <button id="btnDepart2Now" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#EBF2ED] hover:bg-[#5E836B] text-[#43644F] hover:text-white text-xs font-bold transition cursor-pointer">
-                  ⏱ Jam Sekarang
-                </button>
-              </div>
-              <p id="depart2ExactNote" class="hidden text-[11px] font-semibold text-[#43644F] bg-[#EBF2ED]/70 rounded-lg px-2.5 py-1"></p>
-              <input id="sliderDepart2" type="range" min="360" max="840" step="15" value="570" class="w-full cursor-pointer" />
-              <div class="flex justify-between text-[11px] text-[#5F6B6E]">
-                <span>06:00</span>
-                <span>09:30</span>
-                <span>12:00</span>
-                <span>14:00</span>
-              </div>
-            </div>
-
-            <!-- Collapsible Advanced Options for Step 4 -->
-            <details id="wizardStep4Advanced" class="rounded-2xl bg-white border border-stone-200/90 p-3.5">
-              <summary class="flex items-center justify-between gap-2 text-xs font-extrabold text-[#5F6B6E] cursor-pointer list-none select-none min-h-[32px]">
-                <span>⚙️ Opsi Lanjutan Hari 2 · Pola Pit-Stop &amp; Bungkus (~10:30)</span>
-                <span class="text-[11px] font-bold text-[#43644F] shrink-0">Buka / Tutup ▾</span>
-              </summary>
-              <div class="pt-3 mt-3 border-t border-stone-200/70 space-y-2.5">
-                <div class="rounded-xl bg-[#EBF2ED]/60 border border-[#5E836B]/25 p-3 space-y-2">
-                  <div class="flex items-center justify-between gap-2 flex-wrap">
-                    <label class="inline-flex items-center gap-2.5 min-h-[36px] text-xs font-bold text-[#2D3436] cursor-pointer">
-                      <input id="toggleSyncPit2" type="checkbox" checked class="w-5 h-5 accent-[#5E836B] rounded cursor-pointer shrink-0" />
-                      <span>Pola Pit-stop Hari 2 sama dengan Hari 1</span>
-                    </label>
-                    <span id="valPit2Summary" class="text-xs font-bold text-[#43644F]"></span>
-                  </div>
-                  <label class="inline-flex items-center gap-2.5 min-h-[36px] text-xs font-semibold text-[#43644F] cursor-pointer">
-                    <input id="toggleBungkus2" type="checkbox" checked class="w-5 h-5 accent-[#5E836B] rounded cursor-pointer shrink-0" />
-                    <span>Ikut strategi bungkus makan siang Hari 2 (~10:30 WIB)</span>
-                  </label>
-                  <div id="bungkus2ModeWrap" class="grid grid-cols-2 gap-2 pt-0.5">
-                    <button type="button" data-bungkus2-mode="auto" class="bungkus2-mode-btn min-h-[42px] py-2 px-2.5 rounded-xl text-xs font-semibold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer">Rest Area Tol (Auto)</button>
-                    <button type="button" id="btnBungkus2City" data-bungkus2-mode="city" class="bungkus2-mode-btn min-h-[42px] py-2 px-2.5 rounded-xl text-xs font-semibold border border-stone-200 bg-white text-[#2D3436] transition cursor-pointer">Sejak di Kota Hotel</button>
-                  </div>
-                  <div id="smartBungkus2Hint" class="text-xs text-[#43644F] bg-white/90 border border-[#5E836B]/20 rounded-xl p-2.5 leading-relaxed mt-1"></div>
-                </div>
-                <div id="manualPit2Wrap" class="hidden">
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="text-xs text-[#5F6B6E]">Override Total Pit-stop Hari 2 (Manual)</span>
-                    <span id="valPit2" class="text-xs font-bold text-[#C97B63]">30 mnt</span>
-                  </div>
-                  <input id="sliderPit2" type="range" min="15" max="90" step="15" value="30" class="w-full cursor-pointer" />
-                </div>
-              </div>
-            </details>
-
-            <!-- Ringkasan Hasil Pengaturan + Simpan Skenario -->
-            <div class="rounded-2xl bg-[#EBF2ED]/60 border border-[#5E836B]/30 p-3.5 sm:p-4 space-y-3">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span class="text-xs font-extrabold text-[#2D3436]">📋 Ringkasan Pengaturan Anda</span>
-                <button id="btnSaveCustomPlan" type="button" class="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-stone-100 border border-stone-200 text-xs font-bold text-[#43644F] transition cursor-pointer">
-                  <i data-lucide="save" class="w-3.5 h-3.5"></i>
-                  <span id="saveCustomLabel">Simpan Skenario Saya</span>
-                </button>
+                <span class="text-xs font-extrabold text-[#2D3436]">📋 Ringkasan Rencana Anda</span>
+                <span class="text-[11px] font-semibold text-[#43644F]">Otomatis tersimpan</span>
               </div>
               <div id="wizardSummaryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
             </div>
@@ -994,26 +807,56 @@
             <button id="btnWizardPrev" type="button" class="min-h-[42px] px-3.5 py-2 rounded-xl bg-[#FAF6F0] hover:bg-stone-200/70 border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed" disabled>
               ← Kembali
             </button>
-            <span id="wizardFooterProgress" class="text-[11px] font-bold text-[#5F6B6E]">Langkah 1 / 4</span>
+            <span id="wizardFooterProgress" class="text-[11px] font-bold text-[#5F6B6E]">Langkah 1 / 2</span>
             <div class="flex items-center gap-2">
               <button id="btnWizardNext" type="button" class="min-h-[42px] px-4 py-2 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-xs font-extrabold transition cursor-pointer shadow-sm">
-                Lanjut: Istirahat →
+                Lanjut: Pilih Kota →
               </button>
               <button id="btnWizardFinish" type="button" class="hidden min-h-[42px] px-4 py-2 rounded-xl bg-[#C97B63] hover:bg-[#B26750] text-white text-xs font-extrabold transition cursor-pointer shadow-sm">
-                🗓 Lihat Jadwal Lengkap →
+                ✓ Simpan &amp; Selesai
               </button>
             </div>
           </div>
         </div>
-      </section>
+          </div><!-- /#setupWizardBody -->
+        </div>
+      </div>
 
-      <!-- TAB 2: DI JALAN (Mode Live GPS, Posisi KM, Jam HP Auto, Radar Rest Area & Penyesuaian Cepat) -->
-      <section id="tabPanelLive" role="tabpanel" data-tab-panel="live" class="hidden space-y-4">
-        <div class="panel rounded-3xl p-4 sm:p-5 border border-[#5E836B]/30 bg-gradient-to-br from-[#F4F8F5] to-white space-y-3.5">
+      <!-- TAB 1: PANTAU (Terpadu: Ringkasan Rencana saat Belum Jalan <-> Pantauan Live GPS & Radar saat Sudah Di Jalan) -->
+      <section id="tabPanelLive" role="tabpanel" data-tab-panel="live" class="space-y-4">
+        <!-- Kartu Ringkasan Rencana (tampil saat Belum Jalan) -->
+        <div id="preTripOverviewCard" class="panel rounded-3xl p-4 sm:p-5 border border-[#5E836B]/30 bg-gradient-to-br from-[#F4F8F5] via-white to-[#FAF6F0] space-y-3.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="min-w-0 flex-1">
+              <span class="text-sm sm:text-base font-extrabold text-[#2D3436] block leading-tight">📋 Ringkasan Rencana Perjalanan</span>
+              <span class="text-[11px] sm:text-xs text-[#5F6B6E]">Jam otomatis mengikuti waktu HP sekarang · otomatis pindah ke LIVE saat masuk tol</span>
+            </div>
+            <button type="button" id="btnOpenSetupFromOverview" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-white hover:bg-[#EBF2ED] border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer shrink-0">
+              ⚙ Ubah Rencana
+            </button>
+          </div>
+
+          <div id="overviewSummaryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+            <button type="button" id="btnStartTripNow" class="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-xs font-extrabold transition cursor-pointer shadow-sm">
+              🚗 Mulai Jalan Sekarang (Aktifkan LIVE)
+            </button>
+            <button type="button" id="btnCheckoutNowOverview" data-checkout-now="1" class="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#C97B63] hover:bg-[#B26750] text-white text-xs font-extrabold transition cursor-pointer shadow-sm">
+              🏨 Check-out Sekarang (Mulai Hari 2)
+            </button>
+          </div>
+          <button type="button" id="btnOverviewJumpJadwal" class="w-full min-h-[40px] px-4 py-2 rounded-xl bg-white hover:bg-[#EBF2ED] border border-stone-200 text-xs font-bold text-[#2D3436] transition cursor-pointer">
+            🗓 Lihat Jadwal &amp; Rute Google Maps →
+          </button>
+        </div>
+
+        <!-- Kartu Pantauan Live (tampil saat Sudah Di Jalan — 100% Otomatis Jam, Tanggal & GPS) -->
+        <div id="liveActiveCard" class="hidden panel rounded-3xl p-4 sm:p-5 border border-[#5E836B]/30 bg-gradient-to-br from-[#F4F8F5] to-white space-y-3.5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="min-w-0 flex-1">
               <span class="text-sm sm:text-base font-extrabold text-[#2D3436] block leading-tight">🚗 Mode Di Jalan (Pantauan Live)</span>
-              <span class="text-[11px] sm:text-xs text-[#5F6B6E]">Aktif otomatis saat pilih Sudah Di Jalan · Keluar lewat tombol <strong>🏠 Belum Jalan</strong> di atas</span>
+              <span class="text-[11px] sm:text-xs text-[#5F6B6E]">Otomatis membaca jam, tanggal &amp; posisi GPS HP secara real-time</span>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <span id="livePosBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#5E836B] text-white shrink-0">Aktif · KM 166</span>
@@ -1024,58 +867,29 @@
           </div>
 
           <div id="livePosPanel" class="pt-2.5 border-t border-stone-200/70 space-y-3.5">
-            <!-- GPS HP Controls & Status -->
-            <div class="rounded-2xl bg-white border border-[#5E836B]/25 p-3 space-y-2">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div class="flex items-center gap-2 min-w-0 flex-1">
-                  <span id="liveGpsDot" class="w-2.5 h-2.5 rounded-full bg-stone-400 shrink-0"></span>
-                  <span id="liveGpsStatusLabel" class="text-xs font-extrabold text-[#2D3436] leading-snug">GPS HP: Nonaktif (Mode Manual)</span>
-                </div>
-                <button type="button" data-gps-action="toggle" data-gps-variant="live" class="gps-toggle-btn min-h-[40px] px-3 py-1.5 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-xs font-bold transition cursor-pointer shrink-0">
-                  📍 Aktifkan GPS HP
-                </button>
-              </div>
-              <p id="liveGpsMessage" class="hidden text-xs text-[#5F6B6E] leading-snug"></p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <div>
-                <div class="flex items-center justify-between gap-2 text-xs mb-1">
-                  <span class="text-[#5F6B6E] font-medium">Posisi Tol Saat Ini</span>
-                  <span id="valLiveKm" class="font-extrabold text-[#43644F] text-right">KM 166A · Majalengka (Cipali)</span>
-                </div>
-                <input id="sliderLiveKm" type="range" min="0" max="745" step="1" value="166" class="w-full cursor-pointer" />
-                <p id="liveKmLockHint" class="hidden text-[11px] font-semibold text-[#5F6B6E] mt-1">🔒 Terkunci mengikuti GPS HP · Matikan GPS untuk geser KM manual</p>
-                <div class="grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5 mt-2">
-                  <button type="button" data-live-km="57" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 57</button>
-                  <button type="button" data-live-km="102" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 102</button>
-                  <button type="button" data-live-km="166" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 166</button>
-                  <button type="button" data-live-km="207" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 207</button>
-                  <button type="button" data-live-km="287" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 287</button>
-                  <button type="button" data-live-km="379" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 379</button>
-                  <button type="button" data-live-km="456" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 456</button>
-                  <button type="button" data-live-km="575" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 575</button>
-                  <button type="button" data-live-km="725" class="live-km-btn min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white border border-stone-200 hover:bg-[#EBF2ED] text-[#2D3436] cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">KM 725</button>
-                </div>
-              </div>
-
-              <div>
-                <div class="flex items-center justify-between gap-2 text-xs mb-1.5 flex-wrap">
-                  <span class="text-[#5F6B6E] font-medium">Jam Sekarang (WIB)</span>
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span id="valLiveTime" class="font-extrabold text-[#C97B63] tabular-nums">13:00 WIB</span>
-                    <button id="btnSyncLiveNow" type="button" class="hidden min-h-[30px] px-2 py-0.5 rounded-lg bg-[#EBF2ED] hover:bg-[#5E836B] text-[#43644F] hover:text-white text-[11px] font-bold transition cursor-pointer">↻ Samakan Jam HP</button>
+            <!-- Kartu Auto-Deteksi: Posisi GPS Otomatis + Waktu & Tanggal HP -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+              <div class="rounded-2xl bg-white border border-[#5E836B]/25 p-3 space-y-2">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div class="flex items-center gap-2 min-w-0 flex-1">
+                    <span id="liveGpsDot" class="w-2.5 h-2.5 rounded-full bg-stone-400 shrink-0"></span>
+                    <span id="liveGpsStatusLabel" class="text-xs font-extrabold text-[#2D3436] leading-snug">GPS HP: Mencari lokasi...</span>
                   </div>
+                  <button type="button" data-gps-action="toggle" data-gps-variant="live" class="gps-toggle-btn min-h-[36px] px-3 py-1 rounded-xl bg-[#5E836B] hover:bg-[#43644F] text-white text-xs font-bold transition cursor-pointer shrink-0">
+                    📍 Aktifkan GPS HP
+                  </button>
                 </div>
-                <div class="flex items-center justify-between gap-2 rounded-xl bg-white border border-stone-200/80 px-3 py-1.5 mb-2">
-                  <label class="inline-flex items-center gap-2.5 min-h-[32px] text-xs font-bold text-[#2D3436] cursor-pointer flex-1">
-                    <input id="toggleAutoClock" type="checkbox" checked class="w-4 h-4 accent-[#5E836B] rounded cursor-pointer shrink-0" />
-                    <span>Jam HP Auto</span>
-                  </label>
-                  <span id="liveTimeAutoBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#5E836B] text-white shrink-0">🔒 Terkunci</span>
+                <p id="valLiveKm" class="text-sm font-extrabold text-[#43644F]">KM 166A · Dekat Majalengka</p>
+                <p id="liveGpsMessage" class="hidden text-[11px] text-[#5F6B6E] leading-snug"></p>
+              </div>
+
+              <div class="rounded-2xl bg-white border border-stone-200/80 p-3 flex flex-col justify-center gap-1">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-xs font-bold text-[#2D3436]">⏱ Waktu &amp; Hari Aktual</span>
+                  <span id="valLiveDateBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0">● Otomatis HP</span>
                 </div>
-                <input id="sliderLiveTime" type="range" min="0" max="1439" step="1" value="780" class="w-full cursor-pointer" disabled />
-                <p id="liveTimeLockHint" class="text-[11px] font-semibold text-[#5F6B6E] mt-1">🔒 Terkunci abu-abu mengikuti Jam HP · Hilangkan centang Jam HP Auto untuk geser manual</p>
+                <p id="valLiveTime" class="text-2xl font-extrabold text-[#C97B63] tabular-nums leading-tight mt-0.5">13:00 WIB</p>
+                <p id="valLiveStageHint" class="text-[11px] text-[#5F6B6E]">Sinkron otomatis mengikuti jam, tanggal &amp; kecepatan GPS HP.</p>
               </div>
             </div>
 
@@ -1085,10 +899,10 @@
             <!-- Radar Rest Area Berikutnya (Full-Width) -->
             <div id="liveRadarBox" class="rounded-2xl bg-[#EBF2ED]/70 border border-[#5E836B]/30 p-3.5 text-xs space-y-1.5"></div>
 
-            <!-- Kartu Ringkas: Sesuaikan Rencana Di Jalan (Nap, Kota Hotel, Macet & Jeda Bumil) -->
+            <!-- Kartu Ringkas: Preferensi Di Jalan (Nap, Kota Hotel, Jeda Bumil & Check-out Sekarang) -->
             <div id="liveQuickAdjustCard" class="rounded-2xl bg-white border border-stone-200/90 p-3.5 space-y-3 text-xs">
               <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span class="font-extrabold text-[#2D3436]">⚙ Sesuaikan Rencana Di Jalan</span>
+                <span class="font-extrabold text-[#2D3436]">⚙ Preferensi Perjalanan</span>
                 <span class="text-[11px] text-[#5F6B6E]">Langsung update KPI atas &amp; Tab Jadwal</span>
               </div>
 
@@ -1112,29 +926,27 @@
 
               <!-- 2. Pilih Cepat Kota Hotel Malam 1 -->
               <div class="space-y-1.5">
-                <span class="block font-bold text-[#2D3436]">Kota Hotel Malam 1 <span class="font-medium text-[#5F6B6E]">(pilihan tidak berubah diam-diam)</span></span>
+                <span class="block font-bold text-[#2D3436]">Kota Hotel Malam 1 <span class="font-medium text-[#5F6B6E]">(★ = rekomendasi nyaman)</span></span>
                 <div id="liveCityPills" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5"></div>
               </div>
 
-              <!-- 3. Lalu Lintas & Jeda Pit-Stop Bumil -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 border-t border-stone-200/70">
-                <div class="space-y-1.5">
-                  <span class="block font-bold text-[#2D3436]">Estimasi Tol (jika tanpa GPS)</span>
-                  <div class="grid grid-cols-3 gap-1.5">
-                    <button type="button" data-live-traffic="1.0" class="live-traffic-btn min-h-[34px] px-2 py-1 rounded-lg text-[11px] font-bold border border-stone-200 bg-white text-[#2D3436] transition cursor-pointer">Lancar</button>
-                    <button type="button" data-live-traffic="1.2" class="live-traffic-btn min-h-[34px] px-2 py-1 rounded-lg text-[11px] font-bold border border-[#5E836B] bg-[#EBF2ED] text-[#43644F] transition cursor-pointer">Padat</button>
-                    <button type="button" data-live-traffic="1.35" class="live-traffic-btn min-h-[34px] px-2 py-1 rounded-lg text-[11px] font-bold border border-stone-200 bg-white text-[#2D3436] transition cursor-pointer">Macet</button>
-                  </div>
+              <!-- 3. Jeda Pit-Stop Bumil -->
+              <div class="space-y-1.5 pt-1 border-t border-stone-200/70">
+                <span class="block font-bold text-[#2D3436]">Jeda Pit-Stop Bumil</span>
+                <div class="grid grid-cols-4 gap-1.5">
+                  <button type="button" data-live-interval="20" class="live-interval-btn min-h-[34px] px-1.5 py-1 rounded-lg text-[11px] font-bold border border-stone-200 bg-white text-[#2D3436] transition cursor-pointer">20m</button>
+                  <button type="button" data-live-interval="30" class="live-interval-btn min-h-[34px] px-1.5 py-1 rounded-lg text-[11px] font-bold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer">30m</button>
+                  <button type="button" data-live-interval="60" class="live-interval-btn min-h-[34px] px-1.5 py-1 rounded-lg text-[11px] font-bold border border-stone-200 bg-white text-[#2D3436] transition cursor-pointer">60m</button>
+                  <button type="button" data-live-interval="90" class="live-interval-btn min-h-[34px] px-1.5 py-1 rounded-lg text-[11px] font-bold border border-stone-200 bg-white text-[#2D3436] transition cursor-pointer">90m</button>
                 </div>
-                <div class="space-y-1.5">
-                  <span class="block font-bold text-[#2D3436]">Jeda Pit-Stop Bumil</span>
-                  <div class="grid grid-cols-4 gap-1.5">
-                    <button type="button" data-live-interval="20" class="live-interval-btn min-h-[34px] px-1.5 py-1 rounded-lg text-[11px] font-bold border border-stone-200 bg-white text-[#2D3436] transition cursor-pointer">20m</button>
-                    <button type="button" data-live-interval="30" class="live-interval-btn min-h-[34px] px-1.5 py-1 rounded-lg text-[11px] font-bold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer">30m</button>
-                    <button type="button" data-live-interval="60" class="live-interval-btn min-h-[34px] px-1.5 py-1 rounded-lg text-[11px] font-bold border border-stone-200 bg-white text-[#2D3436] transition cursor-pointer">60m</button>
-                    <button type="button" data-live-interval="90" class="live-interval-btn min-h-[34px] px-1.5 py-1 rounded-lg text-[11px] font-bold border border-stone-200 bg-white text-[#2D3436] transition cursor-pointer">90m</button>
-                  </div>
-                </div>
+              </div>
+
+              <!-- 4. Aksi Hari 2: Check-out Sekarang -->
+              <div class="pt-2 border-t border-stone-200/70">
+                <button type="button" id="btnCheckoutNowLive" data-checkout-now="1" class="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[#C97B63] hover:bg-[#B26750] text-white text-xs font-extrabold transition cursor-pointer shadow-sm">
+                  🏨 Check-out Hotel Sekarang (Mulai Hari 2 → Gresik)
+                </button>
+                <p id="liveCheckoutStatusNote" class="hidden text-[11px] font-semibold text-[#43644F] mt-1.5 text-center"></p>
               </div>
             </div>
 
@@ -1189,8 +1001,8 @@
           </div>
           <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
             <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-[#2D3436]">Simulasi Jadwal Real-Time</h2>
-              <p class="text-xs text-[#5F6B6E]">Otomatis menghitung ulang saat jam berangkat atau kota diubah</p>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#2D3436]">Jadwal Perjalanan Real-Time</h2>
+              <p class="text-xs text-[#5F6B6E]">Otomatis menghitung ulang mengikuti jam HP aktual &amp; posisi GPS</p>
             </div>
             <div class="inline-flex bg-stone-100 p-1 rounded-xl">
               <button type="button" data-daytab="both" class="daytab-btn min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-[#2D3436] shadow-sm transition cursor-pointer">Semua</button>
@@ -1442,7 +1254,9 @@
       autoClock: true,
       wakeLockPreferred: false,
       tripPhase: "pretrip",
-      mainTab: "atur"
+      setupDone: false,
+      day2CheckedOut: false,
+      mainTab: "live"
     };
 
     const state = JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -1460,7 +1274,9 @@
       lastGpsProj: null,
       mobileToolsOpen: false,
       smartDetectAppliedTimer: null,
-      wizardStep: 1
+      wizardStep: 1,
+      autoDetectedPhase: false,
+      setupModalOpen: false
     };
 
     try {
@@ -1492,14 +1308,18 @@
         if (typeof p.copilotMode === "boolean") state.copilotMode = p.copilotMode;
         if (typeof p.autoClock === "boolean") state.autoClock = p.autoClock;
         if (typeof p.wakeLockPreferred === "boolean") state.wakeLockPreferred = p.wakeLockPreferred;
+        if (typeof p.setupDone === "boolean") state.setupDone = p.setupDone;
+        if (typeof p.day2CheckedOut === "boolean") state.day2CheckedOut = p.day2CheckedOut;
         if (p.tripPhase === "pretrip" || p.tripPhase === "onroad") {
           state.tripPhase = p.tripPhase;
         } else if (p.liveEnabled === true) {
           state.tripPhase = "onroad";
         }
-        if (p.mainTab === "atur" || p.mainTab === "live" || p.mainTab === "jadwal" || p.mainTab === "hotel" || p.mainTab === "tol") state.mainTab = p.mainTab;
-        if (state.tripPhase !== "onroad" && state.mainTab === "live") state.mainTab = "atur";
-        if (state.tripPhase === "onroad" && state.mainTab === "atur") state.mainTab = "live";
+        if (p.mainTab === "live" || p.mainTab === "jadwal" || p.mainTab === "hotel" || p.mainTab === "tol") {
+          state.mainTab = p.mainTab;
+        } else if (p.mainTab === "atur") {
+          state.mainTab = "live";
+        }
       }
     } catch (e) {}
 
@@ -2305,14 +2125,39 @@
       return now.getHours() * 60 + now.getMinutes();
     }
 
+    function getDetectedDateContext(now = new Date()) {
+      const days = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+      const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+      const m = now.getMonth();
+      const d = now.getDate();
+      const isDay2 = (m === 11 && d === 25);
+      const isDay1 = (m === 11 && d === 24);
+      const dateStr = `${days[now.getDay()]}, ${d} ${months[m]}`;
+      const stageLabel = state.day2CheckedOut
+        ? "Hari 2 · Menuju Gresik"
+        : (isDay2 ? "Hari 2 · Siap Check-out" : (isDay1 ? "Hari 1 · Jakarta → Hotel" : `${dateStr}`));
+      return { dateStr, isDay1, isDay2, stageLabel };
+    }
+
     function syncPhoneClockIfAuto() {
-      if (!state.autoClock) return;
+      state.autoClock = true;
       const nowMins = getCurrentPhoneMins();
+      const dateCtx = getDetectedDateContext();
+      let changed = false;
       if (state.liveTime !== nowMins) {
         state.liveTime = nowMins;
-        if (state.liveEnabled || state.copilotMode) {
-          renderLiveAndCopilot();
-        }
+        changed = true;
+      }
+      if (state.tripPhase !== "onroad" && state.depart1 !== nowMins) {
+        state.depart1 = nowMins;
+        changed = true;
+      }
+      if (dateCtx.isDay2 && !state.day2CheckedOut && state.depart2 !== nowMins) {
+        state.depart2 = nowMins;
+        changed = true;
+      }
+      if (changed) {
+        render();
       }
     }
 
@@ -2398,6 +2243,15 @@
             uiRuntime.lastGpsProj = proj;
             uiRuntime.smartDetectSource = "gps";
             state.liveKm = Math.max(0, Math.min(745, proj.km));
+            if (!proj.offCorridor && proj.km >= 5 && state.tripPhase !== "onroad") {
+              state.tripPhase = "onroad";
+              state.liveEnabled = true;
+              state.setupDone = true;
+              uiRuntime.autoDetectedPhase = true;
+              if (typeof closeSetupModal === "function" && uiRuntime.setupModalOpen) {
+                closeSetupModal(true);
+              }
+            }
             if (state.autoClock) state.liveTime = getCurrentPhoneMins();
             const now = new Date();
             gpsRuntime.lastUpdateText = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
@@ -2470,68 +2324,101 @@
           d1ExactNote.classList.add("hidden");
         }
       }
-      document.getElementById("toggleBungkus").checked = state.bungkusEnabled;
-      document.getElementById("sliderPit1").disabled = !state.bungkusEnabled;
-      document.getElementById("valPit1").textContent = state.bungkusEnabled ? `${state.pit1Min} mnt` : "Nonaktif";
-      document.getElementById("sliderPit1").value = state.pit1Min;
-      const napBypassEl = document.getElementById("napBypassNote");
-      document.getElementById("toggleNap").checked = state.napEnabled;
-      document.getElementById("toggleNap").disabled = Boolean(c.beforeSemarang);
-      document.getElementById("sliderNap").disabled = !state.napEnabled || Boolean(c.beforeSemarang);
-      if (c.beforeSemarang) {
-        document.getElementById("valNap").textContent = "Tanpa Nap (Inap Penuh)";
-        napBypassEl.textContent = `Otomatis nonaktif: karena kamu memilih berhenti penuh di ${c.name}, tidak perlu tidur siang terpisah di KM 379A Batang.`;
-        napBypassEl.classList.remove("hidden");
-      } else {
-        document.getElementById("valNap").textContent = state.napEnabled
-          ? `${(state.napMin / 60).toFixed(1).replace(".0", "").replace(".", ",")} jam`
-          : "Bablas (0 mnt)";
-        napBypassEl.classList.add("hidden");
+      const toggleBungkusEl = document.getElementById("toggleBungkus");
+      if (toggleBungkusEl) toggleBungkusEl.checked = state.bungkusEnabled;
+      const sliderPit1El = document.getElementById("sliderPit1");
+      if (sliderPit1El) {
+        sliderPit1El.disabled = !state.bungkusEnabled;
+        sliderPit1El.value = state.pit1Min;
       }
-      document.getElementById("sliderNap").value = state.napMin;
-      document.getElementById("toggleSyncPit2").checked = state.syncPit2;
-      document.getElementById("toggleBungkus2").checked = state.bungkus2Enabled;
-      document.getElementById("btnBungkus2City").textContent = `Sejak di ${c.name}`;
+      const valPit1El = document.getElementById("valPit1");
+      if (valPit1El) valPit1El.textContent = state.bungkusEnabled ? `${state.pit1Min} mnt` : "Nonaktif";
+
+      const napBypassEl = document.getElementById("napBypassNote");
+      const toggleNapEl = document.getElementById("toggleNap");
+      if (toggleNapEl) {
+        toggleNapEl.checked = state.napEnabled;
+        toggleNapEl.disabled = Boolean(c.beforeSemarang);
+      }
+      const sliderNapEl = document.getElementById("sliderNap");
+      if (sliderNapEl) {
+        sliderNapEl.disabled = !state.napEnabled || Boolean(c.beforeSemarang);
+        sliderNapEl.value = state.napMin;
+      }
+      const wizardNapRow = document.getElementById("wizardNapDurRow");
+      if (wizardNapRow) {
+        wizardNapRow.classList.toggle("hidden", !state.napEnabled || Boolean(c.beforeSemarang));
+        wizardNapRow.querySelectorAll(".wizard-nap-btn").forEach((btn) => {
+          const active = Number(btn.getAttribute("data-wizard-nap")) === state.napMin;
+          btn.className = active
+            ? "wizard-nap-btn min-h-[38px] px-2 py-1.5 rounded-xl text-xs font-bold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer shadow-sm"
+            : "wizard-nap-btn min-h-[38px] px-2 py-1.5 rounded-xl text-xs font-bold border border-stone-200 bg-white text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer";
+        });
+      }
+      const valNapEl = document.getElementById("valNap");
+      if (c.beforeSemarang) {
+        if (valNapEl) valNapEl.textContent = "Tanpa Nap (Inap Penuh)";
+        if (napBypassEl) {
+          napBypassEl.textContent = `Otomatis nonaktif: karena kamu memilih berhenti penuh di ${c.name}, tidak perlu tidur siang terpisah di KM 379A Batang.`;
+          napBypassEl.classList.remove("hidden");
+        }
+      } else {
+        if (valNapEl) {
+          valNapEl.textContent = state.napEnabled
+            ? `${(state.napMin / 60).toFixed(1).replace(".0", "").replace(".", ",")} jam`
+            : "Bablas (0 mnt)";
+        }
+        if (napBypassEl) napBypassEl.classList.add("hidden");
+      }
+
+      const toggleSyncPit2El = document.getElementById("toggleSyncPit2");
+      if (toggleSyncPit2El) toggleSyncPit2El.checked = state.syncPit2;
+      const toggleBungkus2El = document.getElementById("toggleBungkus2");
+      if (toggleBungkus2El) toggleBungkus2El.checked = state.bungkus2Enabled;
+      const btnBungkus2CityEl = document.getElementById("btnBungkus2City");
+      if (btnBungkus2CityEl) btnBungkus2CityEl.textContent = `Sejak di ${c.name}`;
       const b2Wrap = document.getElementById("bungkus2ModeWrap");
-      b2Wrap.classList.toggle("opacity-50", !state.bungkus2Enabled);
-      b2Wrap.classList.toggle("pointer-events-none", !state.bungkus2Enabled);
+      if (b2Wrap) {
+        b2Wrap.classList.toggle("opacity-50", !state.bungkus2Enabled);
+        b2Wrap.classList.toggle("pointer-events-none", !state.bungkus2Enabled);
+      }
       document.querySelectorAll(".bungkus2-mode-btn").forEach((btn) => {
         const mode = btn.getAttribute("data-bungkus2-mode");
         btn.className = mode === state.bungkus2Mode
-          ? "bungkus2-mode-btn min-h-[42px] py-2 px-2.5 rounded-xl text-xs font-semibold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer"
-          : "bungkus2-mode-btn min-h-[42px] py-2 px-2.5 rounded-xl text-xs font-semibold border border-stone-200 bg-white hover:bg-stone-50 text-[#2D3436] transition cursor-pointer";
+          ? "bungkus2-mode-btn min-h-[38px] py-1.5 px-2.5 rounded-xl text-xs font-semibold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer"
+          : "bungkus2-mode-btn min-h-[38px] py-1.5 px-2.5 rounded-xl text-xs font-semibold border border-stone-200 bg-white hover:bg-stone-50 text-[#2D3436] transition cursor-pointer";
       });
-      document.getElementById("manualPit2Wrap").classList.toggle("hidden", state.syncPit2);
-      document.getElementById("valPit2Summary").textContent = state.syncPit2
-        ? `${ac.d2Stops.length}× stop · ${fmtDuration(ac.totalD2Pit)}`
-        : `Manual ${state.pit2Min} mnt`;
-      syncDepartSlider(document.getElementById("sliderDepart2"), state.depart2, 360, 840);
-      document.getElementById("valDepart2").textContent = `${fmtTime(state.depart2)} WIB`;
-      const d2TimeInput = document.getElementById("inputDepart2Time");
-      if (d2TimeInput && document.activeElement !== d2TimeInput) {
-        d2TimeInput.value = fmtTime(state.depart2);
+      const manualPit2Wrap = document.getElementById("manualPit2Wrap");
+      if (manualPit2Wrap) manualPit2Wrap.classList.toggle("hidden", state.syncPit2);
+      const valPit2Summary = document.getElementById("valPit2Summary");
+      if (valPit2Summary) {
+        valPit2Summary.textContent = state.syncPit2
+          ? `${ac.d2Stops.length}× stop · ${fmtDuration(ac.totalD2Pit)}`
+          : `Manual ${state.pit2Min} mnt`;
       }
-      const d2ExactNote = document.getElementById("depart2ExactNote");
-      if (d2ExactNote) {
-        if (state.depart2 % 15 !== 0) {
-          d2ExactNote.textContent = `⏱ Mengikuti jam aktual ${fmtTime(state.depart2)} WIB (geser slider manual tetap kelipatan 15 mnt)`;
-          d2ExactNote.classList.remove("hidden");
-        } else {
-          d2ExactNote.classList.add("hidden");
-        }
-      }
-      document.getElementById("valPit2").textContent = `${state.pit2Min} mnt`;
-      document.getElementById("valPitDur").textContent = `${state.pitDur} mnt`;
-      document.getElementById("sliderPitDur").value = state.pitDur;
-      document.getElementById("valBumilPitSummary").textContent = `Tiap ${state.pitInterval} mnt · ${state.pitDur} mnt`;
-      document.getElementById("valIntervalSlider").textContent = `${state.pitInterval} mnt`;
-      document.getElementById("sliderInterval").value = state.pitInterval;
+      const valDepart2El = document.getElementById("valDepart2");
+      if (valDepart2El) valDepart2El.textContent = `${fmtTime(state.depart2)} WIB`;
+      const valPit2El = document.getElementById("valPit2");
+      if (valPit2El) valPit2El.textContent = `${state.pit2Min} mnt`;
+      const valPitDurEl = document.getElementById("valPitDur");
+      if (valPitDurEl) valPitDurEl.textContent = `${state.pitDur} mnt`;
+      const sliderPitDurEl = document.getElementById("sliderPitDur");
+      if (sliderPitDurEl) sliderPitDurEl.value = state.pitDur;
+      const valBumilSum = document.getElementById("valBumilPitSummary");
+      if (valBumilSum) valBumilSum.textContent = `Tiap ${state.pitInterval} mnt · ${state.pitDur} mnt`;
+      const valIntervalEl = document.getElementById("valIntervalSlider");
+      if (valIntervalEl) valIntervalEl.textContent = `${state.pitInterval} mnt`;
+      const sliderIntervalEl = document.getElementById("sliderInterval");
+      if (sliderIntervalEl) sliderIntervalEl.value = state.pitInterval;
+
       const noteEl = document.getElementById("intervalNote");
-      if (state.pitInterval <= 25) {
-        noteEl.textContent = "Jarak fisik antar rest area Trans Jawa rata-rata 15–35 km (±15–30 mnt). Jadwal otomatis menandai setiap rest area yang dilewati.";
-        noteEl.classList.remove("hidden");
-      } else {
-        noteEl.classList.add("hidden");
+      if (noteEl) {
+        if (state.pitInterval <= 25) {
+          noteEl.textContent = "Jarak fisik antar rest area Trans Jawa rata-rata 15–35 km (±15–30 mnt). Jadwal otomatis menandai setiap rest area yang dilewati.";
+          noteEl.classList.remove("hidden");
+        } else {
+          noteEl.classList.add("hidden");
+        }
       }
       document.querySelectorAll(".interval-btn").forEach((btn) => {
         const iv = Number(btn.getAttribute("data-interval"));
@@ -2539,7 +2426,24 @@
           ? "interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-[#5E836B] bg-[#5E836B] text-white transition cursor-pointer"
           : "interval-btn min-h-[40px] py-1.5 px-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white hover:bg-stone-50 text-[#2D3436] transition cursor-pointer";
       });
-      document.getElementById("sliderPit2").value = state.pit2Min;
+      const sliderPit2El = document.getElementById("sliderPit2");
+      if (sliderPit2El) sliderPit2El.value = state.pit2Min;
+
+      // Update auto-detected clock/date context strip in Setup Modal & Live Card
+      const dateCtx = getDetectedDateContext();
+      const wizDateEl = document.getElementById("valWizardDate");
+      if (wizDateEl) wizDateEl.textContent = dateCtx.dateStr;
+      const liveDateBadge = document.getElementById("valLiveDateBadge");
+      if (liveDateBadge) liveDateBadge.textContent = `● ${dateCtx.stageLabel}`;
+      const liveCheckoutNote = document.getElementById("liveCheckoutStatusNote");
+      if (liveCheckoutNote) {
+        if (state.day2CheckedOut) {
+          liveCheckoutNote.textContent = `✓ Check-out Hari 2 tercatat pukul ${fmtTime(state.depart2)} WIB · Menuju Gresik`;
+          liveCheckoutNote.classList.remove("hidden");
+        } else {
+          liveCheckoutNote.classList.add("hidden");
+        }
+      }
 
       // Preset button styling
       document.querySelectorAll(".preset-btn").forEach((btn) => {
@@ -3082,7 +2986,7 @@
       let hasCustomPlan = false;
       try { hasCustomPlan = Boolean(localStorage.getItem("roadtrip_custom_scenario_v1")); } catch (e) {}
       const customBtn = document.getElementById("btnLoadCustomPlan");
-      customBtn.classList.toggle("hidden", !hasCustomPlan);
+      if (customBtn) customBtn.classList.toggle("hidden", !hasCustomPlan);
       document.querySelectorAll(".plan-btn").forEach((btn) => {
         const pid = btn.getAttribute("data-plan");
         if (pid === "custom" && !hasCustomPlan) return;
@@ -3138,14 +3042,12 @@
     }
 
     const WIZARD_STEPS_META = {
-      1: { title: "Berangkat & Macet", nextLabel: "Lanjut: Istirahat →" },
-      2: { title: "Istirahat & Nap", nextLabel: "Lanjut: Kota Inap →" },
-      3: { title: "Kota Inap Malam 1", nextLabel: "Lanjut: Hari 2 →" },
-      4: { title: "Hari 2 & Ringkasan", nextLabel: "" }
+      1: { title: "Istirahat & Nap", nextLabel: "Lanjut: Pilih Kota →" },
+      2: { title: "Kota Inap & Ringkasan", nextLabel: "" }
     };
 
     function renderWizard(calcOverride) {
-      const step = Math.min(4, Math.max(1, Number(uiRuntime.wizardStep) || 1));
+      const step = Math.min(2, Math.max(1, Number(uiRuntime.wizardStep) || 1));
       uiRuntime.wizardStep = step;
       const meta = WIZARD_STEPS_META[step];
 
@@ -3160,11 +3062,11 @@
         const isDone = sNum < step;
         btn.setAttribute("aria-selected", isCurrent ? "true" : "false");
         if (isCurrent) {
-          btn.className = "wizard-step-btn min-h-[42px] px-2 py-1.5 rounded-xl text-left border border-[#5E836B] bg-[#5E836B] text-white shadow-sm transition cursor-pointer";
+          btn.className = "wizard-step-btn min-h-[42px] px-3 py-1.5 rounded-xl text-left border border-[#5E836B] bg-[#5E836B] text-white shadow-sm transition cursor-pointer";
         } else if (isDone) {
-          btn.className = "wizard-step-btn min-h-[42px] px-2 py-1.5 rounded-xl text-left border border-[#5E836B]/45 bg-[#EBF2ED] text-[#43644F] hover:bg-[#5E836B]/15 transition cursor-pointer";
+          btn.className = "wizard-step-btn min-h-[42px] px-3 py-1.5 rounded-xl text-left border border-[#5E836B]/45 bg-[#EBF2ED] text-[#43644F] hover:bg-[#5E836B]/15 transition cursor-pointer";
         } else {
-          btn.className = "wizard-step-btn min-h-[42px] px-2 py-1.5 rounded-xl text-left border border-stone-200 bg-[#FAF6F0] text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer";
+          btn.className = "wizard-step-btn min-h-[42px] px-3 py-1.5 rounded-xl text-left border border-stone-200 bg-[#FAF6F0] text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer";
         }
         const sub = btn.querySelector("span:first-child");
         if (sub) {
@@ -3175,40 +3077,40 @@
       });
 
       const pill = document.getElementById("wizardStepPill");
-      if (pill) pill.textContent = `Langkah ${step} dari 4`;
+      if (pill) pill.textContent = `Langkah ${step} dari 2`;
       const mini = document.getElementById("wizardStepTitleMini");
       if (mini) mini.textContent = meta.title;
       const bar = document.getElementById("wizardProgressBar");
-      if (bar) bar.style.width = `${step * 25}%`;
+      if (bar) bar.style.width = `${step * 50}%`;
       const footerProg = document.getElementById("wizardFooterProgress");
-      if (footerProg) footerProg.textContent = `Langkah ${step} / 4`;
+      if (footerProg) footerProg.textContent = `Langkah ${step} / 2`;
 
       const prevBtn = document.getElementById("btnWizardPrev");
       if (prevBtn) prevBtn.disabled = step <= 1;
       const nextBtn = document.getElementById("btnWizardNext");
       const finishBtn = document.getElementById("btnWizardFinish");
       if (nextBtn) {
-        nextBtn.classList.toggle("hidden", step >= 4);
+        nextBtn.classList.toggle("hidden", step >= 2);
         if (meta.nextLabel) nextBtn.textContent = meta.nextLabel;
       }
-      if (finishBtn) finishBtn.classList.toggle("hidden", step < 4);
-
-      const quickJump = document.getElementById("btnQuickJumpJadwal");
-      if (quickJump) quickJump.classList.toggle("hidden", !state.activePlan);
+      if (finishBtn) finishBtn.classList.toggle("hidden", step < 2);
 
       const summaryEl = document.getElementById("wizardSummaryGrid");
+      const overviewEl = document.getElementById("overviewSummaryGrid");
       const calc = calcOverride || uiRuntime.lastCalc || computeSchedule();
-      if (summaryEl && calc) {
+      if ((summaryEl || overviewEl) && calc) {
         const c = calc.activeCity;
         const ac = calc.activeCalc;
-        const trafficText = state.trafficMult === 1.0 ? "Lancar (0%)" : (state.trafficMult === 1.35 ? "Macet (+35%)" : "Padat (+20%)");
         const napText = c.beforeSemarang
           ? `Tanpa Nap (inap penuh di ${c.name})`
           : (state.napEnabled ? `Nap KM 379A (${(state.napMin / 60).toFixed(1).replace(".0", "").replace(".", ",")} jam)` : "Bablas tanpa Nap");
-        summaryEl.innerHTML = `
+        const checkoutText = state.day2CheckedOut
+          ? `Check-out ${fmtTime(state.depart2)} WIB → Tiba ${fmtTimeWithDay(ac.arriveGresik)} WIB`
+          : `Estimasi tiba Gresik ${fmtTimeWithDay(ac.arriveGresik)} WIB`;
+        const summaryHtml = `
           <div class="rounded-xl bg-white border border-stone-200/80 p-2.5">
-            <span class="block text-[11px] font-semibold text-[#5F6B6E]">1. Berangkat Hari 1</span>
-            <span class="font-extrabold text-[#2D3436]">${fmtTime(state.depart1)} WIB · ${trafficText}</span>
+            <span class="block text-[11px] font-semibold text-[#5F6B6E]">1. Jam &amp; Kondisi Otomatis</span>
+            <span class="font-extrabold text-[#2D3436]">${fmtTime(state.depart1)} WIB · Otomatis Jam &amp; GPS HP</span>
           </div>
           <div class="rounded-xl bg-white border border-stone-200/80 p-2.5">
             <span class="block text-[11px] font-semibold text-[#5F6B6E]">2. Istirahat &amp; Nap</span>
@@ -3219,19 +3121,19 @@
             <span class="font-extrabold text-[#43644F]">${c.name} · ETA ${fmtTimeWithDay(ac.arriveNight)} WIB</span>
           </div>
           <div class="rounded-xl bg-white border border-stone-200/80 p-2.5">
-            <span class="block text-[11px] font-semibold text-[#5F6B6E]">4. Check-out H2 → Gresik</span>
-            <span class="font-extrabold text-[#43644F]">${fmtTime(state.depart2)} WIB · Tiba ${fmtTimeWithDay(ac.arriveGresik)} WIB</span>
+            <span class="block text-[11px] font-semibold text-[#5F6B6E]">4. Hari 2 → Gresik</span>
+            <span class="font-extrabold text-[#43644F]">${checkoutText}</span>
           </div>
         `;
+        if (summaryEl) summaryEl.innerHTML = summaryHtml;
+        if (overviewEl) overviewEl.innerHTML = summaryHtml;
       }
     }
 
     function renderTripPhase() {
       const isOnRoad = state.tripPhase === "onroad";
-      if (!isOnRoad && state.mainTab === "live") {
-        state.mainTab = "atur";
-      } else if (isOnRoad && state.mainTab === "atur") {
-        state.mainTab = "live";
+      if (isOnRoad && !state.liveEnabled) {
+        state.liveEnabled = true;
       }
 
       document.querySelectorAll(".trip-phase-btn").forEach((btn) => {
@@ -3248,22 +3150,38 @@
         }
       });
 
+      const pillEl = document.getElementById("tripStatusPill");
       const subEl = document.getElementById("tripStatusSub");
+      const autoTag = document.getElementById("tripStatusAutoTag");
+      const activeCity = CITIES[state.selectedCity] || CITIES.salatiga;
+      if (pillEl) {
+        pillEl.textContent = isOnRoad
+          ? "🚗 Mode Di Jalan (LIVE)"
+          : "🏠 Mode Rencana (Belum Jalan)";
+      }
+      if (autoTag) {
+        autoTag.classList.toggle("hidden", !(isOnRoad && uiRuntime.autoDetectedPhase));
+      }
       if (subEl) {
         subEl.textContent = isOnRoad
-          ? "Mode Di Jalan Aktif · GPS & Jam HP Auto terkunci"
-          : "Mode Rencana · Atur jadwal sebelum berangkat";
+          ? `KM ${state.liveKm}A · ${fmtTime(state.liveTime)} WIB · Menuju ${activeCity.name} · Ketuk untuk ubah`
+          : `Berangkat ${fmtTime(state.depart1)} WIB · ${activeCity.name} · Ketuk untuk ubah status atau rencana`;
       }
-      if (isOnRoad && !state.liveEnabled) {
-        state.liveEnabled = true;
+
+      const pantauLabel = document.getElementById("tabPantauLabel");
+      if (pantauLabel) {
+        pantauLabel.textContent = isOnRoad ? "Di Jalan" : "Pantau";
       }
+
+      const preTripCard = document.getElementById("preTripOverviewCard");
+      const liveCard = document.getElementById("liveActiveCard");
+      if (preTripCard) preTripCard.classList.toggle("hidden", isOnRoad);
+      if (liveCard) liveCard.classList.toggle("hidden", !isOnRoad);
     }
 
     function renderMainTabs() {
-      const isOnRoad = state.tripPhase === "onroad";
-      let activeTab = state.mainTab || (isOnRoad ? "live" : "atur");
-      if (!isOnRoad && activeTab === "live") activeTab = "atur";
-      if (isOnRoad && activeTab === "atur") activeTab = "live";
+      let activeTab = state.mainTab || "live";
+      if (activeTab === "atur") activeTab = "live";
       state.mainTab = activeTab;
       document.querySelectorAll("[data-tab-panel]").forEach((panel) => {
         const isTarget = panel.getAttribute("data-tab-panel") === activeTab;
@@ -3271,12 +3189,11 @@
       });
       document.querySelectorAll(".main-tab-btn").forEach((btn) => {
         const tabKey = btn.getAttribute("data-main-tab");
-        const isHiddenTab = (tabKey === "live" && !isOnRoad) || (tabKey === "atur" && isOnRoad);
-        const isTarget = !isHiddenTab && tabKey === activeTab;
+        const isTarget = tabKey === activeTab;
         btn.setAttribute("aria-selected", isTarget ? "true" : "false");
-        btn.className = (isHiddenTab ? "hidden " : "") + (isTarget
+        btn.className = isTarget
           ? "main-tab-btn min-h-[44px] inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-2.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-extrabold bg-[#5E836B] text-white shadow-sm transition cursor-pointer leading-tight"
-          : "main-tab-btn min-h-[44px] inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-2.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-white border border-stone-200 text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer leading-tight");
+          : "main-tab-btn min-h-[44px] inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-2.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-white border border-stone-200 text-[#2D3436] hover:bg-[#EBF2ED] transition cursor-pointer leading-tight";
       });
     }
 
@@ -3784,33 +3701,35 @@
       document.getElementById("valLiveKm").textContent = `KM ${state.liveKm}A · Dekat ${nearestRa.area}`;
       const kmLocked = gpsRuntime.active && gpsRuntime.status === "active";
       const sliderKmEl = document.getElementById("sliderLiveKm");
-      sliderKmEl.value = state.liveKm;
-      sliderKmEl.disabled = kmLocked;
+      if (sliderKmEl) {
+        sliderKmEl.value = state.liveKm;
+        sliderKmEl.disabled = kmLocked;
+      }
       const kmLockHint = document.getElementById("liveKmLockHint");
       if (kmLockHint) kmLockHint.classList.toggle("hidden", !kmLocked);
       document.querySelectorAll(".live-km-btn, [data-km-step]").forEach((btn) => {
         btn.disabled = kmLocked;
       });
 
-      const timeLocked = Boolean(state.autoClock);
+      state.autoClock = true;
       const sliderTimeEl = document.getElementById("sliderLiveTime");
       document.getElementById("valLiveTime").textContent = `${fmtTime(state.liveTime)} WIB`;
-      sliderTimeEl.value = Math.min(1439, Math.max(0, state.liveTime));
-      sliderTimeEl.disabled = timeLocked;
+      if (sliderTimeEl) {
+        sliderTimeEl.value = Math.min(1439, Math.max(0, state.liveTime));
+        sliderTimeEl.disabled = true;
+      }
       const timeLockHint = document.getElementById("liveTimeLockHint");
-      if (timeLockHint) timeLockHint.classList.toggle("hidden", !timeLocked);
+      if (timeLockHint) timeLockHint.classList.add("hidden");
 
       const autoClkToggle = document.getElementById("toggleAutoClock");
-      if (autoClkToggle) autoClkToggle.checked = timeLocked;
+      if (autoClkToggle) autoClkToggle.checked = true;
       const autoClkBadge = document.getElementById("liveTimeAutoBadge");
       if (autoClkBadge) {
-        autoClkBadge.textContent = timeLocked ? "🔒 Terkunci" : "🔓 Manual";
-        autoClkBadge.className = timeLocked
-          ? "text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#5E836B] text-white shrink-0"
-          : "text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 shrink-0";
+        autoClkBadge.textContent = "🔒 Terkunci";
+        autoClkBadge.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#5E836B] text-white shrink-0";
       }
       const syncNowBtn = document.getElementById("btnSyncLiveNow");
-      if (syncNowBtn) syncNowBtn.classList.toggle("hidden", timeLocked);
+      if (syncNowBtn) syncNowBtn.classList.add("hidden");
 
       // Compute active ETA speed (GPS smoothed speed when moving, else traffic fallback)
       const speedEval = (gpsRuntime.status === "active" && gpsRuntime.smoothedKmh !== null)
@@ -3834,7 +3753,7 @@
 
       document.getElementById("copilotGpsStatusText").textContent = gpsRuntime.status === "active"
         ? `GPS Aktif · KM ${state.liveKm}A · ${speedText} · ${fmtTime(state.liveTime)} WIB`
-        : `${state.autoClock ? "Jam HP" : "Simulasi"} ${fmtTime(state.liveTime)} WIB · KM ${state.liveKm}A (${speedText})`;
+        : `Jam HP ${fmtTime(state.liveTime)} WIB · KM ${state.liveKm}A (${speedText})`;
 
       const liveMsgEl = document.getElementById("liveGpsMessage");
       const copMsgEl = document.getElementById("copilotGpsHint");
@@ -4119,15 +4038,21 @@
       });
     });
 
-    document.getElementById("toggleBungkus").addEventListener("change", (e) => {
-      state.bungkusEnabled = e.target.checked;
-      onManualParamChange(false);
-    });
+    const toggleBungkusEl2 = document.getElementById("toggleBungkus");
+    if (toggleBungkusEl2) {
+      toggleBungkusEl2.addEventListener("change", (e) => {
+        state.bungkusEnabled = e.target.checked;
+        onManualParamChange(false);
+      });
+    }
 
-    document.getElementById("sliderPit1").addEventListener("input", (e) => {
-      state.pit1Min = Number(e.target.value);
-      onManualParamChange(true);
-    });
+    const sliderPit1Listen = document.getElementById("sliderPit1");
+    if (sliderPit1Listen) {
+      sliderPit1Listen.addEventListener("input", (e) => {
+        state.pit1Min = Number(e.target.value);
+        onManualParamChange(true);
+      });
+    }
 
     document.querySelectorAll(".interval-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -4136,9 +4061,20 @@
       });
     });
 
-    document.getElementById("sliderInterval").addEventListener("input", (e) => {
-      state.pitInterval = Number(e.target.value);
-      onManualParamChange(true);
+    const sliderIntervalListen = document.getElementById("sliderInterval");
+    if (sliderIntervalListen) {
+      sliderIntervalListen.addEventListener("input", (e) => {
+        state.pitInterval = Number(e.target.value);
+        onManualParamChange(true);
+      });
+    }
+
+    document.querySelectorAll(".wizard-nap-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.napEnabled = true;
+        state.napMin = Number(btn.getAttribute("data-wizard-nap"));
+        onManualParamChange(false);
+      });
     });
 
     document.querySelectorAll(".ra-seg-btn").forEach((btn) => {
@@ -4165,20 +4101,26 @@
       });
     }
 
-    document.getElementById("sliderPitDur").addEventListener("input", (e) => {
-      state.pitDur = Number(e.target.value);
-      onManualParamChange(true);
-    });
+    const sliderPitDurListen = document.getElementById("sliderPitDur");
+    if (sliderPitDurListen) {
+      sliderPitDurListen.addEventListener("input", (e) => {
+        state.pitDur = Number(e.target.value);
+        onManualParamChange(true);
+      });
+    }
 
     document.getElementById("toggleNap").addEventListener("change", (e) => {
       state.napEnabled = e.target.checked;
       onManualParamChange(false);
     });
 
-    document.getElementById("toggleSyncPit2").addEventListener("change", (e) => {
-      state.syncPit2 = e.target.checked;
-      onManualParamChange(false);
-    });
+    const toggleSyncPit2Listen = document.getElementById("toggleSyncPit2");
+    if (toggleSyncPit2Listen) {
+      toggleSyncPit2Listen.addEventListener("change", (e) => {
+        state.syncPit2 = e.target.checked;
+        onManualParamChange(false);
+      });
+    }
 
     document.getElementById("toggleBungkus2").addEventListener("change", (e) => {
       state.bungkus2Enabled = e.target.checked;
@@ -4230,61 +4172,37 @@
       }
     });
 
-    document.getElementById("sliderNap").addEventListener("input", (e) => {
-      state.napMin = Number(e.target.value);
-      onManualParamChange(true);
-    });
-
-    bindHybridDepartSlider("sliderDepart2", "depart2");
-
-    function parseTimeInputToMins(val) {
-      if (!val || typeof val !== "string" || !val.includes(":")) return null;
-      const parts = val.split(":");
-      const h = Number(parts[0]);
-      const m = Number(parts[1]);
-      if (!Number.isFinite(h) || !Number.isFinite(m) || h < 0 || h > 23 || m < 0 || m > 59) return null;
-      return h * 60 + m;
-    }
-
-    const inputDepart1Time = document.getElementById("inputDepart1Time");
-    if (inputDepart1Time) {
-      inputDepart1Time.addEventListener("input", (e) => {
-        const mins = parseTimeInputToMins(e.target.value);
-        if (mins !== null) {
-          state.depart1 = mins;
-          onManualParamChange(false);
-        }
-      });
-    }
-    const btnDepart1Now = document.getElementById("btnDepart1Now");
-    if (btnDepart1Now) {
-      btnDepart1Now.addEventListener("click", () => {
-        state.depart1 = getCurrentPhoneMins();
-        onManualParamChange(false);
+    const sliderNapListen = document.getElementById("sliderNap");
+    if (sliderNapListen) {
+      sliderNapListen.addEventListener("input", (e) => {
+        state.napMin = Number(e.target.value);
+        onManualParamChange(true);
       });
     }
 
-    const inputDepart2Time = document.getElementById("inputDepart2Time");
-    if (inputDepart2Time) {
-      inputDepart2Time.addEventListener("input", (e) => {
-        const mins = parseTimeInputToMins(e.target.value);
-        if (mins !== null) {
-          state.depart2 = mins;
-          onManualParamChange(false);
-        }
-      });
-    }
-    const btnDepart2Now = document.getElementById("btnDepart2Now");
-    if (btnDepart2Now) {
-      btnDepart2Now.addEventListener("click", () => {
-        state.depart2 = getCurrentPhoneMins();
-        onManualParamChange(false);
+    const sliderPit2Listen = document.getElementById("sliderPit2");
+    if (sliderPit2Listen) {
+      sliderPit2Listen.addEventListener("input", (e) => {
+        state.pit2Min = Number(e.target.value);
+        onManualParamChange(true);
       });
     }
 
-    document.getElementById("sliderPit2").addEventListener("input", (e) => {
-      state.pit2Min = Number(e.target.value);
-      onManualParamChange(true);
+    function checkoutHotelNow() {
+      const nowMins = getCurrentPhoneMins();
+      const cityEndKmMap = { pekalongan: 335, batang379: 379, semarang: 425, salatiga: 460, solo: 500, sragen: 530 };
+      const cityKm = cityEndKmMap[state.selectedCity] || 460;
+      state.depart2 = nowMins;
+      state.day2CheckedOut = true;
+      state.dayTab = "day2";
+      if (!gpsRuntime.active || state.liveKm < cityKm) {
+        state.liveKm = cityKm;
+      }
+      setTripPhase("onroad", { closeModal: true, autoDetected: false });
+    }
+
+    document.querySelectorAll("[data-checkout-now]").forEach((btn) => {
+      btn.addEventListener("click", checkoutHotelNow);
     });
 
     document.getElementById("cityCards").addEventListener("click", (e) => {
@@ -4307,17 +4225,52 @@
       });
     }
 
-    // Trip Status Gate (Belum Jalan vs Sudah Di Jalan) + Adaptive Tab Bar + 4-Step Wizard Navigation
-    function setTripPhase(nextPhase) {
+    // Smart Auto-Detect Rule: otomatis LIVE hanya pada hari-H (24–25 Des) jika jam HP >= jam berangkat
+    function shouldAutoOnRoadByClock(nowDate = new Date(), depart1Mins = state.depart1) {
+      const m = nowDate.getMonth(); // 11 = Desember
+      const d = nowDate.getDate();
+      if (m !== 11 || (d !== 24 && d !== 25)) return false;
+      const nowMins = nowDate.getHours() * 60 + nowDate.getMinutes();
+      return nowMins >= depart1Mins;
+    }
+
+    function openSetupModal(stepNum = null) {
+      const modal = document.getElementById("setupModal");
+      if (!modal) return;
+      if (stepNum !== null) {
+        uiRuntime.wizardStep = Math.min(2, Math.max(1, Number(stepNum) || 1));
+      }
+      uiRuntime.setupModalOpen = true;
+      modal.classList.remove("hidden");
+      renderWizard();
+      renderTripPhase();
+    }
+
+    function closeSetupModal(markDone = true) {
+      const modal = document.getElementById("setupModal");
+      if (modal) modal.classList.add("hidden");
+      uiRuntime.setupModalOpen = false;
+      if (markDone && !state.setupDone) {
+        state.setupDone = true;
+        saveState();
+      }
+    }
+
+    // Trip Status (Belum Jalan vs Sudah Di Jalan) + 4-Tab Bar + 1x Setup Modal
+    function setTripPhase(nextPhase, opts = {}) {
       const phase = nextPhase === "onroad" ? "onroad" : "pretrip";
+      const { closeModal = (phase === "onroad"), autoDetected = false } = opts;
       state.tripPhase = phase;
+      uiRuntime.autoDetectedPhase = Boolean(autoDetected);
       if (phase === "onroad") {
         state.liveEnabled = true;
         state.autoClock = true;
         state.liveTime = getCurrentPhoneMins();
         state.mainTab = "live";
+        state.setupDone = true;
         saveState();
         render();
+        if (closeModal) closeSetupModal(true);
         if (typeof maybeAutoStartPitStopTimer === "function") {
           maybeAutoStartPitStopTimer("onroad");
         }
@@ -4327,9 +4280,6 @@
       } else {
         state.liveEnabled = false;
         stopGpsTracking(false);
-        if (state.mainTab === "live") {
-          state.mainTab = "atur";
-        }
         saveState();
         render();
       }
@@ -4337,17 +4287,49 @@
 
     document.querySelectorAll(".trip-phase-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        setTripPhase(btn.getAttribute("data-trip-phase"));
+        const next = btn.getAttribute("data-trip-phase");
+        setTripPhase(next, { closeModal: next === "onroad", autoDetected: false });
       });
     });
 
+    const btnOpenSetupModal = document.getElementById("btnOpenSetupModal");
+    if (btnOpenSetupModal) {
+      btnOpenSetupModal.addEventListener("click", () => openSetupModal(1));
+    }
+    const btnOpenSetupFromOverview = document.getElementById("btnOpenSetupFromOverview");
+    if (btnOpenSetupFromOverview) {
+      btnOpenSetupFromOverview.addEventListener("click", () => openSetupModal(1));
+    }
+    const btnCloseSetupModal = document.getElementById("btnCloseSetupModal");
+    if (btnCloseSetupModal) {
+      btnCloseSetupModal.addEventListener("click", () => closeSetupModal(true));
+    }
+    const setupModalEl = document.getElementById("setupModal");
+    if (setupModalEl) {
+      setupModalEl.addEventListener("click", (e) => {
+        if (e.target === setupModalEl) closeSetupModal(true);
+      });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && uiRuntime.setupModalOpen) {
+        closeSetupModal(true);
+      }
+    });
+
+    const btnStartTripNow = document.getElementById("btnStartTripNow");
+    if (btnStartTripNow) {
+      btnStartTripNow.addEventListener("click", () => {
+        setTripPhase("onroad", { closeModal: true, autoDetected: false });
+      });
+    }
+    const btnOverviewJumpJadwal = document.getElementById("btnOverviewJumpJadwal");
+    if (btnOverviewJumpJadwal) {
+      btnOverviewJumpJadwal.addEventListener("click", () => switchMainTab("jadwal", true));
+    }
+
     function switchMainTab(nextTab, scrollToTabs = true) {
       if (!nextTab) return;
-      if (nextTab === "live" && state.tripPhase !== "onroad") {
-        nextTab = "atur";
-      } else if (nextTab === "atur" && state.tripPhase === "onroad") {
-        nextTab = "live";
-      }
+      if (nextTab === "atur") nextTab = "live";
       state.mainTab = nextTab;
       saveState();
       renderMainTabs();
@@ -4370,17 +4352,9 @@
     });
 
     function goToWizardStep(stepNum) {
-      const next = Math.min(4, Math.max(1, Number(stepNum) || 1));
+      const next = Math.min(2, Math.max(1, Number(stepNum) || 1));
       uiRuntime.wizardStep = next;
       renderWizard();
-      const wiz = document.getElementById("aturWizardCard");
-      if (wiz) {
-        const rect = wiz.getBoundingClientRect();
-        if (rect.top < 110) {
-          const targetTop = Math.max(0, window.scrollY + rect.top - 125);
-          window.scrollTo({ top: targetTop, behavior: "smooth" });
-        }
-      }
     }
 
     document.querySelectorAll(".wizard-step-btn").forEach((btn) => {
@@ -4399,11 +4373,17 @@
     }
     const btnWizardFinish = document.getElementById("btnWizardFinish");
     if (btnWizardFinish) {
-      btnWizardFinish.addEventListener("click", () => switchMainTab("jadwal", true));
+      btnWizardFinish.addEventListener("click", () => {
+        closeSetupModal(true);
+        switchMainTab("live", false);
+      });
     }
     const btnQuickJumpJadwal = document.getElementById("btnQuickJumpJadwal");
     if (btnQuickJumpJadwal) {
-      btnQuickJumpJadwal.addEventListener("click", () => switchMainTab("jadwal", true));
+      btnQuickJumpJadwal.addEventListener("click", () => {
+        closeSetupModal(true);
+        switchMainTab("live", false);
+      });
     }
     const btnLiveOpenCopilot = document.getElementById("btnLiveOpenCopilot");
     if (btnLiveOpenCopilot) {
@@ -4534,7 +4514,8 @@
       });
     });
 
-    document.getElementById("btnSaveCustomPlan").addEventListener("click", () => {
+    const btnSaveCustomPlanEl = document.getElementById("btnSaveCustomPlan");
+    if (btnSaveCustomPlanEl) btnSaveCustomPlanEl.addEventListener("click", () => {
       try {
         const snap = {
           depart1: state.depart1, trafficMult: state.trafficMult, bungkusEnabled: state.bungkusEnabled,
@@ -4553,12 +4534,15 @@
       } catch (e) {}
     });
 
-    document.getElementById("sliderLiveKm").addEventListener("input", (e) => {
-      if (gpsRuntime.active && gpsRuntime.status === "active") return;
-      state.liveKm = Number(e.target.value);
-      scheduleSaveState();
-      scheduleRender();
-    });
+    const sliderLiveKmListen = document.getElementById("sliderLiveKm");
+    if (sliderLiveKmListen) {
+      sliderLiveKmListen.addEventListener("input", (e) => {
+        if (gpsRuntime.active && gpsRuntime.status === "active") return;
+        state.liveKm = Number(e.target.value);
+        scheduleSaveState();
+        scheduleRender();
+      });
+    }
 
     document.querySelectorAll(".live-km-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -4569,12 +4553,15 @@
       });
     });
 
-    document.getElementById("sliderLiveTime").addEventListener("input", (e) => {
-      if (state.autoClock) return;
-      state.liveTime = Number(e.target.value);
-      scheduleSaveState();
-      scheduleRender();
-    });
+    const sliderLiveTimeEl = document.getElementById("sliderLiveTime");
+    if (sliderLiveTimeEl) {
+      sliderLiveTimeEl.addEventListener("input", (e) => {
+        if (state.autoClock) return;
+        state.liveTime = Number(e.target.value);
+        scheduleSaveState();
+        scheduleRender();
+      });
+    }
 
     const toggleAutoClockEl = document.getElementById("toggleAutoClock");
     if (toggleAutoClockEl) {
@@ -4676,13 +4663,17 @@
     }
 
     document.getElementById("btnReset").addEventListener("click", () => {
-      if (!window.confirm("Reset semua pengaturan simulasi ke default? (Skenario tersimpan & riwayat timer tetap aman)")) {
+      if (!window.confirm("Reset semua pengaturan perjalanan ke default? (Riwayat timer tetap aman)")) {
         return;
       }
       stopGpsTracking(false);
       const keepDark = state.darkMode;
       Object.assign(state, JSON.parse(JSON.stringify(DEFAULT_STATE)));
       state.darkMode = keepDark;
+      state.autoClock = true;
+      const nowMins = getCurrentPhoneMins();
+      state.depart1 = nowMins;
+      state.liveTime = nowMins;
       uiRuntime.showAllRa = false;
       uiRuntime.lastRaRenderKey = "";
       uiRuntime.smartDetectOpen = false;
@@ -4698,7 +4689,6 @@
       renderMobileToolsVisibility();
       const appliedBadge = document.getElementById("smartDetectAppliedBadge");
       if (appliedBadge) appliedBadge.classList.add("hidden");
-      if (state.autoClock) state.liveTime = getCurrentPhoneMins();
       saveState();
       render();
     });
@@ -5290,9 +5280,17 @@
     }
 
     if (window.lucide) window.lucide.createIcons();
-    if (state.autoClock) state.liveTime = getCurrentPhoneMins();
+    state.autoClock = true;
+    const initPhoneMins = getCurrentPhoneMins();
+    state.liveTime = initPhoneMins;
+    if (state.tripPhase !== "onroad") {
+      state.depart1 = initPhoneMins;
+    }
     setInterval(syncPhoneClockIfAuto, 15000);
     render();
+    if (!state.setupDone) {
+      openSetupModal(1);
+    }
   </script>
 </body>
 </html>
